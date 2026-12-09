@@ -21,23 +21,23 @@ Then open <http://localhost:8790>.
 
 ## The palette
 
-Each project carries a signature hue in the `tones` map in `script.js`. Panels alternate
-between a **dark** and **light** duotone derived from that hue via CSS `color-mix()`
-(see `.panel--tint-dark` / `.panel--tint-light` in `styles.css`). The vivid hue is reserved
-for accents, headings, and the index hover-sweep — so the colour reads as atmosphere, not noise.
+The home page is black. Each project page sits on a light grey (`#f0f0ee`), with its text in
+the project's own colour, set per project in the `skins` map in `script.js` (`fg` for text,
+`accent` for the ampersand and highlights). The `tones` map sets each name's colour on the home page.
 
-| Project            | Hue            |
-| ------------------ | -------------- |
-| Hard Rated         | amber / ochre  |
-| WWF                | forest green   |
-| X by Long White    | electric purple|
-| Realestate.co.nz   | signpost blue  |
-| Black Heart Rum    | oxblood        |
-| No Ugly Gut        | coral red      |
-| Post-it            | gold           |
-| Bulla Family Dairy | dairy teal     |
+| Project            | Page text colour      |
+| ------------------ | --------------------- |
+| ABC                | pub-timber brown      |
+| X by Long White    | electric purple       |
+| Hard Rated         | gunmetal grey         |
+| WWF                | forest green          |
+| No Ugly Gut        | coral red             |
+| Realestate.co.nz   | signpost blue         |
+| Black Heart Rum    | oxblood               |
+| Post-it            | campaign teal         |
+| Bulla Family Dairy | deep dairy teal       |
 
-To re-theme a project, change its hex in `tones`. To reorder, reorder the `projects` array.
+To re-theme a project, change its `skins` colours (and its `tones` hex for the home page). To reorder, reorder the `projects` array.
 
 ## Notes
 
