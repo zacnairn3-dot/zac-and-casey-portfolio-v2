@@ -717,3 +717,14 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
   .reel .video-controls { bottom: 8px; right: 8px; }
   .reel .video-sound { font-size: 0; gap: 0; padding: 11px; }
 }
+
+/* LinkedIn: one small line under both emails, the same at every width */
+.home-contact .mail { display: block; }
+.home-contact .contact-links {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35em 1.4em; margin-top: 0.7em;
+  font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2;
+}
+.home-contact .contact-links-label { color: var(--fg-dim); }
+.home-contact .contact-links .sent-in { margin: 0; font-size: inherit; vertical-align: baseline; color: var(--white); }
+.home-contact .contact-links .sent-in:hover, .home-contact .contact-links .sent-in:focus-visible { color: var(--hero-accent); }
+@media (max-width: 560px) { .home-contact .contact-links { font-size: 11px; } }

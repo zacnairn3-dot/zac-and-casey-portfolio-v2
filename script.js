@@ -4,7 +4,7 @@
 
 const projects = [
   {
-    id: "abc-know-your-local", year: 2026, client: "Australian Broadcasting Corporation", short: "ABC", title: "Know Your Local",
+    id: "abc-know-your-local", year: 2026, client: "Australian Broadcasting Corporation", short: "ABC", title: "Know Your Local (TBC)",
     line: "We turned country pubs into the home of their town’s ABC emergency frequency, printed on the pint glasses locals already hold.",
     role: "Design / Illustration / Activation", result: "Locals know where to tune in when it counts.",
     image: "assets/abc-kyl-board-lockup.jpg", thumb: "assets/abc-kyl-board-badges.jpg",
@@ -636,8 +636,8 @@ function pixelIn(img) {
 
 /* ---------- render: the sentence ---------- */
 const CONTACT = [
-  { mail: "zacnairn3@gmail.com", in: "https://www.linkedin.com/in/zacnairn/" },
-  { mail: "caseyclarke@outlook.com.au", in: "https://www.linkedin.com/in/casey-clarke/" }
+  { name: "Zac", mail: "zacnairn3@gmail.com", in: "https://www.linkedin.com/in/zacnairn/" },
+  { name: "Casey", mail: "caseyclarke@outlook.com.au", in: "https://www.linkedin.com/in/casey-clarke/" }
 ];
 /* a name as words (and a break after any dot); the closing "&" lives inside the last piece so it can never wrap onto its own line */
 function nameHtml(name, tail) {
@@ -659,12 +659,12 @@ function renderSentence() {
           const scale = SAME_SIZE ? 1 : 1 - (i * 0.66) / Math.max(1, n - 1);
     const first = i === 0, last = i === n - 1;
     const name = p.short || p.client; // short name on the home sentence, full name on the project page
-    return `<li data-first="${esc(name[0])}" data-last="${esc(name.slice(-1))}" style="--i:${i};--scale:${scale.toFixed(3)};--chars:${name.length};--tone:${tones[p.id]};${scatter()}">${first ? "" : ampSpan("amp--lead")}<a class="word" href="#${p.id}" data-id="${p.id}" aria-label="${esc(p.client)} — ${esc(p.title)}">${nameHtml(name, last ? "" : ampSpan("amp--trail"))}</a><wbr></li>`;
+    return `<li data-first="${esc(name[0])}" data-last="${esc(name.slice(-1))}" style="--i:${i};--scale:${scale.toFixed(3)};--chars:${name.length};--tone:${tones[p.id]};${scatter()}">${first ? "" : ampSpan("amp--lead")}<a class="word" href="#${p.id}" data-id="${p.id}" aria-label="${esc(p.client)} — ${esc(p.title)}">${nameHtml(name, ampSpan("amp--trail"))}</a><wbr></li>`;
   });
   ol.innerHTML = parts.join("");
   // the contact block sits on its own, pinned bottom left, smaller than the names
   const contact = document.querySelector("[data-contact]");
-  if (contact) contact.innerHTML = `<span class="contact-lead">Slide in. Professionally ↓</span>${CONTACT.map((c) => `<span class="mail"><a class="word" href="mailto:${c.mail}">${c.mail}</a><a class="sent-in" href="${c.in}" target="_blank" rel="noopener">LinkedIn ↗</a></span>`).join("")}`;
+  if (contact) contact.innerHTML = `<span class="contact-lead">Slide in. Professionally ↓</span>${CONTACT.map((c) => `<span class="mail"><a class="word" href="mailto:${c.mail}">${c.mail}</a></span>`).join("")}<span class="contact-links"><span class="contact-links-label">LinkedIn</span>${CONTACT.map((c) => `<a class="sent-in" href="${c.in}" target="_blank" rel="noopener">${c.name}&nbsp;↗</a>`).join("")}</span>`;
 }
 
 /* even ampersands: measure the real ink at each end of every name and set the gaps so the "&" sits the same distance
