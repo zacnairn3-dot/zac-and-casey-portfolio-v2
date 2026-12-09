@@ -636,8 +636,8 @@ function pixelIn(img) {
 
 /* ---------- render: the sentence ---------- */
 const CONTACT = [
-  { mail: "zacnairn3@gmail.com", in: "https://www.linkedin.com/in/zacnairn/" },
-  { mail: "caseyclarke@outlook.com.au", in: "https://www.linkedin.com/in/casey-clarke/" }
+  { name: "Zac", mail: "zacnairn3@gmail.com", in: "https://www.linkedin.com/in/zacnairn/" },
+  { name: "Casey", mail: "caseyclarke@outlook.com.au", in: "https://www.linkedin.com/in/casey-clarke/" }
 ];
 /* a name as words (and a break after any dot); the closing "&" lives inside the last piece so it can never wrap onto its own line */
 function nameHtml(name, tail) {
@@ -664,7 +664,7 @@ function renderSentence() {
   ol.innerHTML = parts.join("");
   // the contact block sits on its own, pinned bottom left, smaller than the names
   const contact = document.querySelector("[data-contact]");
-  if (contact) contact.innerHTML = `<span class="contact-lead">Slide in. Professionally ↓</span>${CONTACT.map((c) => `<span class="mail"><a class="word" href="mailto:${c.mail}">${c.mail}</a><a class="sent-in" href="${c.in}" target="_blank" rel="noopener">LinkedIn ↗</a></span>`).join("")}`;
+  if (contact) contact.innerHTML = `<span class="contact-lead">Slide in. Professionally ↓</span>${CONTACT.map((c) => `<span class="mail"><a class="word" href="mailto:${c.mail}">${c.mail}</a></span>`).join("")}<span class="contact-links"><span class="contact-links-label">LinkedIn</span>${CONTACT.map((c) => `<a class="sent-in" href="${c.in}" target="_blank" rel="noopener">${c.name}&nbsp;↗</a>`).join("")}</span>`;
 }
 
 /* even ampersands: measure the real ink at each end of every name and set the gaps so the "&" sits the same distance
