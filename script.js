@@ -758,7 +758,7 @@ function caseMarkup(p) {
       <div class="case-head">
         <p class="case-top">
           <button class="stage-close" type="button" data-close>&amp;&ensp;Go back home</button>
-          <a class="case-mark" href="#" data-close aria-label="Zac and Casey, back to the home page">Z<span class="case-amp">&amp;</span>C<sup>©</sup></a>
+          <a class="case-mark" href="#" data-close aria-label="Zac and Casey, back to the home page">Z<span class="case-amp">&amp;</span>C</a>
           <span>(${pad2(i + 1)} / ${TOTAL})</span>
         </p>
         <h2 class="case-name" data-reveal>${noWidow(p.title)}</h2>
