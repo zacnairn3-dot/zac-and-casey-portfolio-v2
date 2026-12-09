@@ -4,50 +4,30 @@
 
 const projects = [
   {
-    id: "hard-rated", client: "Hard Rated", title: "The Hard Rated Homecoming",
-    line: "To launch Hard Rated in New Zealand, we turned one Kiwi in Sydney into a national retrieval mission — then gave him every reason to come home.",
-    role: "Launch / Activation / PR", result: "No.1 selling RTD three weeks after launch.",
-    image: "assets/hard-rated-helicopter-hero.jpg", thumb: "assets/hard-rated-human-billboards.jpg",
-    watch: "https://vimeo.com/1195855067",
-    awards: ["Spikes Asia ’26 Silver", "AXIS ’26 2× Bronze", "AXIS ’26 3× Finalist", "Bestads Best Print"],
+    id: "abc-know-your-local", year: 2026, client: "Australian Broadcasting Corporation", short: "ABC", title: "Know Your Local",
+    line: "We turned country pubs into the home of their town’s ABC emergency frequency, printed on the pint glasses locals already hold.",
+    role: "Design / Illustration / Activation", result: "Locals know where to tune in when it counts.",
+    image: "assets/abc-kyl-board-lockup.jpg", thumb: "assets/abc-kyl-board-badges.jpg",
+    awards: [],
     media: [
-      { type: "image", title: "Helicopter banner", src: "assets/hard-rated-helicopter-hero.jpg" },
-      { type: "embed", title: "The Homecoming — case study", src: "https://player.vimeo.com/video/1195855067", poster: "assets/hard-rated-helicopter-hero.jpg" },
-      { type: "image", title: "Newspaper takeover", src: "assets/hard-rated-pursuit-support.jpg" },
-      { type: "embed", title: "Operation Helicopter", src: "https://player.vimeo.com/video/1195854179", poster: "assets/hard-rated-helicopter-hero.jpg", autoplay: true },
-      { type: "image", title: "Homecoming street posters", src: "assets/hard-rated-homecoming-support-6.jpg" },
-      { type: "imageGrid", items: [
-        { title: "Welcome home", src: "assets/hard-rated-welcome-home.jpg" },
-        { title: "Won over New Zealand", src: "assets/hard-rated-result.jpg" }
-      ] }
-    ]
-  },
-  {
-    id: "wwf", client: "WWF", title: "Give Shane Jones the Finger",
-    line: "We got 40,000+ New Zealanders to send a corrupt Oceans and Fisheries Minister the fish finger.",
-    role: "Activation / Protest / Earned", result: "40,000+ fingers given to Shane.",
-    image: "assets/wwf-seq-01.jpg", thumb: "assets/wwf-seq-05.jpg",
-    watch: "https://vimeo.com/1110653590",
-    awards: ["AXIS ’25 3× Bronze", "AWARD ’25 Bronze", "Webby ’25 Honoree", "Cairns Crocodiles ’25 Bronze"],
-    media: [
-      { type: "embed", title: "WWF — The Finger", src: "https://player.vimeo.com/video/1110653590", poster: "assets/wwf-video-poster.jpg" },
-      { type: "image", title: "Campaign hero", src: "assets/wwf-seq-01.jpg" },
-      { type: "image", title: "The platform", src: "assets/wwf-seq-02.png" },
-      { type: "image", title: "The platform", src: "assets/wwf-seq-03.png" },
-      { type: "imageGrid", items: [
-        { title: "On the ground", src: "assets/wwf-seq-04.jpg" },
-        { title: "On the ground", src: "assets/wwf-seq-05.jpg" }
+      { type: "image", title: "On the glass", src: "assets/abc-kyl-flick.gif" },
+      { type: "image", title: "Every local, its own badge", src: "assets/abc-kyl-board-badges.jpg" },
+      { type: "imageGrid", third: true, items: [
+        { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v2.jpg" },
+        { title: "97.3 FM Wollongong", src: "assets/abc-kyl-plate-973fm-v2.jpg" },
+        { title: "828 AM Geraldton", src: "assets/abc-kyl-plate-828am-v2.jpg" }
       ] },
-      { type: "image", title: "Earned coverage", src: "assets/wwf-seq-06.jpg" }
+      { type: "image", title: "684 AM Taylors Arm", src: "assets/abc-kyl-plate-684am-v2.jpg" },
+      { type: "image", title: "Know your local", src: "assets/abc-kyl-board-lockup.jpg" }
     ]
   },
   {
-    id: "x-long-white", client: "X by Long White", title: "The Sugar Liquidation Sale!",
+    id: "x-long-white", year: 2026, client: "X by Long White", title: "The Sugar Liquidation Sale!",
     line: "We turned the sugar Long White left out of its new RTD, X, into a full-blown mid-90s sugar sale — starring our deranged salesman, Gary.",
     role: "Launch Platform / Film / Social", result: "Gary lived, and sold unused sugar.",
     image: "assets/xlong-1.jpg", thumb: "assets/xlong-2.jpg",
     watch: "https://vimeo.com/1132862636",
-    awards: ["Bestads Best Interactive", "AXIS ’26 7× Finalist", "Mumbrella ’26 Shortlist"],
+    awards: ["Effie ’26 Silver", "Bestads Best Interactive", "AXIS ’26 7× Finalist", "AWARD ’26 Finalist", "Mumbrella ’26 Shortlist"],
     media: [
       { type: "video", title: "Sugar Liquidation — case study", src: "assets/xlong-final.mp4", poster: "assets/xlong-final-poster.jpg" },
       { type: "embed", title: "Gary’s Sugar Liquidation Sale — the film", src: "https://player.vimeo.com/video/1132862636", autoplay: true },
@@ -65,7 +45,56 @@ const projects = [
     ]
   },
   {
-    id: "realestate", client: "Realestate.co.nz", title: "Your Next Rental Starts Here",
+    id: "hard-rated", year: 2026, client: "Hard Rated", title: "The Hard Rated Homecoming",
+    line: "To launch Hard Rated in New Zealand, we turned one Kiwi in Sydney into a national retrieval mission — then gave him every reason to come home.",
+    role: "Launch / Activation / PR", result: "No.1 selling RTD three weeks after launch.",
+    image: "assets/hard-rated-helicopter-hero.jpg", thumb: "assets/hard-rated-human-billboards.jpg",
+    watch: "https://vimeo.com/1195855067",
+    awards: ["Spikes Asia ’26 Silver", "Mumbrella ’26 Winner", "Effie ’26 2× Bronze", "AXIS ’26 2× Bronze", "AXIS ’26 3× Finalist", "AWARD ’26 Finalist", "Cairns Crocodiles ’26 2× Finalist", "Bestads Best Print"],
+    media: [
+      { type: "image", title: "Helicopter banner", src: "assets/hard-rated-helicopter-hero.jpg" },
+      { type: "embed", title: "The Homecoming — case study", src: "https://player.vimeo.com/video/1195855067", poster: "assets/hard-rated-helicopter-hero.jpg" },
+      { type: "image", title: "Newspaper takeover", src: "assets/hard-rated-newspaper-photo-v3.jpg" },
+      { type: "embed", title: "Operation Helicopter", src: "https://player.vimeo.com/video/1195854179", poster: "assets/hard-rated-helicopter-hero.jpg", autoplay: true },
+      { type: "image", title: "Homecoming street posters", src: "assets/hard-rated-homecoming-support-6.jpg" }
+    ]
+  },
+  {
+    id: "wwf", year: 2025, client: "WWF", title: "Give Shane Jones the Finger",
+    line: "We got 40,000+ New Zealanders to send a corrupt Oceans and Fisheries Minister the fish finger.",
+    role: "Activation / Protest / Earned", result: "40,000+ fingers given to Shane.",
+    image: "assets/wwf-seq-01.jpg", thumb: "assets/wwf-seq-05.jpg",
+    watch: "https://vimeo.com/1110653590",
+    awards: ["AXIS ’25 3× Bronze", "AXIS ’25 Finalist", "AWARD ’25 Bronze", "AWARD ’25 Finalist", "Webby ’25 Honoree", "Cairns Crocodiles ’25 Bronze"],
+    media: [
+      { type: "embed", title: "WWF — The Finger", src: "https://player.vimeo.com/video/1110653590", poster: "assets/wwf-video-poster.jpg" },
+      { type: "image", title: "Campaign hero", src: "assets/wwf-seq-01.jpg" },
+      { type: "image", title: "The platform", src: "assets/wwf-seq-02.png" },
+      { type: "image", title: "The platform", src: "assets/wwf-seq-03.png" },
+      { type: "imageGrid", items: [
+        { title: "On the ground", src: "assets/wwf-seq-04.jpg" },
+        { title: "On the ground", src: "assets/wwf-seq-05.jpg" }
+      ] },
+      { type: "image", title: "Earned coverage", src: "assets/wwf-seq-06.jpg" }
+    ]
+  },
+  {
+    id: "no-ugly", year: 2025, client: "No Ugly Gut", title: "Beauty is Gut Deep",
+    line: "We turned probiotic bacteria into works of art for a wellness drink brand called No Ugly Gut.",
+    role: "Design / OOH / Film", result: "Bacteria worth staring at.",
+    image: "assets/nougly-video-poster.jpg", thumb: "assets/nougly-seq-02.jpg",
+    watch: "https://vimeo.com/1110651390",
+    awards: ["AXIS ’25 2× Silver", "AXIS ’25 2× Bronze", "Little Black Book Work of the Week"],
+    media: [
+      { type: "embed", title: "No Ugly Gut", src: "https://player.vimeo.com/video/1110651390", poster: "assets/nougly-video-poster.jpg" },
+      { type: "image", title: "Campaign cover", src: "assets/nougly-seq-01.jpg" },
+      { type: "image", title: "OOH", src: "assets/nougly-seq-02.jpg" },
+      { type: "image", title: "Press", src: "assets/nougly-seq-04.jpg", portrait: true },
+      { type: "image", title: "OOH", src: "assets/nougly-seq-05.jpg" }
+    ]
+  },
+  {
+    id: "realestate", year: 2025, client: "Realestate.co.nz", title: "Your Next Rental Starts Here",
     line: "We highlighted all the reasons renters move — to show that finding your next rental starts at Realestate.co.nz.",
     role: "OOH / Print / Platform", result: "Renters felt seen and heard.",
     image: "assets/realestate-1.jpg", thumb: "assets/realestate-seq-02.jpg",
@@ -80,14 +109,13 @@ const projects = [
     ]
   },
   {
-    id: "black-heart", client: "Black Heart Rum", title: "The Shanty for Missing Chums",
+    id: "black-heart", year: 2026, client: "Black Heart Rum", title: "The Shanty for Missing Chums",
     line: "We rewrote a sea shanty to drag flaky mates out of group-chat purgatory and into the night.",
     role: "Audio / Radio / Craft", result: "The hermits left their caves.",
     image: "assets/black-heart-award-board.jpg", thumb: "assets/black-heart-pirate-full-song.png",
     watch: "https://www.bestadsontv.com/best/radio",
-    awards: ["AXIS ’26 Silver", "AXIS ’26 2× Bronze", "Bestads Best Radio"],
+    awards: ["AXIS ’26 Silver", "AXIS ’26 2× Bronze", "AWARD ’26 Finalist", "Bestads Best Radio"],
     media: [
-      { type: "image", title: "Award board", src: "assets/black-heart-award-board.jpg" },
       { type: "image", title: "“I’ve got work”", src: "assets/black-heart-pirate-work.png" },
       { type: "audio", title: "I’ve Got Work", src: "assets/black-heart-work.mp3", duration: "0:30", lyrics: ["You say, “I’ve got work,” then abscond", "Like we’re all jobless vagabonds", "You heart a meme but nev’r respond", "Still reckon you’re a bro", "Soon may the Black Heart come", "We’ll round up ev’ry missing chum", "Crack a can and call your name", "The night starts with a rum"] },
       { type: "image", title: "“It might rain”", src: "assets/black-heart-pirate-rain.png" },
@@ -95,29 +123,12 @@ const projects = [
       { type: "image", title: "“I’m broke”", src: "assets/black-heart-pirate-broke.png" },
       { type: "audio", title: "I’m Broke", src: "assets/black-heart-broke.mp3", duration: "0:30", lyrics: ["You say, “I’m broke,” then stay in", "Order naan and a butter chicken", "Spend forty bucks, for not one grin", "But say a night’s too much", "Soon may the Black Heart come", "We’ll round up ev’ry missing chum", "Crack a can and call your name", "The night starts with a rum"] },
       { type: "image", title: "The full crew", src: "assets/black-heart-pirate-full-song.png" },
-      { type: "audio", title: "The Full Shanty", src: "assets/black-heart-full-song.mp3", duration: "1:30", lyrics: ["Soon may the Black Heart come", "We’ll round up ev’ry missing chum", "Crack a can and call your name", "The night starts with a rum", "Black Heart in hand, we ring the bell", "Still in ya trackies, look like hell", "You raise the can and laugh as well", "The crew is back as one", "Black Heart Rum.", "The call of ye crew since 1842"] }
+      { type: "audio", title: "The Full Shanty", src: "assets/black-heart-full-song.mp3", duration: "1:30", lyrics: ["Soon may the Black Heart come", "We’ll round up ev’ry missing chum", "Crack a can and call your name", "The night starts with a rum", "Black Heart in hand, we ring the bell", "Still in ya trackies, look like hell", "You raise the can and laugh as well", "The crew is back as one", "Black Heart Rum.", "The call of ye crew since 1842"] },
+      { type: "image", title: "Award board", src: "assets/black-heart-award-board.jpg" }
     ]
   },
   {
-    id: "no-ugly", client: "No Ugly Gut", title: "Beauty is Gut Deep",
-    line: "We turned probiotic bacteria into works of art for a wellness drink brand called No Ugly Gut.",
-    role: "Design / OOH / Film", result: "Bacteria worth staring at.",
-    image: "assets/nougly-video-poster.jpg", thumb: "assets/nougly-seq-02.jpg",
-    watch: "https://vimeo.com/1110651390",
-    awards: ["AXIS ’25 2× Silver", "AXIS ’25 2× Bronze"],
-    media: [
-      { type: "embed", title: "No Ugly Gut", src: "https://player.vimeo.com/video/1110651390", poster: "assets/nougly-video-poster.jpg" },
-      { type: "image", title: "Campaign cover", src: "assets/nougly-seq-01.jpg" },
-      { type: "imageGrid", items: [
-        { title: "OOH", src: "assets/nougly-seq-02.jpg" },
-        { title: "Mockup", src: "assets/nougly-seq-03.jpg" }
-      ] },
-      { type: "image", title: "Press", src: "assets/nougly-seq-04.jpg" },
-      { type: "image", title: "OOH", src: "assets/nougly-seq-05.jpg" }
-    ]
-  },
-  {
-    id: "post-it", client: "Post-it", title: "A Little Space to Think",
+    id: "post-it", year: 2022, client: "Post-it", title: "A Little Space to Think",
     line: "We made the humble note relevant again, when the world was glued to screens in COVID lockdown.",
     role: "Film / Digital / Participation", result: "People reached for a pen again.",
     image: "assets/postit-1.jpg", thumb: "assets/postit-seq-03.jpg",
@@ -125,26 +136,26 @@ const projects = [
     awards: ["AWARD ’22 Bronze", "AWARD ’22 2× Finalist", "Immortal ANZ Finalist", "MAD STARS Finalist", "Bestads Interactive"],
     media: [
       { type: "embed", title: "Post-it — case study", src: "https://player.vimeo.com/video/1195858195", poster: "assets/postit-1.jpg" },
-      { type: "imageGrid", items: [
+      { type: "imageGrid", third: true, items: [
         { title: "Idea board", src: "assets/postit-seq-01.jpg" },
-        { title: "Idea board", src: "assets/postit-seq-02.jpg" }
-      ] },
-      { type: "image", title: "Idea board", src: "assets/postit-seq-03.jpg" }
+        { title: "Idea board", src: "assets/postit-seq-02.jpg" },
+        { title: "Idea board", src: "assets/postit-seq-03.jpg" }
+      ] }
     ]
   },
   {
-    id: "bulla", client: "Bulla Family Dairy", title: "Chief Cottage Cheese Officer",
+    id: "bulla", year: 2024, client: "Bulla Family Dairy", title: "Chief Cottage Cheese Officer",
     line: "We created a lovable, cringeworthy cottage-cheese influencer for Australia’s most beloved dairy company. She blew up on the TikToks, landed on The Gruen Transfer, and even earned real media for selling too much cottage cheese.",
     role: "Character / Social / Earned", result: "Sold too much cottage cheese.",
     image: "assets/bulla-1.jpg", thumb: "assets/bulla-seq-01.png",
     watch: "https://vimeo.com/951795401",
     awards: ["B&T ’24 Best Digital — Winner", "B&T ’24 Bravery Finalist", "B&T ’24 Social Finalist", "AWARD ’25 Finalist"],
     media: [
-      { type: "image", title: "Meet Margaret", src: "assets/bulla-seq-01.png" },
       { type: "embed", title: "Bulla on Gruen", src: "https://player.vimeo.com/video/951795401", poster: "assets/bulla-1.jpg" },
       { type: "embed", title: "Intro", src: "https://player.vimeo.com/video/1059403358", poster: "assets/bulla-intro-poster.jpg", orientation: "portrait", autoplay: true },
       { type: "embed", title: "POV", src: "https://player.vimeo.com/video/1059403352", poster: "assets/bulla-pov-poster.jpg", orientation: "portrait", autoplay: true },
-      { type: "embed", title: "Eat in a Day", src: "https://player.vimeo.com/video/1059403329", poster: "assets/bulla-eat-poster.jpg", orientation: "portrait", autoplay: true }
+      { type: "embed", title: "Eat in a Day", src: "https://player.vimeo.com/video/1059403329", poster: "assets/bulla-eat-poster.jpg", orientation: "portrait", autoplay: true },
+      { type: "image", title: "Meet Margaret", src: "assets/bulla-seq-01.png" }
     ]
   }
 ];
@@ -152,22 +163,23 @@ const projects = [
 const awardsData = [
   { org: "Cannes Young Lions", items: [["Global Gold", "2023 — Digital — Little Learners League"], ["Australian National Gold", "2023 — Digital"]] },
   { org: "Spikes Asia", items: [["Silver Spike", "2026 — Retail Promotions — Hard Rated Homecoming"]] },
+  { org: "Effie Awards Aotearoa", items: [["Silver", "2026 — Most Original Thinking — X by Long White"], ["2× Bronze", "2026 — Beverages / New Product or Service — Hard Rated"]] },
   { org: "B&T Awards", items: [["Winner", "2024 — Best Digital Campaign — Bulla Margaret"], ["Finalist", "2024 — Award for Bravery — Bulla Margaret"], ["Finalist", "2024 — Best Use of Social — Bulla Margaret"]] },
-  { org: "AWARD Awards", items: [["Bronze", "2022 — Best Use of Social — Post-it"], ["2× Finalist", "2022 — Integrated & Digital — Post-it"], ["Finalist", "2025 — Community — Bulla Margaret"], ["Bronze", "2025 — PR & Promotion — WWF The Finger"]] },
-  { org: "AXIS Awards", wide: true, items: [["2× Silver", "2025 — No Ugly Gut"], ["2× Bronze", "2025 — No Ugly Gut"], ["3× Bronze", "2025 — WWF The Finger"], ["2× Bronze", "2026 — Hard Rated Homecoming"], ["3× Finalist", "2026 — Hard Rated Homecoming"], ["Silver", "2026 — Radio Campaign — Shanty for Missing Chums"], ["2× Bronze", "2026 — Radio — Shanty for Missing Chums"], ["7× Finalist", "2026 — Sugar Liquidation Sale"]] },
-  { org: "Cairns Crocodiles", items: [["Bronze", "2025 — Data-Driven — WWF The Finger"], ["Shortlist", "2025 — Changing the World — WWF"], ["Finalist", "2026 — Hard Rated Homecoming"]] },
+  { org: "AWARD Awards", items: [["Bronze", "2022 — Best Use of Social — Post-it"], ["2× Finalist", "2022 — Integrated & Digital — Post-it"], ["Finalist", "2025 — Community — Bulla Margaret"], ["Bronze", "2025 — PR & Promotion — WWF The Finger"], ["Finalist", "2025 — Integrated Campaign — WWF The Finger"], ["Finalist", "2026 — Hard Rated Homecoming"], ["Finalist", "2026 — Product Launch — Sugar Liquidation Sale"], ["Finalist", "2026 — Shanty for Missing Chums"]] },
+  { org: "AXIS Awards", wide: true, items: [["2× Silver", "2025 — No Ugly Gut"], ["2× Bronze", "2025 — No Ugly Gut"], ["3× Bronze", "2025 — WWF The Finger"], ["Finalist", "2025 — WWF The Finger"], ["2× Bronze", "2026 — Hard Rated Homecoming"], ["3× Finalist", "2026 — Hard Rated Homecoming"], ["Silver", "2026 — Radio Campaign — Shanty for Missing Chums"], ["2× Bronze", "2026 — Radio — Shanty for Missing Chums"], ["7× Finalist", "2026 — Sugar Liquidation Sale"]] },
+  { org: "Cairns Crocodiles", items: [["Bronze", "2025 — Data-Driven — WWF The Finger"], ["Shortlist", "2025 — Changing the World — WWF"], ["2× Finalist", "2026 — Hard Rated Homecoming"]] },
   { org: "Webby Awards", items: [["Honoree", "2025 — Non-Profit — WWF: Give Shane Jones The Finger"]] },
   { org: "MAD STARS", items: [["Finalist", "2022 — Post-it A Little Space to Think"]] },
-  { org: "Mumbrella", items: [["Shortlist", "2026 — Hard Rated Homecoming"], ["Shortlist", "2026 — Sugar Liquidation Sale"]] },
+  { org: "Mumbrella", items: [["Winner", "2026 — Hard Rated Homecoming"], ["Shortlist", "2026 — Sugar Liquidation Sale"]] },
+  { org: "Little Black Book", items: [["Work of the Week", "AUNZ — No Ugly Gut"]] },
   { org: "The Immortal Awards", items: [["ANZ Finalist", "2022 — Post-it A Little Space to Think"]] },
   { org: "Bestads", wide: true, items: [["Best Radio", "Black Heart — Shanty for Missing Chums"], ["Best Interactive", "X by Long White"], ["Best Interactive", "Post-it"], ["Best Print", "Hard Rated Official Apology"], ["Best Outdoor", "No Ugly Gut"], ["Best Outdoor", "realestate.co.nz Flatmates"]] }
 ];
 
-const tickerItems = ["Cannes Young Lions — Global Gold", "Spikes Asia Silver", "Webby Honoree", "B&T Best Digital", "AXIS Metal ×12", "Art Direction", "Copywriting"];
-
 /* signature colour per project — drives a duotone tint for each panel + its index hover */
 const tones = {
-  "hard-rated": "#b3741a",   // amber / ochre
+  "abc-know-your-local": "#9a6440", // pub-timber brown
+  "hard-rated": "#7c8791",   // gunmetal grey
   "wwf": "#1c7d57",          // forest green
   "x-long-white": "#8e3cc7", // electric purple
   "realestate": "#1f6fb8",   // signpost blue
@@ -181,33 +193,10 @@ const TOTAL = String(projects.length).padStart(2, "0");
 const pad2 = (n) => String(n).padStart(2, "0");
 const esc = (s = "") => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/* ---------- render: work index ---------- */
-function renderWorkIndex() {
-  const list = document.querySelector("[data-worklist]");
-  if (!list) return;
-  list.innerHTML = projects.map((p, i) => `
-    <a class="worklist-row" href="#${p.id}" data-preview-src="${p.thumb || p.image}" style="--accent: ${tones[p.id]}">
-      <span class="worklist-num">(${pad2(i + 1)} / ${TOTAL})</span>
-      <span class="worklist-client">${esc(p.client)}</span>
-      <span class="worklist-meta">
-        <span class="worklist-title">${esc(p.title)}</span>
-        <span class="worklist-role">${esc(p.role)}</span>
-      </span>
-    </a>`).join("");
-}
-
-/* ---------- render: overlay nav ---------- */
-function renderOverlayNav() {
-  const list = document.querySelector("[data-overlay-list]");
-  if (!list) return;
-  list.innerHTML = projects.map((p) => `
-    <li><a href="#${p.id}" data-overlay-link>${esc(p.client)}<small>${esc(p.title)}</small></a></li>`).join("");
-}
-
 /* ---------- render: media ---------- */
 function mediaImage(item, cls) {
   return `<figure class="media-unit ${cls}">
-      <img src="${item.src}" alt="${esc(item.title || "")}" loading="lazy" decoding="async" />
+      <div class="media-frame"><img src="${item.src}" alt="${esc(item.title || "")}" loading="lazy" decoding="async" /></div>
     </figure>`;
 }
 function mediaEmbed(item) {
@@ -258,7 +247,7 @@ function mediaTrack(image, audio, i) {
     </div>`;
 }
 
-function renderMedia(project) {
+function renderMedia(project, skin = {}) {
   const m = project.media;
   const out = [];
   let i = 0;
@@ -292,7 +281,7 @@ function renderMedia(project) {
     if (item.type === "video") { out.push(mediaVideoFile(item)); i += 1; continue; }
 
     if (item.type === "imageGrid") {
-      out.push(item.items.map((g) => mediaImage(g, "media-unit--half")).join(""));
+      out.push(item.items.map((g) => mediaImage(g, "media-unit--half" + (item.third ? " media-unit--third" : ""))).join(""));
       i += 1; continue;
     }
 
@@ -302,54 +291,35 @@ function renderMedia(project) {
     }
     i += 1;
   }
+  // a big stat (or a line) set between the tiles
+  if (skin.pull) {
+    const at = Math.min(skin.pullAt ?? 1, out.length);
+    out.splice(at, 0, `<div class="case-pull ${skin.pullKind === "quote" ? "case-pull--quote" : ""}" data-reveal><b>${esc(skin.pull).replace("×", '<span class="x">×</span>')}</b>${skin.pullLabel ? `<span>${esc(skin.pullLabel)}</span>` : ""}</div>`);
+  }
   return out.join("");
 }
 
-/* ---------- render: case panels ---------- */
-function renderCases() {
-  const wrap = document.querySelector("[data-cases]");
-  if (!wrap) return;
-  wrap.innerHTML = projects.map((p, i) => {
-    const num = pad2(i + 1);
-    const theme = i % 2 === 0 ? "tint-dark" : "tint-light";
-    return `
-    <section class="case panel panel--${theme}" id="${p.id}" data-panel="case" style="--tone: ${tones[p.id]}" data-hud-index="(${num} / ${TOTAL})" data-hud-label="${esc(p.client)}">
-      <div class="case-head">
-        <p class="case-top" data-reveal>
-          <span class="case-client">${esc(p.client)}</span>
-        </p>
-        <h2 class="case-title" data-reveal><span>${esc(p.title)}</span><span class="case-index">(${num})</span></h2>
-        <div class="case-info">
-          <p class="case-line" data-reveal>${esc(p.line)}</p>
-          <dl class="case-specs" data-reveal data-delay="1">
-            <div class="case-spec"><dt>Discipline</dt><dd>${esc(p.role)}</dd></div>
-            <div class="case-spec"><dt>Result</dt><dd>${esc(p.result)}</dd></div>
-          </dl>
-        </div>
-        ${p.awards?.length ? `<div class="case-awards" data-reveal data-delay="2"><span class="label">Hardware</span>${p.awards.map((a) => `<span class="tag">${esc(a)}</span>`).join("")}</div>` : ""}
-      </div>
-      <div class="case-media" data-reveal data-delay="1">${renderMedia(p)}</div>
-    </section>`;
-  }).join("");
+/* ---------- render: awards (opens in the stage, like a project) ---------- */
+function awardTally() {
+  const t = { gold: 0, silver: 0, bronze: 0, best: 0, short: 0 };
+  awardsData.forEach((a) => a.items.forEach(([x]) => {
+    const n = parseInt(x.match(/^(\d+)×/)?.[1] || "1", 10);
+    const s = x.toLowerCase();
+    if (/gold/.test(s)) t.gold += n;
+    else if (/silver/.test(s)) t.silver += n;
+    else if (/bronze/.test(s)) t.bronze += n;
+    else if (/winner|^best|work of the week/.test(s)) t.best += n;
+    else t.short += n;
+  }));
+  const cells = [["Gold", t.gold], ["Silver", t.silver], ["Bronze", t.bronze], ["Best of", t.best], ["Shortlisted", t.short]];
+  return `<ul class="award-tally" aria-label="Award totals">${cells.map(([k, v]) => `<li data-reveal><b>${v}</b><span>${k}</span></li>`).join("")}</ul>`;
 }
-
-/* ---------- render: awards ---------- */
-function renderAwards() {
-  const board = document.querySelector("[data-awards]");
-  if (!board) return;
-  board.innerHTML = awardsData.map((a) => `
+function awardCards() {
+  return awardsData.map((a) => `
     <article class="award-card ${a.wide ? "award-card--wide" : ""}" data-reveal>
       <h3>${esc(a.org)}</h3>
       <ul>${a.items.map(([t, d]) => `<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join("")}</ul>
     </article>`).join("");
-}
-
-/* ---------- render: ticker ---------- */
-function renderTicker() {
-  const track = document.querySelector("[data-ticker]");
-  if (!track) return;
-  const row = tickerItems.map((t) => `<span>${esc(t)}</span>`).join("");
-  track.innerHTML = row + row; // doubled for seamless loop
 }
 
 /* =============================================================
@@ -358,8 +328,8 @@ function renderTicker() {
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-function initReveal() {
-  const targets = document.querySelectorAll("[data-reveal]");
+function initReveal(root = document) {
+  const targets = root.querySelectorAll("[data-reveal]");
   if (!("IntersectionObserver" in window)) {
     targets.forEach((t) => t.classList.add("is-in"));
     return;
@@ -378,8 +348,8 @@ function initFaviconCycle() {
   if (!link || !canvas.getContext) return;
   canvas.width = canvas.height = 64;
   const ctx = canvas.getContext("2d");
-  // the 8 project tones, in the same order as the hero-hue keyframes
-  const TONES = ["#b3741a", "#1c7d57", "#8e3cc7", "#1f6fb8", "#8c2747", "#c8463a", "#c8930c", "#2f8fb5"];
+  // the project tones, in the same order as the hero-hue keyframes
+  const TONES = Object.values(tones);
   let i = 0;
   const draw = () => {
     const color = TONES[i++ % TONES.length];
@@ -401,55 +371,8 @@ function initFaviconCycle() {
   else start();
 }
 
-function initHud() {
-  const hudIndex = document.querySelector("[data-hud-index]");
-  const hudLabel = document.querySelector("[data-hud-label]");
-  const panels = Array.from(document.querySelectorAll("[data-panel]"));
-  if (!panels.length) return;
-  const labels = { hero: ["(00 / " + TOTAL + ")", "Intro"], index: ["(✦)", "The Index"], awards: ["(✦)", "Shiny Nonsense"], contact: ["(→)", "Slide In"] };
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const el = e.target;
-      let idx = el.dataset.hudIndex, lab = el.dataset.hudLabel;
-      const fallback = labels[el.dataset.panel];
-      if (!idx && fallback) { idx = fallback[0]; lab = fallback[1]; }
-      if (hudIndex && idx) hudIndex.innerHTML = idx;
-      if (hudLabel && lab) hudLabel.textContent = lab;
-    });
-  }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
-  panels.forEach((p) => io.observe(p));
-}
-
-function initWorklistPreview() {
-  const preview = document.querySelector("[data-preview]");
-  const img = preview?.querySelector("img");
-  const rows = document.querySelectorAll(".worklist-row");
-  if (!preview || !img || !canHover || reduceMotion) return;
-
-  let tx = 0, ty = 0, cx = 0, cy = 0, raf = null, visible = false;
-  const loop = () => {
-    cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
-    preview.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
-    raf = visible ? requestAnimationFrame(loop) : null;
-  };
-  const hide = () => { if (!visible) return; visible = false; preview.classList.remove("is-visible"); };
-  rows.forEach((row) => {
-    row.addEventListener("mouseenter", (ev) => {
-      img.src = row.dataset.previewSrc;
-      tx = cx = ev.clientX; ty = cy = ev.clientY; // appear at the cursor — no fly-in from a stale spot
-      visible = true; preview.classList.add("is-visible");
-      if (!raf) loop();
-    });
-    row.addEventListener("mousemove", (ev) => { tx = ev.clientX; ty = ev.clientY; });
-    row.addEventListener("mouseleave", hide);
-  });
-  // dismiss the floating preview on scroll — otherwise it sticks/jumps as rows slide out from under the cursor
-  window.addEventListener("scroll", hide, { passive: true });
-}
-
-function initVideos() {
-  const boxes = [...document.querySelectorAll(".video")];
+function initVideos(root = document) {
+  const boxes = [...root.querySelectorAll(".video")];
   if (!boxes.length) return;
   const entries = []; // { box, player, sound, muted }
   const fileVideos = []; // self-hosted <video> elements (click-to-play files)
@@ -546,9 +469,7 @@ function initVideos() {
   });
 
   // load the Vimeo SDK to manage cross-pausing + pause/resume on scroll
-  const sdk = document.createElement("script");
-  sdk.src = "https://player.vimeo.com/api/player.js";
-  sdk.onload = () => {
+  const startSdk = () => {
     if (!window.Vimeo?.Player) return;
     if ("IntersectionObserver" in window) {
       io = new IntersectionObserver((obs) => {
@@ -566,7 +487,17 @@ function initVideos() {
       if (box.classList.contains("is-loaded") && iframe) register(box, iframe, !!box.dataset.video);
     });
   };
-  document.head.appendChild(sdk);
+  if (window.Vimeo?.Player) startSdk();
+  else {
+    let sdk = document.querySelector("script[data-vimeo-sdk]");
+    if (!sdk) {
+      sdk = document.createElement("script");
+      sdk.src = "https://player.vimeo.com/api/player.js";
+      sdk.dataset.vimeoSdk = "";
+      document.head.appendChild(sdk);
+    }
+    sdk.addEventListener("load", startSdk);
+  }
 }
 
 function fmtTime(v) {
@@ -574,8 +505,8 @@ function fmtTime(v) {
   const m = Math.floor(v / 60), s = Math.floor(v % 60).toString().padStart(2, "0");
   return `${m}:${s}`;
 }
-function initAudio() {
-  const tracks = Array.from(document.querySelectorAll("[data-track]"));
+function initAudio(root = document) {
+  const tracks = Array.from(root.querySelectorAll("[data-track]"));
   tracks.forEach((track) => {
     const audio = track.querySelector("audio");
     const btn = track.querySelector(".track-play");
@@ -609,79 +540,377 @@ function initAudio() {
   });
 }
 
-// Robust in-page jump: land the section at the top, then keep it pinned while
-// lazy images ABOVE it finish loading and grow the page — otherwise an instant
-// jump lands on a stale position and you end up short of (or past) the project.
-// Bails the moment the user scrolls themselves, so it never fights them.
-let cancelJump = null;
-function jumpTo(target) {
-  if (!target) return;
-  if (cancelJump) cancelJump();
-  const land = () => target.scrollIntoView({ behavior: "instant", block: "start" });
-  land();
-  const pending = [...document.images].filter((im) => !im.complete);
-  if (!pending.length) return;
-  let active = true, remaining = pending.length;
-  const stop = () => {
-    if (!active) return;
-    active = false;
-    pending.forEach((im) => { im.removeEventListener("load", onSettle); im.removeEventListener("error", onSettle); });
-    ["wheel", "touchmove", "keydown"].forEach((ev) => window.removeEventListener(ev, stop, true));
-    clearTimeout(timer);
-    cancelJump = null;
-  };
-  const onSettle = () => { if (!active) return; land(); if (--remaining <= 0) stop(); };
-  pending.forEach((im) => { im.addEventListener("load", onSettle); im.addEventListener("error", onSettle); });
-  ["wheel", "touchmove", "keydown"].forEach((ev) => window.addEventListener(ev, stop, true));
-  const timer = setTimeout(stop, 10000); // safety net; normally stops once all pending images settle
-  cancelJump = stop;
+
+/* =============================================================
+   SKINS — each project opens in its own look and feel.
+   bg / fg / accent: colours. layout: tile arrangement (see styles.css).
+   wght / wdth / tcase: how the Bricolage headline is set. nameSize: headline size in container-width units.
+   ============================================================= */
+const skins = {
+  "abc-know-your-local": { bg: "#ffffff", fg: "#6b4226", accent: "#c8102e", layout: "notes", wght: 800, wdth: 100, tcase: "none", nameSize: "11cqw" },
+  "hard-rated":   { bg: "#ffffff", fg: "#3b444c", accent: "#3b444c", layout: "broadsheet", wght: 800, wdth: 100, tcase: "uppercase", nameSize: "9.4cqw", pull: "No.1", pullAt: 1, pullLabel: "selling RTD, three weeks after launch." },
+  "wwf":          { bg: "#ffffff", fg: "#1c7d57", accent: "#0d3f2c", layout: "wall",       wght: 800, wdth: 100, tcase: "uppercase", nameSize: "10.5cqw", pull: "40,000+", pullAt: 1, pullLabel: "fingers given to Shane.", tls: "-0.01em" },
+  "x-long-white": { bg: "#ffffff", fg: "#8e3cc7", accent: "#5a1f86", layout: "sale",       wght: 800, wdth: 100, tcase: "uppercase", nameSize: "9.4cqw" },
+  "realestate":   { bg: "#ffffff", fg: "#1f6fb8", accent: "#0c2f55", layout: "drive",      wght: 700, wdth: 100, tcase: "none", nameSize: "9cqw" },
+  "black-heart":  { bg: "#ffffff", fg: "#3a0f1d", accent: "#8a2a47", layout: "ballad",     wght: 400, wdth: 100, tcase: "none",      nameSize: "12.5cqw", tfont: "Italianno", tls: "0" },
+  "no-ugly":      { bg: "#ffffff", fg: "#c8463a", accent: "#7d1f17", layout: "billboard",  wght: 800, wdth: 75,  tcase: "uppercase", nameSize: "11.5cqw", pull: "Beauty is gut deep.", pullKind: "quote", pullAt: 99 },
+  "post-it":      { bg: "#ffffff", fg: "#168079", accent: "#168079", layout: "notes",      wght: 700, wdth: 100, tcase: "none",      nameSize: "9.6cqw" },
+  "bulla":        { bg: "#ffffff", fg: "#0d3b4f", accent: "#2f8fb5", layout: "memo",       wght: 700, wdth: 100, tcase: "none",      nameSize: "9.2cqw" }
+};
+
+/* original order, as written in the projects list above */
+const order = projects;
+const rnd = (a, b) => (Math.random() * (b - a) + a).toFixed(1);
+
+/* ---------- pixel resolve (leslie.work-style) ---------- */
+const PIXEL_STEPS = [5, 10, 20, 40, 80, 0]; // 0 = full resolution
+function drawPixelated(ctx, img, cw, ch, blocks) {
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  if (!iw || !ih) return;
+  const r = Math.max(cw / iw, ch / ih), sw = cw / r, sh = ch / r;
+  const sx = (iw - sw) / 2, sy = (ih - sh) / 2;
+  ctx.clearRect(0, 0, cw, ch);
+  if (!blocks) { ctx.imageSmoothingEnabled = true; ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch); return; }
+  const bw = Math.max(2, Math.round(blocks)), bh = Math.max(2, Math.round(blocks * ch / cw));
+  const tmp = drawPixelated.tmp || (drawPixelated.tmp = document.createElement("canvas"));
+  tmp.width = bw; tmp.height = bh;
+  const t = tmp.getContext("2d");
+  t.imageSmoothingEnabled = true;
+  t.drawImage(img, sx, sy, sw, sh, 0, 0, bw, bh);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(tmp, 0, 0, bw, bh, 0, 0, cw, ch);
 }
-function hrefTarget(a) {
-  const href = a.getAttribute("href") || "";
-  return href.startsWith("#") && href.length > 1 ? document.getElementById(href.slice(1)) : null;
+function resolveCanvas(canvas, img, delay, onDone) {
+  const ctx = canvas.getContext("2d");
+  const token = (canvas._token = Symbol());
+  let i = 0;
+  const tick = () => {
+    if (canvas._token !== token) return;
+    drawPixelated(ctx, img, canvas.width, canvas.height, PIXEL_STEPS[i]);
+    i += 1;
+    if (i < PIXEL_STEPS.length) setTimeout(tick, delay);
+    else if (onDone) onDone();
+  };
+  tick();
+}
+const imgCache = new Map();
+function loadImg(src) {
+  if (!imgCache.has(src)) {
+    imgCache.set(src, new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }));
+  }
+  return imgCache.get(src);
 }
 
-function initNav() {
-  const toggle = document.querySelector(".menu-toggle");
-  const overlay = document.querySelector("[data-overlay]");
-  const setOpen = (open) => {
-    if (!toggle) return;
-    document.body.classList.toggle("nav-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.querySelector(".menu-toggle-text").textContent = open ? "Close" : "Index";
-  };
-  if (toggle && overlay) {
-    overlay.hidden = false;
-    toggle.addEventListener("click", () => setOpen(!document.body.classList.contains("nav-open")));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
-  }
-  // both the slide-in overlay AND the on-page work index point at the same sections
-  document.querySelectorAll("[data-overlay-link], .worklist-row").forEach((a) => {
-    a.addEventListener("click", (e) => {
-      const target = hrefTarget(a);
-      if (a.matches("[data-overlay-link]")) setOpen(false);
-      if (target) {
-        e.preventDefault();
-        history.replaceState(null, "", a.getAttribute("href"));
-        jumpTo(target);
-      }
+/* tiles inside an open project resolve from pixels as they scroll into view */
+function initPixelTiles(root) {
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+  const targets = [...root.querySelectorAll(".media-unit img, .video-poster, .track-cover img")];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      pixelIn(e.target);
     });
+  }, { threshold: 0.12 });
+  targets.forEach((t) => io.observe(t));
+}
+function pixelIn(img) {
+  const box = img.parentElement;
+  if (!box) return;
+  const go = () => {
+    const r = box.getBoundingClientRect();
+    const w = Math.round(r.width), h = Math.round(r.height);
+    if (!w || !h || !box.isConnected) return;
+    const veil = document.createElement("canvas");
+    veil.className = "pixel-veil";
+    veil.width = w; veil.height = h;
+    box.appendChild(veil);
+    resolveCanvas(veil, img, 90 + Math.random() * 70, () => {
+      veil.classList.add("is-done");
+      setTimeout(() => veil.remove(), 450);
+    });
+  };
+  if (img.complete && img.naturalWidth) go();
+  else img.addEventListener("load", go, { once: true });
+}
+
+/* ---------- render: the sentence ---------- */
+const CONTACT = [
+  { mail: "zacnairn3@gmail.com", in: "https://www.linkedin.com/in/zacnairn/" },
+  { mail: "caseyclarke@outlook.com.au", in: "https://www.linkedin.com/in/casey-clarke/" }
+];
+/* a name as words (and a break after any dot); the closing "&" lives inside the last piece so it can never wrap onto its own line */
+function nameHtml(name, tail) {
+  const words = name.split(" ").map((w) => w.split(/(?<=\.)(?=\w)/));
+  return words.map((parts, wi) => parts.map((s, pi) => {
+    const last = wi === words.length - 1 && pi === parts.length - 1;
+    return `<span class="w">${esc(s)}${last ? tail : ""}</span>`;
+  }).join("<wbr>")).join(" ");
+}
+function renderSentence() {
+  const ol = document.querySelector("[data-sentence]");
+  if (!ol) return;
+  const n = order.length;
+  const scatter = () => `--dx:${rnd(-110, 110)}px;--dy:${rnd(-80, 80)}px;--r:${rnd(-9, 9)}deg`;
+  const ampSpan = (cls) => `<span class="amp ${cls}" aria-hidden="true">&amp;</span>`;
+  // size follows the position in the list: 1 at the top, down to 0.34 at the bottom
+  const parts = order.map((p, i) => {
+    const SAME_SIZE = true; // set false to step the names down the list again
+          const scale = SAME_SIZE ? 1 : 1 - (i * 0.66) / Math.max(1, n - 1);
+    const first = i === 0, last = i === n - 1;
+    const name = p.short || p.client; // short name on the home sentence, full name on the project page
+    return `<li data-first="${esc(name[0])}" data-last="${esc(name.slice(-1))}" style="--i:${i};--scale:${scale.toFixed(3)};--chars:${name.length};--tone:${tones[p.id]};${scatter()}">${first ? "" : ampSpan("amp--lead")}<a class="word" href="#${p.id}" data-id="${p.id}" aria-label="${esc(p.client)} — ${esc(p.title)}">${nameHtml(name, last ? "" : ampSpan("amp--trail"))}</a><wbr></li>`;
   });
-  // a deep link landing straight on #project needs the same anti-shift treatment
-  if (location.hash.length > 1) {
-    const el = document.getElementById(location.hash.slice(1));
-    if (el) requestAnimationFrame(() => jumpTo(el));
+  ol.innerHTML = parts.join("");
+  // the contact block sits on its own, pinned bottom left, smaller than the names
+  const contact = document.querySelector("[data-contact]");
+  if (contact) contact.innerHTML = `<span class="contact-lead">Slide in. Professionally ↓</span>${CONTACT.map((c) => `<span class="mail"><a class="word" href="mailto:${c.mail}">${c.mail}</a><a class="sent-in" href="${c.in}" target="_blank" rel="noopener">LinkedIn ↗</a></span>`).join("")}`;
+}
+
+/* even ampersands: measure the real ink at each end of every name and set the gaps so the "&" sits the same distance
+   from the letter before it and the letter after it, whatever those letters are (T, F, D, W ...) */
+function fitAmps() {
+  const ol = document.querySelector("[data-sentence]");
+  if (!ol) return;
+  const ctx = document.createElement("canvas").getContext("2d");
+  const GAP = 0.075; // visible gap, in em
+  const bearings = (el, ch) => {
+    const cs = getComputedStyle(el);
+    ctx.font = `${cs.fontWeight} 200px ${cs.fontFamily}`;
+    const m = ctx.measureText(ch);
+    return { l: -m.actualBoundingBoxLeft / 200, r: (m.width - m.actualBoundingBoxRight) / 200 };
+  };
+  const lis = [...ol.querySelectorAll("li:not(.sentence-break):not(.sentence-contact)")];
+  lis.forEach((li, i) => {
+    const word = li.querySelector(".word"), amp = li.querySelector(".amp--trail");
+    if (!word || !amp) return;
+    const ls = parseFloat(getComputedStyle(word).letterSpacing) / parseFloat(getComputedStyle(word).fontSize) || 0;
+    const last = li.dataset.last;
+    const left = GAP - bearings(word, last).r - ls - bearings(amp, "&").l;
+    let right = 0;
+    const nextWord = lis[i + 1]?.querySelector(".word");
+    if (nextWord) right = GAP - bearings(amp, "&").r - ls - bearings(nextWord, lis[i + 1].dataset.first).l;
+    amp.style.marginLeft = Math.max(-0.06, left).toFixed(3) + "em";
+    amp.style.marginRight = Math.max(0, right).toFixed(3) + "em";
+  });
+}
+
+/* make the sentence fill the page: find the biggest base size that still fits the space between the top bar and the bottom band */
+/* keep a short last word on the same line as the word before it, so a headline never ends on a lone word */
+function noWidow(t) {
+  return esc(t).replace(/ (\S{1,6})$/, "&nbsp;$1");
+}
+
+function fitSentence() {
+  const ol = document.querySelector("[data-sentence]");
+  const homeEl = document.querySelector("[data-home]");
+  if (!ol || !homeEl || document.body.classList.contains("stage-open")) return;
+  fitAmps();
+  const cs = getComputedStyle(homeEl);
+  const target = homeEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  // the dogs and the Cannes plate stay put; the sentence grows until it would touch them
+  const contact = document.querySelector("[data-contact]");
+  if (contact) homeEl.style.setProperty("--contact-h", contact.offsetHeight + "px"); // Lola and the plate sit above it
+  const obstacles = [...document.querySelectorAll(".home .hero-plate, .home .hero-dog, .home-contact")].map((e) => {
+    const t = e.style.animation; e.style.animation = "none";
+    const r = e.getBoundingClientRect(); e.style.animation = t; return r;
+  });
+  // layout is not monotonic (wraps change), so walk down from big to small and take the first size that fits
+  const fits = () => {
+    const box = ol.getBoundingClientRect();
+    // measure the text itself (block elements report a full-width box)
+    const parts = [...ol.querySelectorAll(".w, .mail .word, .sent-in, .word--plain")].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); });
+    if (box.height > target) return false;
+    if (parts.some((r) => r.right > box.right + 1)) return false;
+    return !obstacles.some((o) => parts.some((r) => r.right > o.left - 8 && r.left < o.right + 8 && r.bottom > o.top - 2 && r.top < o.bottom + 2));
+  };
+  let lo = 20;
+  for (let s = 300; s >= 20; s -= 1) {
+    ol.style.setProperty("--base", s + "px");
+    fitLeading();
+    if (fits()) { lo = s; break; }
   }
+  ol.style.setProperty("--base", lo + "px");
+  fitLeading();
+}
+
+/* leading: keep the visual gap between lines the same all the way down the list.
+   The gap between two lines is (lineHeight - 0.66) x font size (0.66 = cap height), so line height = 0.66 + gap / size. */
+function fitLeading() {
+  const ol = document.querySelector("[data-sentence]");
+  if (!ol) return;
+  const gap = Math.max(7, Math.min(22, ol.clientWidth * 0.0115)); // roomy enough that the ampersands never touch the line below
+  ol.querySelectorAll("li:not(.sentence-break):not(.sentence-contact)").forEach((li) => {
+    const fs = parseFloat(getComputedStyle(li).fontSize);
+    li.style.lineHeight = (0.66 + gap / fs).toFixed(3);
+  });
+}
+
+/* ---------- render: one open project, in its own skin ---------- */
+function caseMarkup(p) {
+  const s = skins[p.id] || skins["hard-rated"];
+  const i = projects.indexOf(p);
+  const pos = order.indexOf(p);
+  const next = order[(pos + 1) % order.length];
+  const vars = `--bg:${s.bg};--fg:${s.fg};--accent:${s.accent};--t-wght:${s.wght};--t-wdth:${s.wdth}%;--t-case:${s.tcase};${s.tfont ? `--t-font:'${s.tfont}',cursive;` : ""}${s.tls ? `--t-ls:${s.tls};` : ""}--name-size:${s.nameSize};--tone:${tones[p.id]}`;
+  return `
+    <section class="case panel stage-panel" data-project="${p.id}" data-layout="${s.layout}" style="${vars}">
+      <div class="case-head">
+        <p class="case-top">
+          <button class="stage-close" type="button" data-close>&amp;&ensp;Go back home</button>
+          <a class="case-mark" href="#" data-close aria-label="Zac and Casey, back to the home page">Z<span class="case-amp">&amp;</span>C<sup>©</sup></a>
+          <span>(${pad2(i + 1)} / ${TOTAL})</span>
+        </p>
+        <h2 class="case-name" data-reveal>${noWidow(p.title)}</h2>
+        <p class="case-sub" data-reveal data-delay="1">${esc(p.client)}</p>
+        <div class="case-info">
+          <p class="case-line" data-reveal>${esc(p.line)}</p>
+          <dl class="case-specs" data-reveal data-delay="1">
+            <div class="case-spec"><dt>Discipline</dt><dd>${esc(p.role)}</dd></div>
+            <div class="case-spec"><dt>Result</dt><dd>${esc(p.result)}</dd></div>
+          </dl>
+        </div>
+        ${p.awards?.length ? `<div class="case-awards" data-reveal data-delay="2">${p.awards.map((a) => `<span class="tag">${esc(a)}</span>`).join("")}</div>` : ""}
+      </div>
+      <div class="case-media">${renderMedia(p, s)}</div>
+      <div class="case-next">
+        <button type="button" data-close>&amp;&ensp;Go back home</button>
+        <a href="#${next.id}" data-go="${next.id}">Next: ${esc(next.client)} →</a>
+      </div>
+    </section>`;
+}
+
+function awardsMarkup() {
+  return `
+    <section class="case panel stage-panel" data-project="awards" data-layout="awards" style="--bg:#2b2b2b;--fg:#f1f0ec;--accent:#ffffff">
+      <div class="case-head">
+        <p class="case-top">
+          <button class="stage-close" type="button" data-close>&amp;&ensp;Go back home</button>
+        </p>
+        <h2 class="panel-title shiny-title" aria-label="Shiny Nonsense"><span class="shiny-word">Shiny</span><br /><span class="shiny-word">Nonsense</span></h2>
+        <p class="panel-sub">A reassuring amount of metal for two people who mostly argue.</p>
+      </div>
+      ${awardTally()}
+      <div class="award-board">${awardCards()}</div>
+      <div class="case-next"><button type="button" data-close>&amp;&ensp;Go back home</button></div>
+    </section>`;
+}
+
+/* =============================================================
+   OPEN / CLOSE
+   ============================================================= */
+const home = document.querySelector("[data-home]");
+const stage = document.querySelector("[data-stage]");
+const hudLabel = document.querySelector("[data-hud-label]");
+let openId = null;
+let openToken = 0;
+
+const setHud = (text) => { if (hudLabel) hudLabel.textContent = text; };
+
+function openProject(id) {
+  const extra = { awards: "Shiny Nonsense" };
+  const p = extra[id] ? { id, client: extra[id] } : projects.find((x) => x.id === id);
+  if (!p || !stage || openId === id) return;
+  const wasOpen = !!openId;
+  stage.querySelectorAll("audio, video").forEach((m) => m.pause());
+  stage.querySelectorAll("iframe").forEach((f) => f.remove());
+  openId = id;
+  const token = ++openToken;
+  stage.innerHTML = id === "awards" ? awardsMarkup() : caseMarkup(p);
+  document.body.classList.toggle("is-awards", id === "awards");
+  stage.scrollTop = 0;
+  home?.classList.add("is-opening");
+  home?.querySelectorAll(".word").forEach((w) => w.classList.toggle("is-chosen", w.dataset.id === id));
+  const show = () => {
+    if (token !== openToken || openId !== id) return;
+    stage.classList.add("is-open");
+    stage.setAttribute("aria-hidden", "false");
+    document.body.classList.add("stage-open");
+    initVideos(stage);
+    initAudio(stage);
+    initReveal(stage);
+    initPixelTiles(stage);
+    setHud(p.client);
+    stage.focus({ preventScroll: true });
+  };
+  if (reduceMotion || wasOpen) show();
+  else setTimeout(show, 460); // let the sentence break apart first
+}
+
+function closeProject() {
+  if (!openId) return;
+  openId = null;
+  openToken += 1;
+  stage.classList.remove("is-open");
+  stage.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("stage-open", "is-awards");
+  stage.querySelectorAll("audio, video").forEach((m) => m.pause());
+  stage.querySelectorAll("iframe").forEach((f) => f.remove()); // stops any film still playing
+  home?.classList.remove("is-opening");
+  home?.querySelectorAll(".word.is-chosen").forEach((w) => w.classList.remove("is-chosen"));
+  setHud("Selected work");
+  setTimeout(() => { if (!openId) stage.innerHTML = ""; }, 560);
+}
+
+/* the URL hash is the source of truth, so links and the back button just work */
+function sync() {
+  const id = location.hash.slice(1);
+  if (id === "awards" || projects.some((p) => p.id === id)) openProject(id);
+  else closeProject();
+}
+function go(hash) {
+  history.pushState(null, "", hash || location.pathname + location.search);
+  sync();
+}
+
+function initOpenClose() {
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("a.word[data-id], [data-go]");
+    if (t) { e.preventDefault(); go("#" + (t.dataset.id || t.dataset.go)); return; }
+    if (e.target.closest("[data-close]")) { e.preventDefault(); go(""); }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && openId) go(""); });
+  window.addEventListener("popstate", sync);
+}
+
+/* ---------- hover preview: a pixelated tile resolves beside the cursor ---------- */
+function initPeek() {
+  const peek = document.querySelector("[data-peek]");
+  const canvas = peek?.querySelector("canvas");
+  if (!peek || !canvas || !canHover) return;
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = null, visible = false;
+  const loop = () => {
+    cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
+    peek.style.transform = `translate3d(${cx + 28}px, ${cy + 20}px, 0)`;
+    raf = visible ? requestAnimationFrame(loop) : null;
+  };
+  const hide = () => { visible = false; peek.classList.remove("is-visible"); };
+  document.querySelectorAll(".word[data-id]").forEach((w) => {
+    const p = projects.find((x) => x.id === w.dataset.id);
+    const src = p?.thumb || p?.image;
+    w.addEventListener("mouseenter", async (ev) => {
+      tx = cx = ev.clientX; ty = cy = ev.clientY;
+      visible = true;
+      const token = (canvas._want = Symbol());
+      const img = await loadImg(src);
+      if (!img || canvas._want !== token || !visible) return;
+      peek.classList.add("is-visible");
+      if (!raf) loop();
+      if (reduceMotion) drawPixelated(canvas.getContext("2d"), img, canvas.width, canvas.height, 0);
+      else resolveCanvas(canvas, img, 70);
+    });
+    w.addEventListener("mousemove", (ev) => { tx = ev.clientX; ty = ev.clientY; });
+    w.addEventListener("mouseleave", hide);
+  });
+  window.addEventListener("scroll", hide, { passive: true });
 }
 
 function initToTop() {
   const toTop = (e) => {
-    if (e) e.preventDefault();              // the logo is <a href="#top"> — native anchor scroll strands mid-lazy-load
-    if (cancelJump) cancelJump();           // stop any in-flight nav re-pin, or it yanks you back to the loaded project
-    history.replaceState(null, "", location.pathname + location.search); // drop the stale #project hash
+    e.preventDefault();
+    if (openId) { go(""); return; }
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   };
-  // the "back to top" button AND the Z&C logo mark both return to the intro
   document.querySelectorAll("[data-to-top], .hud-mark").forEach((el) => el.addEventListener("click", toTop));
 }
 
@@ -762,21 +991,23 @@ function wireDogBarks() {
   ["pointerdown", "touchstart", "keydown"].forEach((ev) => window.addEventListener(ev, unlockAudio, { passive: true }));
   // when the index overlay is open it covers the hero — but the dogs still occupy
   // their layout spot underneath, so a pointermove would otherwise bark "through" it.
-  const navOpen = () => document.body.classList.contains("nav-open");
+  const navOpen = () => document.body.classList.contains("stage-open");
   const setHover = (dog, kind, hovered) => {
     if (navOpen()) hovered = false;
     const was = dog.classList.contains("is-dog-hovered");
     dog.classList.toggle("is-dog-hovered", hovered);
     if (hovered && !was) playDogBark(kind);
   };
-  document.addEventListener("pointermove", (e) => {
+  const checkDogs = (e) => {
     dogs.forEach(({ dog, kind }) => {
       const r = dog.getBoundingClientRect();
       const pad = 18;
       const hovered = e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad;
       setHover(dog, kind, hovered);
     });
-  }, { passive: true });
+  };
+  document.addEventListener("pointermove", checkDogs, { passive: true });
+  document.addEventListener("pointerdown", checkDogs, { passive: true });
   dogs.forEach(({ dog, kind }) => {
     dog.addEventListener("focusin", () => setHover(dog, kind, true));
     dog.addEventListener("focusout", () => setHover(dog, kind, false));
@@ -785,21 +1016,18 @@ function wireDogBarks() {
 }
 
 /* ---------- boot ---------- */
-renderWorkIndex();
-renderOverlayNav();
-renderCases();
-renderAwards();
-renderTicker();
+renderSentence();
+fitSentence();
+window.addEventListener("resize", fitSentence);
+if (document.fonts?.ready) document.fonts.ready.then(fitSentence);
 
 initReveal();
-initHud();
-initWorklistPreview();
-initVideos();
-initAudio();
-initNav();
+initPeek();
+initOpenClose();
 initToTop();
 initFaviconCycle();
 wireDogBarks();
+sync(); // a link straight to #project opens it
 
-// hero entrance on load
-requestAnimationFrame(() => document.querySelector(".hero")?.classList.add("is-in"));
+// entrance on load
+requestAnimationFrame(() => home?.classList.add("is-in"));
