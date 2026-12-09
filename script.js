@@ -707,9 +707,7 @@ function fitSentence() {
   if (!ol || !homeEl || document.body.classList.contains("stage-open")) return;
   fitAmps();
   const cs = getComputedStyle(homeEl);
-  const intro = document.querySelector("[data-intro]");
-  const introH = intro ? intro.offsetHeight + parseFloat(getComputedStyle(intro).marginBottom) : 0; // the names fill what's left under the intro line
-  const target = homeEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - introH;
+  const target = homeEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
   // the dogs and the Cannes plate stay put; the sentence grows until it would touch them
   const contact = document.querySelector("[data-contact]");
   if (contact) homeEl.style.setProperty("--contact-h", contact.offsetHeight + "px"); // Lola and the plate sit above it

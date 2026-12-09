@@ -717,13 +717,3 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
   .reel .video-controls { bottom: 8px; right: 8px; }
   .reel .video-sound { font-size: 0; gap: 0; padding: 11px; }
 }
-
-/* home intro: who we are and what we do, small, above the names */
-.home-intro {
-  margin: clamp(6px, 1.2vh, 14px) 0 clamp(10px, 1.8vh, 22px);
-  font-family: var(--mono); font-size: clamp(12px, 0.95vw, 15px); font-weight: 500; letter-spacing: 0.08em; line-height: 1.4;
-  text-transform: uppercase; color: var(--white);
-}
-.home-intro-amp { color: var(--hero-accent); }
-.home-intro-sep { color: var(--fg-dim); margin: 0 0.3em; }
-@media (max-width: 560px) { .home-intro { font-size: 11px; letter-spacing: 0.06em; } }
