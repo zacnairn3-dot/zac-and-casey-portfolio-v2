@@ -659,7 +659,7 @@ function renderSentence() {
           const scale = SAME_SIZE ? 1 : 1 - (i * 0.66) / Math.max(1, n - 1);
     const first = i === 0, last = i === n - 1;
     const name = p.short || p.client; // short name on the home sentence, full name on the project page
-    return `<li data-first="${esc(name[0])}" data-last="${esc(name.slice(-1))}" style="--i:${i};--scale:${scale.toFixed(3)};--chars:${name.length};--tone:${tones[p.id]};${scatter()}">${first ? "" : ampSpan("amp--lead")}<a class="word" href="#${p.id}" data-id="${p.id}" aria-label="${esc(p.client)} — ${esc(p.title)}">${nameHtml(name, ampSpan("amp--trail"))}</a><wbr></li>`;
+    return `<li data-first="${esc(name[0])}" data-last="${esc(name.slice(-1))}" style="--i:${i};--scale:${scale.toFixed(3)};--chars:${name.length};--tone:${tones[p.id]};${scatter()}">${first ? "" : ampSpan("amp--lead")}<a class="word" href="#${p.id}" data-id="${p.id}" aria-label="${esc(p.client)} — ${esc(p.title)}">${nameHtml(name, last ? "" : ampSpan("amp--trail"))}</a><wbr></li>`;
   });
   ol.innerHTML = parts.join("");
   // the contact block sits on its own, pinned bottom left, smaller than the names
@@ -778,7 +778,7 @@ function caseMarkup(p) {
       </div>
       <div class="case-media">${renderMedia(p, s)}</div>
       <div class="case-next">
-        <button type="button" data-close>&amp;&ensp;Go back home</button>
+        <button type="button" data-close aria-label="Back to the home page">Back<span class="next-amp">&amp;</span>Home</button>
         <a href="#${next.id}" data-go="${next.id}">Next: ${esc(next.client)} →</a>
       </div>
     </section>`;
@@ -794,7 +794,7 @@ function awardsMarkup() {
       ${awardTally()}
       <div class="case-head"><p class="panel-sub award-sub">A reassuring amount of metal for two people who mostly argue.</p></div>
       <div class="award-board">${awardCards()}</div>
-      <div class="case-next"><button type="button" data-close>&amp;&ensp;Go back home</button></div>
+      <div class="case-next"><button type="button" data-close aria-label="Back to the home page">Back<span class="next-amp">&amp;</span>Home</button></div>
     </section>`;
 }
 

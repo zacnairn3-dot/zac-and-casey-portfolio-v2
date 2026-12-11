@@ -624,8 +624,7 @@ body.stage-open .hud { opacity: 0; pointer-events: none; }
   box-shadow: 0 8px 22px rgba(0,0,0,0.35); transition: transform 0.3s var(--ease), opacity 0.3s;
 }
 .corner-pill:hover, .corner-pill:focus-visible { transform: translateY(-1px) scale(1.04); outline: none; }
-.corner-pill span { display: inline-block; transition: transform 0.5s var(--ease); }
-.corner-pill:hover span { transform: rotate(180deg) scale(1.2); }
+.corner-pill span, .case-pill span { color: #0b0b0b; } /* the "&" goes dark against the white words */
 body.is-awards .corner-pill { opacity: 0; pointer-events: none; }
 
 @media (max-width: 560px) { .corner-pill { top: 10px; padding: 7px 13px; font-size: 11px; } .hud { padding-top: 14px; } }
@@ -699,8 +698,11 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
   box-shadow: 0 6px 18px color-mix(in srgb, var(--fg) 22%, transparent); transition: transform 0.3s var(--ease);
 }
 .case-pill:hover, .case-pill:focus-visible { transform: translateY(-1px) scale(1.04); outline: none; }
-.case-pill span { display: inline-block; transition: transform 0.5s var(--ease); }
-.case-pill:hover span { transform: rotate(180deg) scale(1.2); }
+/* projects whose pill is already dark: near-black wouldn't show, so their "&" takes the project's home-list colour */
+.case-next .next-amp { color: #0b0b0b; } /* bottom BACK&HOME: same dark "&" as the pill */
+[data-project="black-heart"] .case-pill span, [data-project="bulla"] .case-pill span, [data-project="hard-rated"] .case-pill span,
+[data-project="black-heart"] .case-next .next-amp, [data-project="bulla"] .case-next .next-amp, [data-project="hard-rated"] .case-next .next-amp { color: var(--tone); }
+[data-layout="awards"] .case-next .next-amp { color: var(--hero-accent); } /* on dark, the "&" cycles like the wordmark's */
 /* Shiny Nonsense sits on dark, like home: light wordmark, and the "&" and pill cycle through the palette */
 [data-layout="awards"] .case-mark { color: var(--fg); }
 [data-layout="awards"] .case-mark .case-amp { color: var(--hero-accent); }
