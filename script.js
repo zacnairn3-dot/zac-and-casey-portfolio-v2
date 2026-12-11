@@ -1022,6 +1022,25 @@ renderSentence();
 fitSentence();
 window.addEventListener("resize", fitSentence);
 if (document.fonts?.ready) document.fonts.ready.then(fitSentence);
+document.fonts?.addEventListener?.("loadingdone", fitSentence); // a font that arrives late still gets a refit
+
+/* hold the list back until Bricolage has loaded, so it doesn't paint big in a fallback face and then jump
+   (first visits on phones). Never wait more than 2.5s. */
+function brandFontReady() {
+  if (!document.fonts) return Promise.resolve();
+  const loaded = () => [...document.fonts].some((f) => f.family.replace(/["']/g, "") === "Bricolage Grotesque" && f.status === "loaded");
+  return new Promise((resolve) => {
+    const check = () => { if (loaded()) resolve(); };
+    document.fonts.load('800 50px "Bricolage Grotesque"').then(check, check);
+    document.fonts.addEventListener?.("loadingdone", check);
+    setTimeout(resolve, 2500);
+    check();
+  });
+}
+if (!document.fonts || ![...document.fonts].some((f) => f.family.replace(/["']/g, "") === "Bricolage Grotesque" && f.status === "loaded")) {
+  document.documentElement.classList.add("fonts-pending");
+  brandFontReady().then(() => { fitSentence(); document.documentElement.classList.remove("fonts-pending"); });
+}
 
 initReveal();
 initPeek();

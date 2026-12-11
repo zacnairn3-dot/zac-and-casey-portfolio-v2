@@ -446,6 +446,9 @@ sup { font-size: 0.5em; vertical-align: super; }
 .word:hover, .word:focus-visible { color: var(--tone); outline: none; }
 .sentence:has(.word:hover) .word:not(:hover), .sentence:has(.word:focus-visible) .word:not(:focus-visible) { opacity: 0.36; }
 .js .sentence li { animation: word-in 0.9s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
+/* until the brand font has loaded (see brandFontReady in script.js): keep the list hidden, and start its entrance only once it shows */
+.fonts-pending .sentence, .fonts-pending .home-contact { visibility: hidden; }
+.fonts-pending .sentence li { animation: none !important; }
 @keyframes word-in { from { opacity: 0; transform: translateY(0.25em); } to { opacity: 1; transform: none; } }
 
 /* the sentence breaks apart when a project opens */
