@@ -761,7 +761,7 @@ function caseMarkup(p) {
           <a class="case-mark" href="#" data-close aria-label="Zac and Casey, back to the home page">Z<span class="case-amp">&amp;</span>C</a>
           <span>(${pad2(i + 1)} / ${TOTAL})</span>
         </p>
-        <h2 class="case-name" data-reveal>${noWidow(p.title)}</h2>
+        <h2 class="case-name${s.tcase === "none" ? " case-name--mixed" : ""}" data-reveal>${noWidow(p.title)}</h2>
         <p class="case-sub" data-reveal data-delay="1">${esc(p.client)}</p>
         <div class="case-info">
           <p class="case-line" data-reveal>${esc(p.line)}</p>

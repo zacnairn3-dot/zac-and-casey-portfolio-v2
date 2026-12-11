@@ -488,6 +488,8 @@ body.stage-open { overflow: hidden; }
   line-height: calc(0.66em + clamp(7px, 1.15cqw, 22px)); /* same leading as the home list (fitLeading in script.js): cap height + the same visual gap */
   margin: clamp(24px, 4vw, 56px) 0 0; overflow-wrap: anywhere;
 }
+/* mixed-case titles: enough room that a descender (j, g, y, p) can never touch an ascender (f, l, k) on the line below */
+.case-name--mixed { line-height: 0.88; }
 .case-sub { font-family: var(--mono); font-size: clamp(13px, 1.25vw, 19px); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 1.4em; color: var(--fg); opacity: 0.8; }
 .case-next { max-width: var(--maxw); margin: clamp(56px, 8vw, 120px) auto 0; padding-top: 22px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: var(--mono); font-size: clamp(12px, 1vw, 14px); letter-spacing: 0.08em; text-transform: uppercase; }
 .case-next a { font-family: var(--font); font-weight: 800; font-size: clamp(20px, 2.6vw, 40px); letter-spacing: -0.02em; }
