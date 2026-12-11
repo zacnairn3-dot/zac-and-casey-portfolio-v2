@@ -618,8 +618,8 @@ body.stage-open .hud { opacity: 0; pointer-events: none; }
 
 /* ---- Corner pill: the way to the awards, always in view ---- */
 .corner-pill {
-  position: fixed; z-index: 850; top: 14px; right: var(--pad); display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 16px 9px 18px; border-radius: 999px; background: var(--hero-accent); color: #fff;
+  position: fixed; z-index: 850; top: 14px; right: var(--pad); display: inline-flex; align-items: center; gap: 0;
+  padding: 9px 17px; border-radius: 999px; background: var(--hero-accent); color: #fff;
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
   box-shadow: 0 8px 22px rgba(0,0,0,0.35); transition: transform 0.3s var(--ease), opacity 0.3s;
 }
@@ -628,7 +628,7 @@ body.stage-open .hud { opacity: 0; pointer-events: none; }
 .corner-pill:hover span { transform: rotate(180deg) scale(1.2); }
 body.is-awards .corner-pill { opacity: 0; pointer-events: none; }
 
-@media (max-width: 560px) { .corner-pill { top: 10px; padding: 7px 12px 7px 14px; font-size: 11px; } .hud { padding-top: 14px; } }
+@media (max-width: 560px) { .corner-pill { top: 10px; padding: 7px 13px; font-size: 11px; } .hud { padding-top: 14px; } }
 
 /* the Cannes plate and the copyright line sit in the corner, out of the sentence's way */
 .home-foot { position: absolute; z-index: 2; right: var(--pad); bottom: 44px; margin: 0; }
@@ -685,24 +685,35 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
   position: absolute; top: 16px; left: var(--pad); right: var(--pad); z-index: 2;
   display: flex; justify-content: space-between; align-items: flex-start; gap: 18px;
 }
-.case-mark { font-family: var(--font); font-weight: 800; font-size: 17px; line-height: 21px; letter-spacing: -0.02em; text-transform: uppercase; color: var(--fg); text-decoration: none; }
-.case-mark .case-amp { color: var(--tone, var(--accent)); }
+/* colours follow the home bar: a neutral wordmark, with the "&" and the pill in one colour (here the project's own) */
+.case-mark { font-family: var(--font); font-weight: 800; font-size: 17px; line-height: 21px; letter-spacing: -0.02em; text-transform: uppercase; color: #0b0b0b; text-decoration: none; }
+.case-mark .case-amp { color: var(--fg); }
 .case-mark:hover .case-amp, .case-mark:focus-visible .case-amp { filter: brightness(1.15); }
 .case-mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .case-bar-end { display: flex; align-items: center; gap: 18px; margin-top: -2px; }
 .case-count { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--fg-dim); font-variant-numeric: tabular-nums; }
 .case-pill {
-  display: inline-flex; align-items: center; padding: 9px 16px 9px 18px; border: 0; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; padding: 9px 17px; border: 0; border-radius: 999px; cursor: pointer;
   background: var(--fg); color: var(--bg);
   font-family: var(--mono); font-size: 12px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
   box-shadow: 0 6px 18px color-mix(in srgb, var(--fg) 22%, transparent); transition: transform 0.3s var(--ease);
 }
 .case-pill:hover, .case-pill:focus-visible { transform: translateY(-1px) scale(1.04); outline: none; }
+.case-pill span { display: inline-block; transition: transform 0.5s var(--ease); }
+.case-pill:hover span { transform: rotate(180deg) scale(1.2); }
+/* Shiny Nonsense sits on dark, like home: light wordmark, and the "&" and pill cycle through the palette */
+[data-layout="awards"] .case-mark { color: var(--fg); }
+[data-layout="awards"] .case-mark .case-amp { color: var(--hero-accent); }
+[data-layout="awards"] .case-pill { background: var(--hero-accent); color: #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+/* no page heading: the medal count leads, where a project title would start */
+[data-layout="awards"] .award-tally { margin-top: clamp(8px, 1.4vh, 18px); border-top: 0; }
+[data-layout="awards"] .award-tally li { padding-top: 0; }
+.award-sub { margin-top: clamp(16px, 2vw, 28px); }
 .stage-panel .case-name { margin-top: clamp(8px, 1.4vh, 18px); } /* first line sits where the home list starts */
 @media (max-width: 560px) {
   .case-top { top: 14px; }
   .case-bar-end { gap: 12px; margin-top: -4px; }
-  .case-pill { padding: 7px 12px 7px 14px; font-size: 11px; }
+  .case-pill { padding: 7px 13px; font-size: 11px; }
 }
 @media (max-width: 400px) { .case-count { display: none; } }
 

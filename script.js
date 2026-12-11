@@ -750,7 +750,7 @@ function fitLeading() {
 function caseBar(count) {
   return `<div class="case-top">
           <a class="case-mark" href="#" data-close aria-label="Zac and Casey, back to the home page">Zac<span class="case-amp">&amp;</span>Casey</a>
-          <span class="case-bar-end">${count ? `<span class="case-count">${count}</span>` : ""}<button class="case-pill" type="button" data-close>&amp;&ensp;Go back home</button></span>
+          <span class="case-bar-end">${count ? `<span class="case-count">${count}</span>` : ""}<button class="case-pill" type="button" data-close aria-label="Back to the home page">Back<span>&amp;</span>Home</button></span>
         </div>`;
 }
 
@@ -789,10 +789,10 @@ function awardsMarkup() {
     <section class="case panel stage-panel" data-project="awards" data-layout="awards" style="--bg:#2b2b2b;--fg:#f1f0ec;--accent:#ffffff">
       <div class="case-head">
         ${caseBar("")}
-        <h2 class="panel-title shiny-title" aria-label="Shiny Nonsense"><span class="shiny-word">Shiny</span><br /><span class="shiny-word">Nonsense</span></h2>
-        <p class="panel-sub">A reassuring amount of metal for two people who mostly argue.</p>
+        <h2 class="sr-only">Shiny Nonsense</h2>
       </div>
       ${awardTally()}
+      <div class="case-head"><p class="panel-sub award-sub">A reassuring amount of metal for two people who mostly argue.</p></div>
       <div class="award-board">${awardCards()}</div>
       <div class="case-next"><button type="button" data-close>&amp;&ensp;Go back home</button></div>
     </section>`;
