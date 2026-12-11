@@ -746,6 +746,14 @@ function fitLeading() {
   });
 }
 
+/* the project's top bar: laid out like the home bar (wordmark left, pill right) */
+function caseBar(count) {
+  return `<div class="case-top">
+          <a class="case-mark" href="#" data-close aria-label="Zac and Casey, back to the home page">Zac<span class="case-amp">&amp;</span>Casey</a>
+          <span class="case-bar-end">${count ? `<span class="case-count">${count}</span>` : ""}<button class="case-pill" type="button" data-close>&amp;&ensp;Go back home</button></span>
+        </div>`;
+}
+
 /* ---------- render: one open project, in its own skin ---------- */
 function caseMarkup(p) {
   const s = skins[p.id] || skins["hard-rated"];
@@ -756,11 +764,7 @@ function caseMarkup(p) {
   return `
     <section class="case panel stage-panel" data-project="${p.id}" data-layout="${s.layout}" style="${vars}">
       <div class="case-head">
-        <p class="case-top">
-          <button class="stage-close" type="button" data-close>&amp;&ensp;Go back home</button>
-          <a class="case-mark" href="#" data-close aria-label="Zac and Casey, back to the home page">Z<span class="case-amp">&amp;</span>C</a>
-          <span>(${pad2(i + 1)} / ${TOTAL})</span>
-        </p>
+        ${caseBar(`(${pad2(i + 1)} / ${TOTAL})`)}
         <h2 class="case-name${s.tcase === "none" ? " case-name--mixed" : ""}" data-reveal>${noWidow(p.title)}</h2>
         <p class="case-sub" data-reveal data-delay="1">${esc(p.client)}</p>
         <div class="case-info">
@@ -784,9 +788,7 @@ function awardsMarkup() {
   return `
     <section class="case panel stage-panel" data-project="awards" data-layout="awards" style="--bg:#2b2b2b;--fg:#f1f0ec;--accent:#ffffff">
       <div class="case-head">
-        <p class="case-top">
-          <button class="stage-close" type="button" data-close>&amp;&ensp;Go back home</button>
-        </p>
+        ${caseBar("")}
         <h2 class="panel-title shiny-title" aria-label="Shiny Nonsense"><span class="shiny-word">Shiny</span><br /><span class="shiny-word">Nonsense</span></h2>
         <p class="panel-sub">A reassuring amount of metal for two people who mostly argue.</p>
       </div>
