@@ -484,7 +484,8 @@ body.stage-open { overflow: hidden; }
 .case-name {
   font-weight: var(--t-wght, 800); font-stretch: var(--t-wdth, 100%); text-transform: var(--t-case, uppercase);
   font-family: var(--t-font, var(--font));
-  letter-spacing: var(--t-ls, -0.03em); line-height: 0.88; font-size: var(--name-size, 9.4cqw);
+  letter-spacing: var(--t-ls, -0.03em); font-size: var(--name-size, 9.4cqw);
+  line-height: calc(0.66em + clamp(7px, 1.15cqw, 22px)); /* same leading as the home list (fitLeading in script.js): cap height + the same visual gap */
   margin: clamp(24px, 4vw, 56px) 0 0; overflow-wrap: anywhere;
 }
 .case-sub { font-family: var(--mono); font-size: clamp(13px, 1.25vw, 19px); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 1.4em; color: var(--fg); opacity: 0.8; }
