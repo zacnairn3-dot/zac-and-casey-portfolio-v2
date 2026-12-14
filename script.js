@@ -20,7 +20,7 @@ const projects = [
       { type: "image", title: "684 AM Taylors Arm", src: "assets/abc-kyl-plate-684am-v2.jpg" },
       { type: "imageGrid", items: [
         { title: "Silverton 999 AM — illustration process (reconstructed timelapse)", src: "assets/silverton_illustration.gif", optional: true },
-        { title: "Silverton 999 AM badge with the finished car illustration", src: "assets/silverton-badge.png" }
+        { title: "Silverton 999 AM badge with the finished car illustration", src: "assets/silverton-badge.png?v=2" }
       ] },
       { type: "image", title: "Know your local", src: "assets/abc-kyl-board-lockup.jpg" }
     ]
