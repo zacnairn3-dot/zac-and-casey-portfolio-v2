@@ -18,7 +18,10 @@ const projects = [
         { title: "828 AM Geraldton", src: "assets/abc-kyl-plate-828am-v2.jpg" }
       ] },
       { type: "image", title: "684 AM Taylors Arm", src: "assets/abc-kyl-plate-684am-v2.jpg" },
-      { type: "image", title: "Silverton 999 AM — illustration process (reconstructed timelapse)", src: "assets/silverton_illustration.gif", optional: true },
+      { type: "imageGrid", items: [
+        { title: "Silverton 999 AM — illustration process (reconstructed timelapse)", src: "assets/silverton_illustration.gif", optional: true },
+        { title: "Silverton 999 AM badge with the finished car illustration", src: "assets/silverton-badge.png" }
+      ] },
       { type: "image", title: "Know your local", src: "assets/abc-kyl-board-lockup.jpg" }
     ]
   },
@@ -199,15 +202,15 @@ const esc = (s = "") => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/
 let silvertonGifPromise;
 function loadSilvertonGif() {
   if (!silvertonGifPromise) {
-    silvertonGifPromise = Promise.all(Array.from({length: 12}, (_, i) => {
-      const name = "assets/silverton-illustration-" + String(i + 1).padStart(2, "0") + ".bin";
+    silvertonGifPromise = Promise.all(["01", "02", "03", "trim-end"].map(part => {
+      const name = `assets/silverton-illustration-${part}.bin`;
       return fetch(name).then(r => {
         if (!r.ok) throw new Error("Silverton animation unavailable");
         return r.arrayBuffer();
       });
     })).then(parts => {
       const gif = new Blob(parts, {type: "image/gif"});
-      if (gif.size !== 3342841) throw new Error("Silverton animation incomplete");
+      if (gif.size !== 981040) throw new Error("Silverton animation incomplete");
       return URL.createObjectURL(gif);
     }).catch(error => {
       silvertonGifPromise = undefined;
