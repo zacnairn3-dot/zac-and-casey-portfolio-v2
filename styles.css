@@ -431,7 +431,7 @@ sup { font-size: 0.5em; vertical-align: super; }
 /* ---- Home ---- */
 .home { height: 100svh; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; padding-top: 70px; padding-bottom: 44px; }
 .home::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(56% 52% at 70% 30%, var(--hero-accent), transparent 70%); opacity: 0.14; }
-.home-inner { position: relative; z-index: 1; width: 100%; max-width: var(--maxw); margin: 0 auto; container-type: inline-size; }
+.home-inner { position: relative; z-index: 1; width: 100%; max-width: var(--maxw); margin: 0; container-type: inline-size; }
 
 .sentence { --base: clamp(46px, 12cqw, 240px); list-style: none; margin-top: clamp(8px, 1.4vh, 18px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.035em; line-height: 0.82; }
 .sentence li { display: inline; font-size: max(15px, calc(var(--base) * var(--scale))); }
