@@ -377,6 +377,7 @@ function initReveal(root = document) {
     });
   }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
   targets.forEach((t) => io.observe(t));
+  return () => io.disconnect();
 }
 
 function initFaviconCycle() {
@@ -414,6 +415,8 @@ function initVideos(root = document) {
   const entries = []; // { box, player, sound, muted }
   const fileVideos = []; // self-hosted <video> elements (click-to-play files)
   let io = null;
+  let active = true;
+  let sdk = null;
 
   // mute/unmute an ambient autoplay loop and reflect it on its button
   const setAutoplayMuted = (entry, muted) => {
@@ -433,7 +436,7 @@ function initVideos(root = document) {
       if (e.sound) e.player.pause().catch(() => {});
       else if (e.muted === false) setAutoplayMuted(e, true);
     });
-    fileVideos.forEach((v) => v.pause());
+    fileVideos.forEach((v) => { if (v !== except) v.pause(); });
   };
 
   const register = (box, iframe, sound) => {
@@ -473,6 +476,7 @@ function initVideos(root = document) {
       // the click is a user gesture, so start with sound straight away — no second "unmute" tap
       const entry = entries.find((e) => e.box === box);
       entry?.player.ready().then(() => {
+        if (!active) return;
         entry.player.setMuted(false).catch(() => {});
         entry.player.setVolume(1).catch(() => {});
         entry.player.play().catch(() => {});
@@ -499,6 +503,7 @@ function initVideos(root = document) {
       box.appendChild(v);
       box.classList.add("is-loaded");
       fileVideos.push(v);
+      v.addEventListener("play", () => { if (active) claimAudio(v); });
       v.play().catch(() => {});
     };
     box.addEventListener("click", open);
@@ -507,7 +512,7 @@ function initVideos(root = document) {
 
   // load the Vimeo SDK to manage cross-pausing + pause/resume on scroll
   const startSdk = () => {
-    if (!window.Vimeo?.Player) return;
+    if (!active || !window.Vimeo?.Player) return;
     if ("IntersectionObserver" in window) {
       io = new IntersectionObserver((obs) => {
         obs.forEach((o) => {
@@ -526,15 +531,23 @@ function initVideos(root = document) {
   };
   if (window.Vimeo?.Player) startSdk();
   else {
-    let sdk = document.querySelector("script[data-vimeo-sdk]");
+    sdk = document.querySelector("script[data-vimeo-sdk]");
     if (!sdk) {
       sdk = document.createElement("script");
       sdk.src = "https://player.vimeo.com/api/player.js";
       sdk.dataset.vimeoSdk = "";
       document.head.appendChild(sdk);
     }
-    sdk.addEventListener("load", startSdk);
+    sdk.addEventListener("load", startSdk, { once: true });
   }
+  return () => {
+    active = false;
+    sdk?.removeEventListener("load", startSdk);
+    io?.disconnect();
+    fileVidIO?.disconnect();
+    entries.forEach(({ player }) => player.destroy().catch(() => {}));
+    fileVideos.forEach((v) => v.pause());
+  };
 }
 
 function fmtTime(v) {
@@ -650,6 +663,7 @@ function initPixelTiles(root) {
     });
   }, { threshold: 0.12 });
   targets.forEach((t) => io.observe(t));
+  return () => io.disconnect();
 }
 function pixelIn(img) {
   const box = img.parentElement;
@@ -742,16 +756,16 @@ function fitSentence() {
   const ol = document.querySelector("[data-sentence]");
   const homeEl = document.querySelector("[data-home]");
   if (!ol || !homeEl || openId || homeReturning || document.body.classList.contains("stage-open")) return;
+  // Measure the layout, not animated positions; preserve running animations.
+  homeEl.classList.add("is-measuring");
+  try {
   fitAmps();
   const cs = getComputedStyle(homeEl);
   const target = homeEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
   // the dogs and the Cannes plate stay put; the sentence grows until it would touch them
   const contact = document.querySelector("[data-contact]");
   if (contact) homeEl.style.setProperty("--contact-h", contact.offsetHeight + "px"); // Lola and the plate sit above it
-  const obstacles = [...document.querySelectorAll(".home .hero-plate, .home .hero-dog, .home-contact")].map((e) => {
-    const t = e.style.animation; e.style.animation = "none";
-    const r = e.getBoundingClientRect(); e.style.animation = t; return r;
-  });
+  const obstacles = [...document.querySelectorAll(".home .hero-plate, .home .hero-dog, .home-contact")].map((e) => e.getBoundingClientRect());
   // layout is not monotonic (wraps change), so walk down from big to small and take the first size that fits
   const fits = () => {
     const box = ol.getBoundingClientRect();
@@ -769,6 +783,9 @@ function fitSentence() {
   }
   ol.style.setProperty("--base", lo + "px");
   fitLeading();
+  } finally {
+    homeEl.classList.remove("is-measuring");
+  }
 }
 
 /* leading: keep the visual gap between lines the same all the way down the list.
@@ -844,6 +861,16 @@ const hudLabel = document.querySelector("[data-hud-label]");
 let openId = null;
 let openToken = 0;
 let homeReturning = false;
+let stageCleanup = [];
+let homeTrigger = null;
+let hidePeek = () => {};
+const homeControls = [...document.querySelectorAll("main, .hud, .corner-pill")];
+function setHomeInert(inert) { homeControls.forEach((el) => { el.inert = inert; }); }
+function releaseStage() {
+  stageCleanup.splice(0).forEach((dispose) => { if (typeof dispose === "function") dispose(); });
+  stage.querySelectorAll("audio, video").forEach((m) => m.pause());
+  stage.querySelectorAll("iframe").forEach((f) => f.remove());
+}
 
 const setHud = (text) => { if (hudLabel) hudLabel.textContent = text; };
 
@@ -852,8 +879,9 @@ function openProject(id) {
   const p = extra[id] ? { id, client: extra[id] } : projects.find((x) => x.id === id);
   if (!p || !stage || openId === id) return;
   const wasOpen = !!openId;
-  stage.querySelectorAll("audio, video").forEach((m) => m.pause());
-  stage.querySelectorAll("iframe").forEach((f) => f.remove());
+  if (!wasOpen && !homeTrigger) homeTrigger = document.activeElement;
+  hidePeek();
+  releaseStage();
   openId = id;
   homeReturning = false;
   const token = ++openToken;
@@ -864,15 +892,15 @@ function openProject(id) {
   home?.querySelectorAll(".word").forEach((w) => w.classList.toggle("is-chosen", w.dataset.id === id));
   const show = () => {
     if (token !== openToken || openId !== id) return;
+    stage.inert = false;
     stage.classList.add("is-open");
     stage.setAttribute("aria-hidden", "false");
     document.body.classList.add("stage-open");
-    initVideos(stage);
+    stageCleanup = [initVideos(stage), initReveal(stage), initPixelTiles(stage)];
     initAudio(stage);
-    initReveal(stage);
-    initPixelTiles(stage);
     setHud(p.client);
     stage.focus({ preventScroll: true });
+    setHomeInert(true);
   };
   if (reduceMotion || wasOpen) show();
   else setTimeout(show, 460); // let the sentence break apart first
@@ -884,10 +912,16 @@ function closeProject() {
   homeReturning = true;
   const token = ++openToken;
   stage.classList.remove("is-open");
-  stage.setAttribute("aria-hidden", "true");
   document.body.classList.remove("stage-open", "is-awards");
-  stage.querySelectorAll("audio, video").forEach((m) => m.pause());
-  stage.querySelectorAll("iframe").forEach((f) => f.remove()); // stops any film still playing
+  setHomeInert(false);
+  if (stage.contains(document.activeElement)) {
+    const trigger = homeTrigger?.isConnected && homeTrigger !== document.body ? homeTrigger : document.querySelector(".corner-pill");
+    trigger?.focus({ preventScroll: true });
+  }
+  homeTrigger = null;
+  stage.inert = true;
+  stage.setAttribute("aria-hidden", "true");
+  releaseStage();
   home?.classList.remove("is-opening");
   home?.querySelectorAll(".word.is-chosen").forEach((w) => w.classList.remove("is-chosen"));
   setHud("Selected work");
@@ -917,7 +951,7 @@ function go(hash) {
 function initOpenClose() {
   document.addEventListener("click", (e) => {
     const t = e.target.closest("a.word[data-id], [data-go]");
-    if (t) { e.preventDefault(); go("#" + (t.dataset.id || t.dataset.go)); return; }
+    if (t) { e.preventDefault(); if (!openId) homeTrigger = t; go("#" + (t.dataset.id || t.dataset.go)); return; }
     if (e.target.closest("[data-close]")) { e.preventDefault(); go(""); }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && openId) go(""); });
@@ -932,14 +966,18 @@ function initPeek() {
   let tx = 0, ty = 0, cx = 0, cy = 0, raf = null, visible = false;
   const loop = () => {
     cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
-    peek.style.transform = `translate3d(${cx + 28}px, ${cy + 20}px, 0)`;
+    const w = peek.offsetWidth, h = peek.offsetHeight, edge = 8;
+    const x = Math.max(edge, Math.min(cx + 28 + w > innerWidth - edge ? cx - w - 28 : cx + 28, innerWidth - w - edge));
+    const y = Math.max(edge, Math.min(cy + 20 + h > innerHeight - edge ? cy - h - 20 : cy + 20, innerHeight - h - edge));
+    peek.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     raf = visible ? requestAnimationFrame(loop) : null;
   };
-  const hide = () => { visible = false; peek.classList.remove("is-visible"); };
+  const hide = () => { visible = false; canvas._want = null; peek.classList.remove("is-visible"); };
   document.querySelectorAll(".word[data-id]").forEach((w) => {
     const p = projects.find((x) => x.id === w.dataset.id);
     const src = p?.thumb || p?.image;
     w.addEventListener("mouseenter", async (ev) => {
+      if (openId) return;
       tx = cx = ev.clientX; ty = cy = ev.clientY;
       visible = true;
       const token = (canvas._want = Symbol());
@@ -954,6 +992,8 @@ function initPeek() {
     w.addEventListener("mouseleave", hide);
   });
   window.addEventListener("scroll", hide, { passive: true });
+  window.addEventListener("resize", hide);
+  return hide;
 }
 
 function initToTop() {
@@ -1069,9 +1109,20 @@ function wireDogBarks() {
 /* ---------- boot ---------- */
 renderSentence();
 fitSentence();
-window.addEventListener("resize", fitSentence);
-if (document.fonts?.ready) document.fonts.ready.then(fitSentence);
-document.fonts?.addEventListener?.("loadingdone", fitSentence); // a font that arrives late still gets a refit
+let fitFrame = 0;
+function scheduleFit() {
+  if (fitFrame) return;
+  fitFrame = requestAnimationFrame(() => { fitFrame = 0; fitSentence(); });
+}
+window.addEventListener("resize", scheduleFit);
+if (document.fonts?.ready) document.fonts.ready.then(scheduleFit);
+document.fonts?.addEventListener?.("loadingdone", scheduleFit);
+if ("ResizeObserver" in window) {
+  const homeResize = new ResizeObserver(scheduleFit);
+  document.querySelectorAll(".home, .home-contact, .home .hero-plate, .home .hero-dog").forEach((el) => homeResize.observe(el));
+} else {
+  document.querySelectorAll(".home img").forEach((img) => img.addEventListener("load", scheduleFit, { once: true }));
+}
 
 /* hold the list back until Bricolage has loaded, so it doesn't paint big in a fallback face and then jump
    (first visits on phones). Never wait more than 2.5s. */
@@ -1092,7 +1143,7 @@ if (!document.fonts || ![...document.fonts].some((f) => f.family.replace(/["']/g
 }
 
 initReveal();
-initPeek();
+hidePeek = initPeek() || hidePeek;
 initOpenClose();
 initToTop();
 initFaviconCycle();

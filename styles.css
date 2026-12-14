@@ -770,3 +770,19 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 /* wide screens: keep project and awards content on the left page margin, in line with the top bar (Black Heart stays centred on purpose) */
 .panel-head, .case-head, .case-media, .case-next, .award-tally, .award-board { margin-left: 0; margin-right: auto; }
 [data-layout="ballad"] .case-head, [data-layout="ballad"] .case-media, [data-layout="ballad"] .case-next { margin-left: auto; }
+
+/* Measure the settled layout without restarting any entrance or floating animation. */
+.home.is-measuring .sentence li,
+.home.is-measuring .sentence .w,
+.home.is-measuring .sentence .amp,
+.home.is-measuring .hero-plate,
+.home.is-measuring .hero-dog { transform: none !important; }
+
+/* Closed overlays must not intercept clicks during their fade-out. */
+.stage:not(.is-open) { pointer-events: none; }
+
+/* Only on unusually short viewports: keep the existing composition readable
+   and let the visitor scroll instead of crushing the heading into one screen. */
+@media (max-height: 500px) {
+  .home { min-height: 600px; }
+}
