@@ -195,7 +195,39 @@ const pad2 = (n) => String(n).padStart(2, "0");
 const esc = (s = "") => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /* ---------- render: media ---------- */
+// Reassemble the original GIF from binary chunks; cache the object URL for this page.
+let silvertonGifPromise;
+function loadSilvertonGif() {
+  if (!silvertonGifPromise) {
+    silvertonGifPromise = Promise.all(Array.from({length: 12}, (_, i) => {
+      const name = "assets/silverton-illustration-" + String(i + 1).padStart(2, "0") + ".bin";
+      return fetch(name).then(r => {
+        if (!r.ok) throw new Error("Silverton animation unavailable");
+        return r.arrayBuffer();
+      });
+    })).then(parts => {
+      const gif = new Blob(parts, {type: "image/gif"});
+      if (gif.size !== 3342841) throw new Error("Silverton animation incomplete");
+      return URL.createObjectURL(gif);
+    }).catch(error => {
+      silvertonGifPromise = undefined;
+      throw error;
+    });
+  }
+  return silvertonGifPromise;
+}
 function mediaImage(item, cls) {
+  if (item.src === "assets/silverton_illustration.gif") {
+    loadSilvertonGif().then(url => {
+      document.querySelectorAll("img[data-silverton-gif]").forEach(img => {
+        img.onload = () => img.closest("figure").style.removeProperty("display");
+        img.src = url;
+      });
+    }).catch(error => console.warn(error));
+    return `<figure class="media-unit ${cls}" style="display:none">
+      <div class="media-frame"><img data-silverton-gif alt="${esc(item.title || "")}" decoding="async" /></div>
+    </figure>`;
+  }
   const optional = item.optional === true;
   return `<figure class="media-unit ${cls}"${optional ? ' style="display:none"' : ""}>
       <div class="media-frame"><img src="${item.src}" alt="${esc(item.title || "")}" loading="${optional ? "eager" : "lazy"}" decoding="async"${optional ? ' onload="this.closest(\'figure\').style.removeProperty(\'display\')"' : ""} /></div>
