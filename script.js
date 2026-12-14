@@ -12,6 +12,7 @@ const projects = [
     media: [
       { type: "image", title: "On the glass", src: "assets/abc-kyl-flick.gif" },
       { type: "image", title: "Every local, its own badge", src: "assets/abc-kyl-board-badges.jpg" },
+      { type: "image", title: "Silverton 999 AM — illustration process (reconstructed timelapse)", src: "assets/silverton_illustration.gif", optional: true },
       { type: "imageGrid", third: true, items: [
         { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v2.jpg" },
         { title: "97.3 FM Wollongong", src: "assets/abc-kyl-plate-973fm-v2.jpg" },
@@ -195,8 +196,9 @@ const esc = (s = "") => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/
 
 /* ---------- render: media ---------- */
 function mediaImage(item, cls) {
-  return `<figure class="media-unit ${cls}">
-      <div class="media-frame"><img src="${item.src}" alt="${esc(item.title || "")}" loading="lazy" decoding="async" /></div>
+  const optional = item.optional === true;
+  return `<figure class="media-unit ${cls}"${optional ? ' style="display:none"' : ""}>
+      <div class="media-frame"><img src="${item.src}" alt="${esc(item.title || "")}" loading="${optional ? "eager" : "lazy"}" decoding="async"${optional ? ' onload="this.closest(\'figure\').style.removeProperty(\'display\')"' : ""} /></div>
     </figure>`;
 }
 function mediaEmbed(item) {
