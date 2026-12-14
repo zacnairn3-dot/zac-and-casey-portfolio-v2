@@ -883,6 +883,7 @@ function closeProject() {
   stage.classList.remove("is-open");
   stage.setAttribute("aria-hidden", "true");
   document.body.classList.remove("stage-open", "is-awards");
+  requestAnimationFrame(fitSentence); // the window may have changed size while the project was open
   stage.querySelectorAll("audio, video").forEach((m) => m.pause());
   stage.querySelectorAll("iframe").forEach((f) => f.remove()); // stops any film still playing
   home?.classList.remove("is-opening");
