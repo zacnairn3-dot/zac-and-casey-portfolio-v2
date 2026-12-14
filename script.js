@@ -12,13 +12,13 @@ const projects = [
     media: [
       { type: "image", title: "On the glass", src: "assets/abc-kyl-flick.gif" },
       { type: "image", title: "Every local, its own badge", src: "assets/abc-kyl-board-badges.jpg" },
-      { type: "image", title: "Silverton 999 AM — illustration process (reconstructed timelapse)", src: "assets/silverton_illustration.gif", optional: true },
       { type: "imageGrid", third: true, items: [
         { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v2.jpg" },
         { title: "97.3 FM Wollongong", src: "assets/abc-kyl-plate-973fm-v2.jpg" },
         { title: "828 AM Geraldton", src: "assets/abc-kyl-plate-828am-v2.jpg" }
       ] },
       { type: "image", title: "684 AM Taylors Arm", src: "assets/abc-kyl-plate-684am-v2.jpg" },
+      { type: "image", title: "Silverton 999 AM — illustration process (reconstructed timelapse)", src: "assets/silverton_illustration.gif", optional: true },
       { type: "image", title: "Know your local", src: "assets/abc-kyl-board-lockup.jpg" }
     ]
   },
