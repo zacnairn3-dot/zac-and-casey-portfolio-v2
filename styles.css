@@ -761,3 +761,7 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 .home-contact .contact-links .sent-in { margin: 0; font-size: inherit; vertical-align: baseline; color: var(--white); }
 .home-contact .contact-links .sent-in:hover, .home-contact .contact-links .sent-in:focus-visible { color: var(--hero-accent); }
 @media (max-width: 560px) { .home-contact .contact-links { font-size: 11px; } }
+
+/* wide screens: keep project and awards content on the left page margin, in line with the top bar (Black Heart stays centred on purpose) */
+.panel-head, .case-head, .case-media, .case-next, .award-tally, .award-board { margin-left: 0; margin-right: auto; }
+[data-layout="ballad"] .case-head, [data-layout="ballad"] .case-media, [data-layout="ballad"] .case-next { margin-left: auto; }
