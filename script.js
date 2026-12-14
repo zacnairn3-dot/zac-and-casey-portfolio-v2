@@ -202,15 +202,15 @@ const esc = (s = "") => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/
 let silvertonGifPromise;
 function loadSilvertonGif() {
   if (!silvertonGifPromise) {
-    silvertonGifPromise = Promise.all(["01", "02", "03", "trim-end"].map(part => {
-      const name = `assets/silverton-illustration-${part}.bin`;
+    silvertonGifPromise = Promise.all([1, 2, 3, 4, 5, 6, 7, 8].map(part => {
+      const name = `assets/silverton-drawing-${part}.bin`;
       return fetch(name).then(r => {
         if (!r.ok) throw new Error("Silverton animation unavailable");
         return r.arrayBuffer();
       });
     })).then(parts => {
       const gif = new Blob(parts, {type: "image/gif"});
-      if (gif.size !== 981040) throw new Error("Silverton animation incomplete");
+      if (gif.size !== 2116576) throw new Error("Silverton animation incomplete");
       return URL.createObjectURL(gif);
     }).catch(error => {
       silvertonGifPromise = undefined;

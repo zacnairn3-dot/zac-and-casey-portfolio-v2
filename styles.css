@@ -721,7 +721,9 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 
 /* ABC: badge tiles are square */
 [data-project="abc-know-your-local"] .media-unit--third .media-frame { aspect-ratio: 4 / 5; }
-[data-project="abc-know-your-local"] .media-unit:not(.media-unit--third) { grid-column: 1 / -1; }
+[data-project="abc-know-your-local"] .media-unit:not(.media-unit--half) { grid-column: 1 / -1; }
+[data-project="abc-know-your-local"] .media-unit--half:not(.media-unit--third) { grid-column: span 6; min-width: 0; }
+[data-project="abc-know-your-local"] .media-unit--half:not(.media-unit--third) .media-frame { aspect-ratio: 1000 / 563; }
 
 /* contact: out of the sentence, smaller, pinned bottom left. Lola sits on top of it. */
 .home-contact {
