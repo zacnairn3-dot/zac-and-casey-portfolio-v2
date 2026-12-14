@@ -741,7 +741,7 @@ function noWidow(t) {
 function fitSentence() {
   const ol = document.querySelector("[data-sentence]");
   const homeEl = document.querySelector("[data-home]");
-  if (!ol || !homeEl || document.body.classList.contains("stage-open")) return;
+  if (!ol || !homeEl || openId || homeReturning || document.body.classList.contains("stage-open")) return;
   fitAmps();
   const cs = getComputedStyle(homeEl);
   const target = homeEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
@@ -843,6 +843,7 @@ const stage = document.querySelector("[data-stage]");
 const hudLabel = document.querySelector("[data-hud-label]");
 let openId = null;
 let openToken = 0;
+let homeReturning = false;
 
 const setHud = (text) => { if (hudLabel) hudLabel.textContent = text; };
 
@@ -854,6 +855,7 @@ function openProject(id) {
   stage.querySelectorAll("audio, video").forEach((m) => m.pause());
   stage.querySelectorAll("iframe").forEach((f) => f.remove());
   openId = id;
+  homeReturning = false;
   const token = ++openToken;
   stage.innerHTML = id === "awards" ? awardsMarkup() : caseMarkup(p);
   document.body.classList.toggle("is-awards", id === "awards");
@@ -879,17 +881,26 @@ function openProject(id) {
 function closeProject() {
   if (!openId) return;
   openId = null;
-  openToken += 1;
+  homeReturning = true;
+  const token = ++openToken;
   stage.classList.remove("is-open");
   stage.setAttribute("aria-hidden", "true");
   document.body.classList.remove("stage-open", "is-awards");
-  requestAnimationFrame(fitSentence); // the window may have changed size while the project was open
   stage.querySelectorAll("audio, video").forEach((m) => m.pause());
   stage.querySelectorAll("iframe").forEach((f) => f.remove()); // stops any film still playing
   home?.classList.remove("is-opening");
   home?.querySelectorAll(".word.is-chosen").forEach((w) => w.classList.remove("is-chosen"));
   setHud("Selected work");
-  setTimeout(() => { if (!openId) stage.innerHTML = ""; }, 560);
+  setTimeout(() => { if (token === openToken && !openId) stage.innerHTML = ""; }, 560);
+  // The fitter reads transformed text bounds. Keep the previous size until the
+  // 700ms scatter transition has finished, even if Safari emits resize events.
+  setTimeout(() => {
+    requestAnimationFrame(() => {
+      if (token !== openToken || openId) return;
+      homeReturning = false;
+      fitSentence();
+    });
+  }, reduceMotion ? 0 : 800);
 }
 
 /* the URL hash is the source of truth, so links and the back button just work */
