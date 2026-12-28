@@ -132,12 +132,13 @@ const projects = [
   {
     id: "post-it", year: 2022, client: "Post-it", title: "A Little Space to Think",
     line: "We made the humble note relevant again, when the world was glued to screens in COVID lockdown.",
-    role: "Film / Digital / Participation", result: "People reached for a pen again.",
+    role: "Film / Digital / Participation", result: "17M+ impressions.",
+    results: ["17M+ impressions", "75.6K+ clicks to shop", "1.56% click-through, vs 0.08% standard"], // from the case study film
     image: "assets/postit-1.jpg", thumb: "assets/postit-hover-four-colours.jpg",
     watch: "https://vimeo.com/1258237216",
     awards: ["AWARD ’22 Bronze", "AWARD ’22 2× Finalist", "Immortal ANZ Finalist", "MAD STARS Finalist", "Bestads Interactive"],
     media: [
-      { type: "video", title: "Post-it — case study", src: "assets/postit-film-v9.mp4", poster: "assets/vimeo-1258237216.jpg" },
+      { type: "video", title: "Post-it — case study", src: "assets/postit-film-v10.mp4", poster: "assets/vimeo-1258237216.jpg" },
       { type: "screens", items: [
         { slot: "wide", title: "Pink takeover ad around a news page", src: "assets/postit-display-v10.jpg" },
         { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v9.jpg" },
@@ -901,6 +902,7 @@ function caseBar(count) {
 
 /* ---------- render: one open project, in its own skin ---------- */
 function caseMarkup(p) {
+  if (p.id === "post-it") return postitPage(p); // a pad of full-screen notes: postit.js + postit.css
   const s = skins[p.id] || skins["hard-rated"];
   const i = projects.indexOf(p);
   const pos = order.indexOf(p);
