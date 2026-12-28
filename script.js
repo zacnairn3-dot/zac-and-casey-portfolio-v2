@@ -173,17 +173,10 @@ const projects = [
     media: [
       { type: "embed", title: "Post-it — case study", src: "https://player.vimeo.com/video/1195858195", poster: "assets/postit-1.jpg" },
       { type: "screens", items: [
-        { slot: "wide", title: "Pink takeover ad around a news page", src: "assets/postit-display-v10.jpg",
-          stat: "1.56%", text: "Digital display click-\u2060through rate, exceeding industry standard of 0.08%",
-          logos: [["dailymail", "Daily Mail", 4.72], ["nyt", "The New York Times", 7.72, 0.95], ["seven", "7NEWS", 3.7, 1.12]] },
-        { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v9.jpg",
-          stat: "17M+", text: "Total campaign impressions across TikTok, Facebook, Instagram, YouTube and digital display",
-          logos: [["instagram-v2", "Instagram", 1, 1.08], ["facebook", "Facebook", 5.1, 0.86]] },
-        { slot: "right", title: "Blank teal ad on TikTok", src: "assets/postit-tiktok-v9.jpg",
-          stat: "4.6M+", text: "Impressions on TikTok alone on a AU$16K media investment",
-          logos: [["tiktok-v2", "TikTok", 0.87, 1.1]] },
-        { slot: "wide", title: "Blank yellow ad on YouTube", src: "assets/postit-youtube-v9.jpg",
-          text: "Also ran on", logos: [["youtube", "YouTube", 4.48]] }
+        { slot: "wide", title: "Pink takeover ad around a news page", src: "assets/postit-display-v10.jpg" },
+        { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v9.jpg" },
+        { slot: "right", title: "Blank teal ad on TikTok", src: "assets/postit-tiktok-v9.jpg" },
+        { slot: "wide", title: "Blank yellow ad on YouTube", src: "assets/postit-youtube-v9.jpg" }
       ] }
     ]
   },
@@ -276,13 +269,10 @@ function mediaImage(item, cls) {
       <div class="media-frame"><img src="${item.src}" alt="${esc(item.title || "")}" loading="${optional ? "eager" : "lazy"}" decoding="async"${optional ? ' onload="this.closest(\'figure\').style.removeProperty(\'display\')"' : ""} /></div>
     </figure>`;
 }
-/* a mockup with its result set quietly underneath (Post-it) */
+/* a mockup on its own, no caption (Post-it) */
 function mediaScreen(item) {
-  const logos = (item.logos || []).map(([id, name, ratio, k = 1]) =>
-    `<span class="screen-logo" role="img" aria-label="${esc(name)}" style="--logo:url('assets/logo-${id}.svg');--ratio:${ratio};--k:${k}"></span>`).join("");
   return `<figure class="media-unit screen screen--${item.slot}">
       <div class="media-frame"><img src="${item.src}" alt="${esc(item.title)}" loading="lazy" decoding="async" /></div>
-      <figcaption><div class="screen-cap${item.stat ? "" : " screen-cap--inline"}">${item.stat ? `<b>${esc(item.stat)}</b>` : ""}<span class="screen-text">${esc(item.text)}</span><span class="screen-logos">${logos}</span></div></figcaption>
     </figure>`;
 }
 
