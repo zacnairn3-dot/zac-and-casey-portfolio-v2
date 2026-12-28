@@ -224,7 +224,7 @@ function initWin95(root) {
     const roomX = () => s.clientWidth - gary.offsetWidth, roomY = () => s.clientHeight - gary.offsetHeight;
     const shape = roomX() / roomY();
     const [across, down] = beats.reduce((best, x) => (Math.abs(Math.log(x[0] / x[1] / shape)) < Math.abs(Math.log(best[0] / best[1] / shape)) ? x : best));
-    const speed = Math.max(160, s.clientWidth * 0.24); // pixels a second, side to side
+    const speed = Math.max(115, s.clientWidth * 0.17); // pixels a second, side to side
     const beat = roomX() / speed / across, gap = beat * across * down; // gap: seconds between corners
     const lead = (gap < 6.4 ? Math.min(3.2, 7 - gap) : 3.2) / beat; // two corners before it shuts, where they fit, so all three colours get a go
     let corner = null, colour = 0;
