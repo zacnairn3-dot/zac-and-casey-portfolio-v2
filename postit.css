@@ -26,7 +26,7 @@
 
 .note--story { align-content: space-between; gap: 24px; }
 .note--story .note-big { max-width: 21em; text-wrap: balance; }
-.note--story dl { margin: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px clamp(28px, 6vw, 110px); padding-right: clamp(60px, 13svh, 110px); }
+.note--story dl { margin: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px clamp(28px, 4.5vw, 96px); padding-right: clamp(60px, 13svh, 110px); }
 .note--story dt, .note--story dd { margin: 0; font-size: clamp(14px, calc(9px + 0.6 * var(--u)), 20px); line-height: 1.35; }
 .note--story dt { opacity: 0.6; }
 

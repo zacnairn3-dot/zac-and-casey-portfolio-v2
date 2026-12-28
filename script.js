@@ -132,7 +132,8 @@ const projects = [
   {
     id: "post-it", year: 2022, client: "Post-it", title: "A Little Space to Think",
     line: "We made the humble note relevant again, when the world was glued to screens in COVID lockdown.",
-    role: "Film / Digital / Participation", result: "People reached for a pen again.",
+    role: "Film / Digital / Participation", result: "17M+ impressions.",
+    results: ["17M+ impressions", "75.6K+ clicks to shop", "1.56% click-through, vs 0.08% standard"], // from the case study film
     image: "assets/postit-1.jpg", thumb: "assets/postit-hover-four-colours.jpg",
     watch: "https://vimeo.com/1258237216",
     awards: ["AWARD ’22 Bronze", "AWARD ’22 2× Finalist", "Immortal ANZ Finalist", "MAD STARS Finalist", "Bestads Interactive"],

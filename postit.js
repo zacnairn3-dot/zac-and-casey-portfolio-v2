@@ -14,7 +14,7 @@ function postitPage(p) {
   const notes = [
     note("yellow", "line", `<h2>A little space to think</h2>`),
     note("teal", "story", `<p class="note-big">${esc(p.line)}</p>
-      <dl><div><dt>Client</dt><dd>${esc(p.client)}</dd></div><div><dt>Discipline</dt><dd>${esc(p.role)}</dd></div><div><dt>Result</dt><dd>${esc(p.result)}</dd></div>
+      <dl><div><dt>Client</dt><dd>${esc(p.client)}</dd></div><div><dt>Discipline</dt><dd>${esc(p.role)}</dd></div><div><dt>Results</dt>${p.results.map((a) => `<dd>${esc(a)}</dd>`).join("")}</div>
         <div><dt>Awards</dt>${p.awards.map((a) => `<dd>${esc(a)}</dd>`).join("")}</div></dl>`),
     note("orange", "film", `<div class="note-film">${mediaVideoFile(film)}</div>`),
     ...screens.map((s, i) => note(art[i], "art", `<img src="${s.src}" alt="${esc(s.title)}" decoding="async" draggable="false" />`)),
@@ -88,7 +88,7 @@ function startPad(page, stage) {
     const from = stage.scrollTop, end = to * step, far = Math.abs(end - from) / step;
     if (far * step < 1) return;
     if (still.matches) { stage.scrollTop = end; return; }
-    const ms = 380 + 420 * Math.min(1, far), t0 = performance.now(), whole = far > 0.9;
+    const ms = 220 + 260 * Math.min(1, far), t0 = performance.now(), whole = far > 0.9;
     moving = true; done = 0;
     const go = (t) => {
       const q = done = clamp((t - t0) / ms, 0, 1), e = whole ? (q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2) : 1 - Math.pow(1 - q, 3);
