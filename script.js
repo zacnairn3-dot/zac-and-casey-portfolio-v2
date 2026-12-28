@@ -181,7 +181,7 @@ const projects = [
     ]
   },
   {
-    id: "bulla", year: 2024, client: "Bulla Family Dairy", title: "Chief Cottage Cheese Officer",
+    id: "bulla", year: 2024, client: "Bulla Family Dairy", title: "Chief Cottage Cheese Officer", titleLines: ["Chief Cottage", "Cheese Officer"],
     line: "We created a lovable, cringeworthy cottage-cheese influencer for Australia’s most beloved dairy company. She blew up on the TikToks, landed on The Gruen Transfer, and even earned real media for selling too much cottage cheese.",
     role: "Character / Social / Earned", result: "Sold too much cottage cheese.",
     image: "assets/bulla-1.jpg", thumb: "assets/bulla-seq-01.png",
@@ -910,7 +910,7 @@ function caseMarkup(p) {
     <section class="case panel stage-panel" data-project="${p.id}" data-layout="${s.layout}" style="${vars}">
       <div class="case-head">
         ${caseBar(`(${pad2(i + 1)} / ${TOTAL})`)}
-        <h2 class="case-name${s.tcase === "none" ? " case-name--mixed" : ""}" data-reveal>${noWidow(p.title)}</h2>
+        <h2 class="case-name${s.tcase === "none" ? " case-name--mixed" : ""}" data-reveal>${p.titleLines ? p.titleLines.map(esc).join(" <br>") : noWidow(p.title)}</h2>
         <p class="case-sub" data-reveal data-delay="1">${esc(p.client)}</p>
         <div class="case-info">
           <p class="case-line" data-reveal>${esc(p.line)}</p>
