@@ -8,7 +8,7 @@ const HR = "assets/hardrated/";
 function hardRatedMarkup(p, { vars, count, next }) {
   const get = (part) => p.media.find((m) => m.src.includes(part));
   const photo = (part, w, h) => `<figure class="hr-photo"><img src="${get(part).src}" alt="${esc(get(part).title)}" width="${w}" height="${h}" loading="lazy" decoding="async" /></figure>`;
-  const film = (part) => `<div class="hr-film">${mediaEmbed(get(part))}</div>`;
+  const film = (part) => `<div class="hr-film">${(get(part).type === "video" ? mediaVideoFile : mediaEmbed)(get(part))}</div>`;
   // each piece is a strip of three prints of the same words, flicked through in hardrated.css
   // [file, width, height, then left / top / width in per cent of the layout: wide screens, phones]
   const print = ([img, w, h, wide, phone]) => `<i style="--r:${w}/${h};--x:${wide[0]}%;--y:${wide[1]}%;--w:${wide[2]}%;--mx:${phone[0]}%;--my:${phone[1]}%;--mw:${phone[2]}%;background-image:url(${HR}${img}.webp)"></i>`;
@@ -36,7 +36,7 @@ function hardRatedMarkup(p, { vars, count, next }) {
       </header>
 
       ${photo("helicopter-hero", 1920, 1250)}
-      ${film("1195855067")}
+      ${film("hard-rated-film.mp4")}
       ${result("No.1 selling RTD, three weeks after launch.", "3600/1035", "1200/1340",
         ["cut-no1", 1746, 1110, [-0.7, 0, 44.6], [-1.6, 0, 103]],
         ["cut-selling", 1478, 377, [49.6, 1.5, 38.6], [-1, 57, 76]],
