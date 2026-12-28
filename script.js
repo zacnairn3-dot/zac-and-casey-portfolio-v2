@@ -137,7 +137,7 @@ const projects = [
     watch: "https://vimeo.com/1258237216",
     awards: ["AWARD ’22 Bronze", "AWARD ’22 2× Finalist", "Immortal ANZ Finalist", "MAD STARS Finalist", "Bestads Interactive"],
     media: [
-      { type: "video", title: "Post-it — case study", src: "assets/postit-film-v9.mp4", poster: "assets/vimeo-1258237216.jpg" },
+      { type: "video", title: "Post-it — case study", src: "assets/postit-film-v10.mp4", poster: "assets/vimeo-1258237216.jpg" },
       { type: "screens", items: [
         { slot: "wide", title: "Pink takeover ad around a news page", src: "assets/postit-display-v10.jpg" },
         { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v9.jpg" },
@@ -691,7 +691,7 @@ const skins = {
   "realestate":   { bg: "#ffffff", fg: "#1f6fb8", accent: "#0c2f55", layout: "drive",      wght: 700, wdth: 100, tcase: "none", nameSize: "9cqw" },
   "black-heart":  { bg: "#ffffff", fg: "#3a0f1d", accent: "#8a2a47", layout: "ballad",     wght: 400, wdth: 100, tcase: "none",      nameSize: "12.5cqw", tfont: "Italianno", tls: "0" },
   "no-ugly":      { bg: "#ffffff", fg: "#c8463a", accent: "#7d1f17", layout: "billboard",  wght: 800, wdth: 75,  tcase: "uppercase", nameSize: "11.5cqw", pull: "Beauty is gut deep.", pullKind: "quote", pullAt: 99 },
-  "post-it":      { bg: "#ffffff", fg: "#168079", accent: "#168079", layout: "notes",      wght: 700, wdth: 100, tcase: "none",      nameSize: "9.6cqw" },
+  "post-it":      { bg: "#ffffff", fg: "#111111", accent: "#111111", blank: true, /* the first screen is a blank note: postit.js + postit.css */ layout: "notes",      wght: 700, wdth: 100, tcase: "none",      nameSize: "9.6cqw" },
   "bulla":        { bg: "#ffffff", fg: "#0d3b4f", accent: "#2f8fb5", layout: "memo",       wght: 700, wdth: 100, tcase: "none",      nameSize: "9.2cqw" }
 };
 
@@ -908,10 +908,11 @@ function caseMarkup(p) {
   const vars = `--bg:${s.bg};--fg:${s.fg};--accent:${s.accent};--t-wght:${s.wght};--t-wdth:${s.wdth}%;--t-case:${s.tcase};${s.tfont ? `--t-font:'${s.tfont}',cursive;` : ""}${s.tls ? `--t-ls:${s.tls};` : ""}--name-size:${s.nameSize};--tone:${tones[p.id]}`;
   return `
     <section class="case panel stage-panel" data-project="${p.id}" data-layout="${s.layout}" style="${vars}">
+      ${s.blank ? postitPad(p, caseBar(`(${pad2(i + 1)} / ${TOTAL})`)) : ""}
       <div class="case-head">
-        ${caseBar(`(${pad2(i + 1)} / ${TOTAL})`)}
+        ${s.blank ? "" : `${caseBar(`(${pad2(i + 1)} / ${TOTAL})`)}
         <h2 class="case-name${s.tcase === "none" ? " case-name--mixed" : ""}" data-reveal>${p.titleLines ? p.titleLines.map(esc).join(" <br>") : noWidow(p.title)}</h2>
-        <p class="case-sub" data-reveal data-delay="1">${esc(p.client)}</p>
+        <p class="case-sub" data-reveal data-delay="1">${esc(p.client)}</p>`}
         <div class="case-info">
           <p class="case-line" data-reveal>${esc(p.line)}</p>
           <dl class="case-specs" data-reveal data-delay="1">
