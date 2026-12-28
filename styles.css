@@ -205,7 +205,7 @@ sup { font-size: 0.5em; vertical-align: super; }
   will-change: transform; backface-visibility: hidden; /* composite the floating dogs so the drop-shadow doesn't smear/glitch over the title */
 }
 .home.is-in .hero-dog { opacity: 1; }
-.hero-dog img { position: relative; z-index: 1; width: 100%; display: block; pointer-events: none; filter: drop-shadow(0 12px 26px rgba(0,0,0,0.55)); }
+.hero-dog img { position: relative; z-index: 1; width: 100%; height: auto; /* with the size in index.html, this holds their space before the pictures load */ display: block; pointer-events: none; filter: drop-shadow(0 12px 26px rgba(0,0,0,0.55)); }
 .hero-dog-mouth {
   position: absolute; z-index: 2; left: var(--dog-mouth-x); top: var(--dog-mouth-y);
   width: var(--dog-mouth-width); height: var(--dog-mouth-height); min-width: 5px; min-height: 3px;
@@ -777,6 +777,8 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 .home.is-measuring .sentence .amp,
 .home.is-measuring .hero-plate,
 .home.is-measuring .hero-dog { transform: none !important; }
+.home.is-still .sentence .w,
+.home.is-still .sentence .amp { transition: none !important; }
 
 /* Closed overlays must not intercept clicks during their fade-out. */
 .stage:not(.is-open) { pointer-events: none; }
