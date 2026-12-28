@@ -1,0 +1,89 @@
+/* Project pages, one idea each. Built in campaigns.js */
+.oc { --air: clamp(64px, 8.4vw, 156px); padding: 0; overflow: clip; }
+.oc .case-pill { box-shadow: none; }
+.oc .video { border-radius: 0; box-shadow: none !important; }
+.oc .case-next { max-width: none; margin: 0; padding: clamp(24px, 2.6vw, 44px) var(--pad); border: 0; align-items: center; }
+
+/* ---------- WWF: the finger, then the work over the water ---------- */
+.oc { --full: calc(100svh / var(--wide, 1)); --vw: calc(100vw / var(--wide, 1)); --tide: max(96px, calc(var(--full) * 0.361)); --first: calc(var(--full) * 0.74); --serif: "IM Fell English", Georgia, serif; color: #231f20; background: #e4ded4 url("assets/wwf/sky.webp") 50% 0 / 1000px auto; }
+.oc .case-pill { background: #231f20; color: #efeae1; }
+/* the opening: name and panda, then the line and the awards, with the sea below */
+/* one measure, --m: the headline's width. The line sits inside it and the awards run edge to edge under it. --g: the one gap between the three */
+.oc-head { --m: min(100%, calc(var(--full) * 0.76)); --g: calc(var(--full) * 0.046); position: absolute; left: 0; right: 0; top: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: var(--first); padding: max(68px, calc(var(--full) * 0.08)) var(--pad) calc(var(--full) * 0.045); text-align: center; }
+.oc-panda { width: auto; height: max(48px, calc(var(--full) * 0.08)); }
+.oc-head h2 { width: var(--m); margin: calc(var(--full) * 0.024) 0 0; }
+.oc-head h2 img { display: block; width: 100%; height: auto; }
+.oc-line { width: var(--m); margin: var(--g) 0 0; padding: 0 6%; box-sizing: border-box; font: 400 clamp(17px, calc(var(--full) * 0.0275), 32px)/1.28 var(--serif); text-wrap: balance; }
+.oc-awards { display: flex; justify-content: space-between; gap: 0.7em 1.2em; width: var(--m); margin: var(--g) 0 0; padding: 0; list-style: none; white-space: nowrap; font: 400 clamp(11.5px, calc(var(--full) * 0.0148), 17px)/1.4 var(--serif); }
+.oc-awards em { display: block; font-style: italic; color: inherit; opacity: 0.68; }
+
+/* the sea holds still while the finger comes all the way out */
+.oc-sky { position: absolute; left: 0; right: 0; top: 0; height: 200%; background: url("assets/wwf/sky.webp") 50% 0 / 1000px auto; will-change: transform; }
+.oc-sheet { position: absolute; inset: 0; will-change: transform; }
+.oc-sheet > img { position: absolute; height: auto; }
+.oc-tuna, .oc-tentacle { will-change: transform; }
+.oc-boat { transform-origin: 50% 88%; } .oc-tentacle { transform-origin: 35% 46%; } .oc-tuna { transform-origin: 0 60%; }
+.oc-hold { height: calc(var(--full) * 0.34); }
+.oc-scene { --fw: min(calc(var(--full) * 0.272), 27vw); --fh: calc(var(--fw) * 2.7194); --base: calc(var(--full) * 0.872); position: sticky; top: 0; height: var(--full); overflow: clip; }
+.oc-scene > img { position: absolute; height: auto; will-change: transform; }
+.oc-finger { left: 50%; top: calc(var(--base) - var(--fh)); width: var(--fw); margin-left: calc(var(--fw) / -2); }
+/* placed as in the campaign: the tentacle close by the finger, the fish above it on the left, the boat small on the horizon */
+/* its picture is cut off down the left from 48% of the way down, so the lowest dip in the wave always sits at 45%: the cut stays under water */
+.oc-tentacle { --tw: calc(var(--fw) * 1.05); left: calc(50% - var(--fw) * 1.52 - var(--tw) / 2); top: calc(var(--full) * 0.86 + var(--tide) * 0.0345 - var(--tw) * 1.1); width: var(--tw); }
+.oc-boat { --bw: calc(var(--fw) * 0.64); left: calc(50% + var(--fw) * 1.8 - var(--bw) / 2); top: calc(var(--full) * 0.837 - var(--bw) * 1.1268); width: var(--bw); }
+.oc-tuna { left: calc(var(--fw) * -0.09); top: max(48px, calc(var(--full) * 0.065)); width: min(calc(var(--fw) * 0.9), 18vw); }
+.oc-wave { position: absolute; left: 0; top: calc(var(--full) * var(--crest) - var(--tide) * 0.155); height: var(--tide); width: calc(100% + var(--tide) * 3.1579); background: 0 0 / auto 100% repeat-x; pointer-events: none; }
+.oc-wave--1 { --crest: 0.81; background-image: url("assets/wwf/sea-1.webp"); }
+.oc-wave--2 { --crest: 0.853; background-image: url("assets/wwf/sea-2.webp"); }
+.oc-wave--3 { --crest: 0.922; background-image: url("assets/wwf/sea-3.webp"); }
+
+/* the work comes up over the water, most of it edge to edge */
+.oc-water { --room: calc(var(--full) * 0.9); --step: clamp(50px, 6.2vw, 116px); position: relative; display: flex; flex-direction: column; gap: var(--step); margin-top: calc(var(--tide) * -0.2); padding: clamp(92px, 10vw, 184px) 0 0; }
+.oc-water::before { content: ""; position: absolute; inset: calc(var(--tide) * 0.62) 0 0; background: url("assets/wwf/sea-water.webp") 50% 0 / 2000px auto; }
+.oc-wave--5 { background-image: url("assets/wwf/sea-5.webp"); top: 0; -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
+.oc-water > :not(.oc-wave) { position: relative; }
+.oc-film { width: min(100% - 2 * var(--pad), calc(var(--room) * 16 / 9)); margin: 0 auto; }
+.oc-big { display: block; }
+.oc-big img { display: block; width: 100%; height: auto; translate: 0 calc(var(--more, 0) * var(--full) * 0.04); }
+.oc-run > * + * { margin-top: -2.4%; } .oc-run > * + * img { translate: none; } /* torn strips, each laid over the last */
+.oc-pic { display: block; min-width: 0; height: auto; rotate: calc(var(--tilt) * (1 + var(--more, 0) * 1.2)); translate: 0 calc(var(--more, 0) * var(--full) * 0.045); }
+.oc-pair { display: flex; justify-content: center; align-items: center; gap: clamp(14px, 1.6vw, 30px); padding: 0 calc(var(--pad) * 0.8); }
+.oc-pair .oc-pic { flex: 1 1 0; width: 0; }
+.oc-pair .oc-pic:first-child { --tilt: -1.1deg; } .oc-pair .oc-pic:last-child { --tilt: 0.9deg; }
+.oc-pair--one .oc-pic { flex: none; width: min(100%, calc(var(--room) * 1.36)); }
+.oc-pair--left .oc-pic, .oc-pair--right .oc-pic { width: min(100%, calc(var(--room) * 1.46)); } .oc-pair--left .oc-pic { --tilt: -0.8deg; } .oc-pair--right .oc-pic { --tilt: 0.8deg; } /* the march photos: one to a row, as big as the screen lets them */
+.oc .case-next { margin-top: calc(var(--step) * -0.5); }
+.oc .case-next button, .oc .case-next a { color: #fff; } .oc .case-next .next-amp { color: #f6a24a !important; }
+
+/* taller than wide: laid out like the poster, words above the finger */
+@media (max-aspect-ratio: 11/10) {
+  .oc-head { --m: min(100%, calc(var(--full) * 0.56)); --g: calc(var(--full) * 0.036); }
+  .oc-line { padding: 0; font-size: clamp(16px, calc(var(--full) * 0.0242), 28px); }
+  .oc-awards { font-size: clamp(12.5px, 1.6vw, 17px); }
+  .oc-scene { --fw: min(calc(var(--full) * 0.205), 41vw); }
+  .oc-tentacle { --tw: min(calc(var(--full) * 0.19), 31vw); left: max(calc(var(--tw) * -0.24), calc(50% - var(--fw) * 1.45 - var(--tw) / 2)); }
+  .oc-boat { --bw: min(17vw, calc(var(--fw) * 0.64)); left: auto; right: 4%; top: calc(var(--full) * 0.824 - var(--bw) * 1.1268); }
+  .oc-tuna { top: calc(var(--base) - var(--fh)); width: min(24vw, calc(var(--full) * 0.15)); }
+}
+@media (max-width: 700px) {
+  .oc-film { width: 100%; }
+  .oc-awards { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 0.8em 36px; }
+  .oc-water { --step: 34px; } .oc-run > * + * { margin-top: -3.4%; } .oc-water::before { background-size: 1300px auto; }
+  .oc-pair { flex-direction: column; gap: 22px; padding: 0 calc(var(--pad) - 6px); }
+  .oc-pair .oc-pic { flex: none; width: 100%; }
+}
+@media (max-width: 350px) { .oc-panda { height: 38px; } .oc-line { font-size: 15px; } .oc-awards { font-size: 11.5px; gap: 0.4em 26px; } }
+@media (max-height: 760px) and (min-aspect-ratio: 11/10) { .oc-head { --m: calc(var(--full) * 0.68); padding-top: max(56px, calc(var(--full) * 0.075)); } .oc-line { padding: 0; } }
+@media (max-height: 520px) and (min-aspect-ratio: 11/10) {
+  .oc-boat { left: calc(50% + var(--fw) * 2.25 - var(--bw) / 2); }
+  .oc-head { --m: calc(var(--full) * 0.78); --g: calc(var(--full) * 0.05); padding-top: 12px; padding-bottom: 8px; } .oc-panda { height: 32px; } .oc-head h2 { margin-top: 5px; }
+  .oc-line { padding: 0; width: 23em; font-size: max(12.5px, calc(var(--full) * 0.036)); line-height: 1.2; }
+  .oc-awards { display: flex; justify-content: space-between; gap: 14px; width: max-content; min-width: var(--m); font-size: max(10px, calc(var(--full) * 0.0285)); line-height: 1.25; }
+}
+@media (max-height: 350px) and (min-aspect-ratio: 11/10) { .oc-head { --m: 220px; padding-top: 8px; } .oc-panda { height: 26px; } }
+@media (prefers-reduced-motion: reduce) { .oc-hold { display: none; } .oc-pic { rotate: var(--tilt); translate: none; } }
+
+/* the play button takes each page's own colours */
+.oc { --play: #f08a1c; --on-play: #231f20; }
+.oc .video:not(.is-loaded) .video-play span, .oc .video:not(.is-loaded):hover .video-play span { background: var(--play); color: var(--on-play); border-color: transparent; box-shadow: none; text-shadow: none; animation: none; }
+.oc .video:not(.is-loaded) .video-play span::before, .oc .video:not(.is-loaded) .video-play span::after { color: var(--on-play); }
