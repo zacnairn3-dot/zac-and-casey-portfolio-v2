@@ -135,7 +135,7 @@ const projects = [
     line: "We made the humble note relevant again, when the world was glued to screens in COVID lockdown.",
     role: "Film / Digital / Participation", result: "17M+ impressions.",
     results: ["17M+ impressions", "75.6K+ clicks to shop", "1.56% click-through, vs 0.08% standard"], // from the case study film
-    image: "assets/postit-1.jpg", thumb: "assets/postit-hover-four-colours.jpg",
+    image: "assets/postit-1.jpg", thumb: "colours",
     watch: "https://vimeo.com/1258237216",
     awards: ["AWARD ’22 Bronze", "AWARD ’22 2× Finalist", "Immortal ANZ Finalist", "MAD STARS Finalist", "Bestads Interactive"],
     media: [
@@ -1097,6 +1097,21 @@ function initOpenClose() {
   window.addEventListener("popstate", sync);
 }
 
+/* Post-it preview: plain sheets of the campaign colours, one sliding up over the last, like its page */
+function scrollColours(canvas) {
+  const ctx = canvas.getContext("2d"), { width: w, height: h } = canvas, token = (canvas._token = Symbol());
+  const sheets = [PAD.pink, PAD.orange, PAD.teal, PAD.yellow], HOLD = 380, MOVE = 620, start = performance.now();
+  const draw = (now) => {
+    if (canvas._token !== token) return;
+    const t = Math.max(0, now - start), i = Math.floor(t / (HOLD + MOVE)), p = Math.max(0, (t % (HOLD + MOVE)) - HOLD) / MOVE;
+    const y = Math.round(h * (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2));
+    ctx.fillStyle = sheets[i % 4]; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = sheets[(i + 1) % 4]; ctx.fillRect(0, h - y, w, y);
+    if (!reduceMotion) requestAnimationFrame(draw);
+  };
+  draw(start);
+}
+
 /* ---------- hover preview: a pixelated tile resolves beside the cursor ---------- */
 function initPeek() {
   const peek = document.querySelector("[data-peek]");
@@ -1111,7 +1126,7 @@ function initPeek() {
     peek.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     raf = visible ? requestAnimationFrame(loop) : null;
   };
-  const hide = () => { visible = false; canvas._want = null; peek.classList.remove("is-visible"); };
+  const hide = () => { visible = false; canvas._want = null; canvas._token = null; peek.classList.remove("is-visible"); };
   document.querySelectorAll(".word[data-id]").forEach((w) => {
     const p = projects.find((x) => x.id === w.dataset.id);
     const src = p?.thumb || p?.image;
@@ -1120,11 +1135,12 @@ function initPeek() {
       tx = cx = ev.clientX; ty = cy = ev.clientY;
       visible = true;
       const token = (canvas._want = Symbol());
-      const img = await loadImg(src);
+      const colours = src === "colours", img = colours || await loadImg(src);
       if (!img || canvas._want !== token || !visible) return;
       peek.classList.add("is-visible");
       if (!raf) loop();
-      if (reduceMotion) drawPixelated(canvas.getContext("2d"), img, canvas.width, canvas.height, 0);
+      if (colours) scrollColours(canvas);
+      else if (reduceMotion) drawPixelated(canvas.getContext("2d"), img, canvas.width, canvas.height, 0);
       else resolveCanvas(canvas, img, 70);
     });
     w.addEventListener("mousemove", (ev) => { tx = ev.clientX; ty = ev.clientY; });
