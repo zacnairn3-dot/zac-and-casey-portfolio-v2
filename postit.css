@@ -32,7 +32,7 @@
 
 .note--film { place-items: center; }
 .note-film { width: min(100%, calc((var(--h) - 2 * clamp(56px, 11svh, 104px)) * 16 / 9)); }
-.note-film .video { box-shadow: none; }
+.note-film .video, .note-film .video > video:not(:fullscreen) { background: none; box-shadow: none; } /* no black hairline round the film */
 
 .note--art { padding: 0; }
 .note--art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; }
