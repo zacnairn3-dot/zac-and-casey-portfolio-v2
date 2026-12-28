@@ -130,6 +130,23 @@ const projects = [
     ]
   },
   {
+    id: "post-it", year: 2022, client: "Post-it", title: "A Little Space to Think",
+    line: "We made the humble note relevant again, when the world was glued to screens in COVID lockdown.",
+    role: "Film / Digital / Participation", result: "People reached for a pen again.",
+    image: "assets/postit-1.jpg", thumb: "assets/postit-hover-four-colours.jpg",
+    watch: "https://vimeo.com/1195858195",
+    awards: ["AWARD ’22 Bronze", "AWARD ’22 2× Finalist", "Immortal ANZ Finalist", "MAD STARS Finalist", "Bestads Interactive"],
+    media: [
+      { type: "embed", title: "Post-it — case study", src: "https://player.vimeo.com/video/1195858195", poster: "assets/postit-1.jpg" },
+      { type: "screens", items: [
+        { slot: "wide", title: "Pink takeover ad around a news page", src: "assets/postit-display-v10.jpg" },
+        { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v9.jpg" },
+        { slot: "right", title: "Blank teal ad on TikTok", src: "assets/postit-tiktok-v9.jpg" },
+        { slot: "wide", title: "Blank yellow ad on YouTube", src: "assets/postit-youtube-v9.jpg" }
+      ] }
+    ]
+  },
+  {
     id: "realestate", year: 2025, client: "Realestate.co.nz", title: "Your Next Rental Starts Here",
     line: "We highlighted all the reasons renters move — to show that finding your next rental starts at Realestate.co.nz.",
     role: "OOH / Print / Platform", result: "Renters felt seen and heard.",
@@ -161,23 +178,6 @@ const projects = [
       { type: "image", title: "The full crew", src: "assets/black-heart-pirate-full-song.png" },
       { type: "audio", title: "The Full Shanty", src: "assets/black-heart-full-song.mp3", duration: "1:30", lyrics: ["Soon may the Black Heart come", "We’ll round up ev’ry missing chum", "Crack a can and call your name", "The night starts with a rum", "Black Heart in hand, we ring the bell", "Still in ya trackies, look like hell", "You raise the can and laugh as well", "The crew is back as one", "Black Heart Rum.", "The call of ye crew since 1842"] },
       { type: "image", title: "Award board", src: "assets/black-heart-award-board.jpg" }
-    ]
-  },
-  {
-    id: "post-it", year: 2022, client: "Post-it", title: "A Little Space to Think",
-    line: "We made the humble note relevant again, when the world was glued to screens in COVID lockdown.",
-    role: "Film / Digital / Participation", result: "People reached for a pen again.",
-    image: "assets/postit-1.jpg", thumb: "assets/postit-hover-four-colours.jpg",
-    watch: "https://vimeo.com/1195858195",
-    awards: ["AWARD ’22 Bronze", "AWARD ’22 2× Finalist", "Immortal ANZ Finalist", "MAD STARS Finalist", "Bestads Interactive"],
-    media: [
-      { type: "embed", title: "Post-it — case study", src: "https://player.vimeo.com/video/1195858195", poster: "assets/postit-1.jpg" },
-      { type: "screens", items: [
-        { slot: "wide", title: "Pink takeover ad around a news page", src: "assets/postit-display-v10.jpg" },
-        { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v9.jpg" },
-        { slot: "right", title: "Blank teal ad on TikTok", src: "assets/postit-tiktok-v9.jpg" },
-        { slot: "wide", title: "Blank yellow ad on YouTube", src: "assets/postit-youtube-v9.jpg" }
-      ] }
     ]
   },
   {
@@ -732,13 +732,16 @@ const CONTACT = [
   { name: "Zac", mail: "zacnairn3@gmail.com", in: "https://www.linkedin.com/in/zacnairn/" },
   { name: "Casey", mail: "caseyclarke@outlook.com.au", in: "https://www.linkedin.com/in/casey-clarke/" }
 ];
-/* a name as words (and a break after any dot); the closing "&" lives inside the last piece so it can never wrap onto its own line */
+/* a name as words (and a break after the first dot); the closing "&" lives inside the last piece so it can never wrap onto its own line */
 function nameHtml(name, tail) {
-  const words = name.split(" ").map((w) => w.split(/(?<=\.)(?=\w)/));
-  return words.map((parts, wi) => parts.map((s, pi) => {
-    const last = wi === words.length - 1 && pi === parts.length - 1;
-    return `<span class="w">${esc(s)}${last ? tail : ""}</span>`;
-  }).join("<wbr>")).join(" ");
+  const words = name.split(" ").map((w) => w.split(/(?<=^[^.]+\.)(?=\w)/));
+  return words.map((parts, wi) => {
+    const html = parts.map((s, pi) => {
+      const last = wi === words.length - 1 && pi === parts.length - 1;
+      return `<span class="w">${esc(s)}${last ? tail : ""}</span>`;
+    }).join("<wbr>");
+    return parts.length > 1 ? `<span class="dotted">${html}</span>` : html;
+  }).join(" ");
 }
 function renderSentence() {
   const ol = document.querySelector("[data-sentence]");

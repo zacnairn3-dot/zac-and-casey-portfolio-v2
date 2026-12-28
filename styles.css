@@ -443,6 +443,11 @@ sup { font-size: 0.5em; vertical-align: super; }
   display: inline-block; color: var(--tone); font-size: 1em; margin: 0 0.06em 0 0.04em;
   transition: opacity 0.35s var(--ease), transform 0.7s var(--ease);
 }
+/* a web address (Realestate.co.nz) stays in one piece on laptops and up; phones and tablets can break it after the first dot */
+@media (min-width: 1000px) {
+  .dotted { white-space: nowrap; }
+  .dotted wbr { display: none; }
+}
 .word:hover, .word:focus-visible { color: var(--tone); outline: none; }
 .sentence:has(.word:hover) .word:not(:hover), .sentence:has(.word:focus-visible) .word:not(:focus-visible) { opacity: 0.36; }
 .js .sentence li { animation: word-in 0.9s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
@@ -814,4 +819,7 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 }
 .home-inner { max-width: none; }
 .peek { width: calc(clamp(200px, 20vw, 320px) * var(--wide-home, 1)); }
-@media (max-width: 560px) { .home { --plate-w: 130px; --dog-w: 52px; --plate-bottom: calc(16px + var(--contact-h, 80px) + 10px); } }
+/* Neal is black on black with more empty space around him, so he runs a little bigger than Lola on tablets and phones */
+.home .hero-dog--neal { --dog-w: var(--neal-w); }
+.home { --dog-w: clamp(72px, 7vw, 116px); --neal-w: clamp(84px, 7vw, 116px); }
+@media (max-width: 560px) { .home { --plate-w: 130px; --dog-w: 58px; --neal-w: 68px; --plate-bottom: calc(16px + var(--contact-h, 80px) + 10px); } }
