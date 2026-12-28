@@ -125,7 +125,7 @@ function initWin95(root) {
   if (!desk) return;
   const $ = (s) => desk.querySelector(s);
   const timers = new Set();
-  const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); };
+  const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; };
   let top = 10, topPop = 200;
   const openers = new Map();
   const zoomOf = (el) => el.getBoundingClientRect().width / el.offsetWidth || 1; // very wide screens scale the page up
@@ -206,23 +206,17 @@ function initWin95(root) {
     if (wake) return;
     const s = document.createElement("div");
     s.className = "w95-saver";
-    s.tabIndex = -1;
-    s.setAttribute("aria-label", "Screen saver. Press any key to close.");
-    s.innerHTML = `<div class="w95-bounce">${["yellow", "purple", "pink"].map((c, i) => `<img src="${W95}sticker-${c}.svg" alt="" class="${i ? "" : "is-on"}" />`).join("")}</div>`;
+    s.setAttribute("role", "dialog");
+    s.setAttribute("aria-label", "Screen saver");
+    s.innerHTML = `<div class="w95-bounce">${["yellow", "purple", "pink"].map((c, i) => `<img src="${W95}sticker-${c}.svg" alt="" class="${i ? "" : "is-on"}" />`).join("")}</div><button type="button" class="w95-x w95-saver-x" aria-label="Close screen saver"><i></i></button>`;
     const gary = s.firstElementChild, stickers = [...gary.children]; // the campaign sticker in its three colours, stacked
     let frame = 0;
     const back = document.activeElement, start = performance.now();
-    let from = null;
-    const move = (e) => {
-      if (performance.now() - start < 600) return;
-      from ||= [e.clientX, e.clientY];
-      if (Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 24) wake?.();
-    };
-    wake = () => { wake = null; cancelAnimationFrame(frame); s.remove(); if (back?.isConnected) back.focus({ preventScroll: true }); };
-    s.addEventListener("click", () => wake?.());
-    s.addEventListener("pointermove", move);
+    const close = s.querySelector(".w95-saver-x"), timer = later(() => wake?.(), 8000); // shuts itself after 8 seconds
+    wake = () => { wake = null; clearTimeout(timer); timers.delete(timer); cancelAnimationFrame(frame); s.remove(); if (back?.isConnected) back.focus({ preventScroll: true }); };
+    close.addEventListener("click", () => wake?.());
     desk.append(s);
-    s.focus({ preventScroll: true });
+    close.focus({ preventScroll: true });
     if (reduceMotion) return;
     // side to side and up and down each keep their own beat, and the two meet in a corner every few seconds
     const beats = [[2, 5], [2, 3], [3, 4], [4, 3], [3, 2], [5, 2]]; // across : down, the closest to the screen's shape is used
@@ -231,7 +225,8 @@ function initWin95(root) {
     const shape = roomX() / roomY();
     const [across, down] = beats.reduce((best, x) => (Math.abs(Math.log(x[0] / x[1] / shape)) < Math.abs(Math.log(best[0] / best[1] / shape)) ? x : best));
     const speed = Math.max(160, s.clientWidth * 0.24); // pixels a second, side to side
-    const beat = roomX() / speed / across, lead = 3.2 / beat; // the first corner comes after about three seconds
+    const beat = roomX() / speed / across, gap = beat * across * down; // gap: seconds between corners
+    const lead = (gap < 6.4 ? Math.min(3.2, 7 - gap) : 3.2) / beat; // two corners before it shuts, where they fit, so all three colours get a go
     let corner = null, colour = 0;
     const draw = (now) => {
       if (!wake) return;
@@ -270,9 +265,13 @@ function initWin95(root) {
   };
   desk.addEventListener("click", onClick);
 
-  // any key wakes the screen saver; Escape closes the top box before it closes the project
+  // Escape closes the screen saver or the top box before it closes the project
   const onKey = (e) => {
-    if (wake) { e.preventDefault(); e.stopPropagation(); wake(); return; }
+    if (wake) {
+      if (e.key === "Escape") { e.stopPropagation(); wake(); }
+      else if (e.key !== "Enter" && e.key !== " ") e.preventDefault(); // Enter and Space press the close button; nothing moves behind it
+      return;
+    }
     if (e.key !== "Escape") return;
     const pops = [...desk.querySelectorAll(".w95-pop:not([hidden]):not([inert])")].sort((a, b) => b.style.zIndex - a.style.zIndex);
     if (!pops[0]) return;
