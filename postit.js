@@ -9,7 +9,7 @@ const PAD = { yellow: "#e5e340", pink: "#ff6e8d", teal: "#4fc9be", orange: "#fea
 function postitPage(p) {
   const pos = order.indexOf(p), next = order[(pos + 1) % order.length];
   const film = p.media.find((m) => m.type === "video"), screens = p.media.find((m) => m.type === "screens").items;
-  const art = ["pink", "orange", "teal", "yellow"]; // each mockup sits on its own background colour, so it has no edges
+  const art = ["pink", "orange", "teal"]; // each mockup sits on its own background colour, so it has no edges
   const note = (colour, cls, body) => `<section class="note note--${cls}" style="--sheet:${PAD[colour]}" data-colour="${PAD[colour]}">${body}</section>`;
   const notes = [
     note("yellow", "line", `<h2>A little space to think</h2>`),
