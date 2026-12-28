@@ -1,0 +1,75 @@
+/* Hard Rated: flat bands of campaign yellow and black, photos edge to edge, one shared grid. */
+.stage-panel.hr {
+  --air: clamp(40px, 5.6vw, 104px);  /* the one vertical measure: every band breathes by the same amount */
+  --rule: rgba(17, 17, 17, 0.22); --fg-dim: rgba(17, 17, 17, 0.72);
+  padding: 0; overflow: clip;
+}
+.hr .case-pill { background: #111; color: #fff; box-shadow: none; }
+.hr .case-pill span { color: var(--bg); }
+.hr .case-count { color: #111; }
+
+.hr-head { padding: clamp(78px, 6.6vw, 112px) var(--pad) var(--air); }
+/* set like the results below, black on yellow. The letters themselves meet the margins. */
+.hr-title { margin: 0; }
+
+/* story, details and awards are the site's own styles, as on every other project */
+.hr .case-info { margin-top: clamp(26px, 2.8vw, 48px); }
+.hr .case-line { margin: 0; max-width: 30ch; }
+.hr .case-specs { margin: 0; }
+.hr .case-spec dd { margin: 0; }
+.hr .case-awards { max-width: 764px; } /* two even rows of four */
+.hr .case-awards .tag { color: #111; border-color: rgba(17, 17, 17, 0.34); }
+
+.hr-photo { position: relative; margin: 0; overflow: hidden; }
+.hr-photo img { display: block; width: 100%; height: auto; }
+.hr-rig { position: absolute; inset: 0; will-change: transform; }
+.hr-rig canvas { position: absolute; left: 19.271%; top: 9.6%; width: 56.25%; height: 54.4%; } /* its box in the 1920 x 1250 photo */
+
+.hr-film { background: #111; padding: var(--air) var(--pad); }
+.hr-film .video, .hr-film .video:not(.is-loaded) { border-radius: 0; box-shadow: none; }
+
+/* a result, set like the case study film: each line on its own angle, on dusty black */
+.hr-result { position: relative; background: #111; padding: calc(var(--air) * 1.2) var(--pad); overflow: hidden; }
+.hr-result::before { content: ""; position: absolute; inset: 0; background: url(assets/hardrated/dust.webp) 0 0 / 640px; opacity: 0.5; }
+.hr-film + .hr-result::before { -webkit-mask: linear-gradient(transparent, #000 40%); mask: linear-gradient(transparent, #000 40%); } /* eases in under the film */
+.hr-film + .hr-result { margin-top: -1px; padding-top: calc(var(--air) * 0.4); } /* same black, so one breath between them, not two */
+.hr-stat { display: block; position: relative; max-width: none; margin: 0; aspect-ratio: var(--wide); }
+.hr-stat i { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: var(--r); background: 0 0 / 100% 300% no-repeat; }
+/* three prints of the same words, swapped on film time, so the wear flickers and the words hold still */
+.is-on .hr-stat i { animation: hr-print 0.36s step-end infinite; }
+.is-on .hr-stat i:nth-of-type(even) { animation-delay: -0.12s; }
+.hr-result.is-on::before { animation: hr-dust 0.48s step-end infinite; }
+@keyframes hr-print { 0% { background-position: 0 0; } 33.3% { background-position: 0 50%; } 66.6% { background-position: 0 100%; } }
+@keyframes hr-dust { 0% { background-position: 0 0; } 25% { background-position: 210px 370px; } 50% { background-position: 430px 90px; } 75% { background-position: 120px 510px; } }
+/* the number lands, each line cuts in after it from its own angle, then the whole thing drifts closer */
+.is-cut .hr-stat i { visibility: hidden; scale: 1.22; rotate: -4deg; }
+.is-cut .hr-stat i:nth-of-type(even) { rotate: 5deg; }
+.hr-result.is-in .hr-stat { animation: hr-push 7s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
+.is-in .hr-stat i, .is-in .hr-stat i:nth-of-type(even) { visibility: visible; scale: 1; rotate: 0deg; transition: scale 0.24s cubic-bezier(0.16, 1, 0.3, 1), rotate 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s; }
+.is-in .hr-stat i:nth-of-type(2) { transition-delay: 0.28s; }
+.is-in .hr-stat i:nth-of-type(3) { transition-delay: 0.44s; }
+.is-in .hr-stat i:nth-of-type(4) { transition-delay: 0.6s; }
+/* the headline is quicker */
+.hr-title.is-in .hr-stat i:nth-of-type(2) { transition-delay: 0.14s; }
+.hr-title.is-in .hr-stat i:nth-of-type(3) { transition-delay: 0.28s; }
+@keyframes hr-push { from { transform: scale(0.965); } to { transform: none; } }
+
+.hr .case-next { max-width: none; margin: 0; padding: clamp(24px, 2.6vw, 44px) var(--pad); border: 0; align-items: center; }
+.hr .case-next .next-amp { color: inherit; }
+
+@media (max-width: 700px) {
+  .hr-stat { aspect-ratio: var(--phone); }
+  .hr-stat i { left: var(--mx); top: var(--my); width: var(--mw); }
+  .hr-result::before { background-size: 460px; }
+  .hr-film { padding-left: 0; padding-right: 0; }
+}
+@media (max-width: 385px), (min-width: 701px) and (max-width: 840px) { .hr .case-awards { gap: 6px; } .hr .case-awards .tag { padding: 5px 8px; letter-spacing: 0; } }
+/* extra wide and short: the photos fit the height and sit in the page column, like the other projects */
+@media (min-aspect-ratio: 21/10) and (min-width: 1849px) {
+  .hr-photo { margin-inline: var(--pad); }
+}
+
+/* the film button in campaign colours */
+.hr .video:not(.is-loaded) .video-play span, .hr .video:not(.is-loaded):hover .video-play span { background: #111; color: #ffce00; border-color: transparent; box-shadow: none; text-shadow: none; animation: none; }
+.hr .video:not(.is-loaded) .video-play span::before, .hr .video:not(.is-loaded) .video-play span::after { color: #ffce00; }
+.hr .video.sound-on .video-sound { background: #ffce00; color: #111; }
