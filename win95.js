@@ -58,6 +58,10 @@ function w95Art(names) {
   return `<span class="w95-art w95-art--${a}${b ? " is-flashing" : ""}"${size ? ` style="--r:${(size[0] / size[1]).toFixed(3)}"` : ""}>${img(a)}${b ? img(b) : ""}</span>`;
 }
 const w95Row = (name) => `<div class="w95-stickers w95-stickers--one" aria-hidden="true">${w95Art(name)}</div>`;
+/* the pulsing sticker: a coarser gif on smaller screens, so its pixels stay about 2px. Still for anyone who asks for less motion */
+const w95Wow = `<div class="w95-stickers w95-stickers--one" aria-hidden="true"><span class="w95-art w95-wow" style="--r:1.684"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="${W95}wow-still.png" /><source media="(max-width: 900px)" srcset="${W95}wow-140.gif" /><source media="(max-width: 1250px)" srcset="${W95}wow-200.gif" />
+  <img src="${W95}wow-280.gif" alt="" loading="lazy" draggable="false" width="282" height="168" /></picture></span></div>`;
 /* the three Garys carrying the can: each one flashes on and off with his own campaign starburst, left to right */
 const w95Walk = `<div class="w95-stickers w95-trio" aria-hidden="true">${[["walk1", "yellow"], ["walk2", "pink"], ["walk3", "purple"]]
   .map(([gary, colour]) => `<div class="w95-duo"><span class="w95-star"><img src="${W95}star-${colour}.svg" alt="" width="456" height="271" draggable="false" /></span>${w95Art(gary)}</div>`).join("")}</div>`;
@@ -90,7 +94,7 @@ function win95Markup(p, { vars, count, next }) {
 
         ${w95Window({ title: "Case study.avi", body: mediaVideoFile(get("xlong-final.mp4")) })}
         ${w95Window({ title: "Gary’s ad.avi", body: w95Player(get("1132862636")) })}
-        ${w95Row("burst-pink|burst-yellow")}
+        ${w95Wow}
         ${pic("seq-01", "Billboard 1.bmp", 12, "2500 / 1628")}
         ${pic("seq-02", "Billboard 2.bmp", 6, "3 / 2")}
         ${pic("seq-03", "Billboard 3.bmp", 6, "3 / 2")}
