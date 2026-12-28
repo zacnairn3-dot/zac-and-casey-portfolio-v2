@@ -1,3 +1,17 @@
+/* very wide windows: 1848px is where the page column (1680 + margins) stops growing, so everything scales up together from there.
+   The home page also has to fit the height, so it scales by whichever runs out first. Set first, so later resize work measures the right size. */
+(function fitWide() {
+  const root = document.documentElement, stage = document.querySelector(".stage");
+  const set = () => {
+    const w = (stage && stage.clientWidth) || innerWidth;
+    root.style.setProperty("--wide", Math.max(1, w / 1848).toFixed(4));
+    root.style.setProperty("--wide-home", Math.max(1, Math.min(innerWidth / 1848, innerHeight / 760)).toFixed(4));
+  };
+  set();
+  addEventListener("resize", set);
+  if (stage && "ResizeObserver" in window) new ResizeObserver(set).observe(stage);
+})();
+
 /* =============================================================
    ZAC & CASEY — Portfolio (001)  ·  data + render + motion
    ============================================================= */
@@ -44,7 +58,7 @@ const projects = [
       { type: "image", title: "The notebook", src: "assets/xlong-seq-04.gif" },
       { type: "embed", title: "Sugar pour", src: "https://player.vimeo.com/video/1195854720", poster: "assets/xlong-sugar-pour-poster.jpg", autoplay: true },
       { type: "image", title: "Merch", src: "assets/xlong-merch-grid.jpg" },
-      { type: "image", title: "Sticker system", src: "assets/xlong-support-7.jpg" },
+      { type: "image", title: "Sticker system", src: "assets/xlong-support-7-trim.jpg" },
       { type: "image", title: "Playing cards", src: "assets/xlong-playing-cards-box.jpg" }
     ]
   },
@@ -142,7 +156,7 @@ const projects = [
       { type: "embed", title: "Post-it — case study", src: "https://player.vimeo.com/video/1195858195", poster: "assets/postit-1.jpg" },
       { type: "screens", items: [
         { slot: "wide", title: "Pink takeover ad around a news page", src: "assets/postit-display-v10.jpg",
-          stat: "1.56%", text: "Digital display click-through rate, exceeding industry standard of 0.08%",
+          stat: "1.56%", text: "Digital display click-\u2060through rate, exceeding industry standard of 0.08%",
           logos: [["dailymail", "Daily Mail", 4.72], ["nyt", "The New York Times", 7.72], ["seven", "7NEWS", 3.7]] },
         { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v9.jpg",
           stat: "17M+", text: "Total campaign impressions across TikTok, Facebook, Instagram, YouTube and digital display",
@@ -781,7 +795,8 @@ function fitSentence() {
   try {
   fitAmps();
   const cs = getComputedStyle(homeEl);
-  const target = homeEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const zoomed = homeEl.getBoundingClientRect().height / homeEl.offsetHeight || 1; // text boxes are measured on screen, after any wide-screen scaling
+  const target = (homeEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) * zoomed;
   // the dogs and the Cannes plate stay put; the sentence grows until it would touch them
   const contact = document.querySelector("[data-contact]");
   if (contact) homeEl.style.setProperty("--contact-h", contact.offsetHeight + "px"); // Lola and the plate sit above it
