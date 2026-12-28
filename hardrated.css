@@ -28,7 +28,7 @@
 
 /* a result, set like the case study film: each line on its own angle. The films sit on the same dusty black, so it reads as one surface */
 .hr-result { position: relative; background: #111; padding: calc(var(--air) * 1.2) var(--pad); overflow: hidden; }
-.hr-film::before, .hr-result::before { content: ""; position: absolute; inset: 0; background: url(assets/hardrated/dust.webp) 0 0 / 640px; opacity: 0.5; }
+.hr-film::before, .hr-result::before { content: ""; position: absolute; inset: 0; background: url(assets/hardrated/dust.webp) 0 0 / 640px; opacity: 0.32; }
 .hr-film + .hr-result { margin-top: -1px; padding-top: calc(var(--air) * 0.4); } /* same black, so one breath between them, not two */
 .hr-stat { display: block; position: relative; max-width: none; margin: 0; aspect-ratio: var(--wide); }
 .hr-stat i { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: var(--r); background: 0 0 / 100% 300% no-repeat; }
