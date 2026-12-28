@@ -22,8 +22,6 @@
 
 .hr-photo { position: relative; margin: 0; overflow: hidden; }
 .hr-photo img { display: block; width: 100%; height: auto; }
-.hr-rig { position: absolute; inset: 0; will-change: transform; }
-.hr-rig canvas { position: absolute; left: 19.271%; top: 9.6%; width: 56.25%; height: 54.4%; } /* its box in the 1920 x 1250 photo */
 
 .hr-film { background: #111; padding: var(--air) var(--pad); }
 .hr-film .video, .hr-film .video:not(.is-loaded) { border-radius: 0; box-shadow: none; }
