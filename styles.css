@@ -509,9 +509,6 @@ body.stage-open { overflow: hidden; }
 /* ---- Skins: layouts ---- */
 [data-layout] .case-pull { color: var(--fg); }
 
-/* broadsheet (Hard Rated): newsprint. Heavy rules, hero, a 3-column grid of figures */
-[data-layout="broadsheet"] .media-unit figcaption { padding-top: 8px; border-top: 2px solid var(--fg); color: var(--fg); }
-[data-layout="broadsheet"] .case-pull b { color: var(--fg); }
 
 /* wall (WWF): a flat, clean grid. Big pull number, then the work edge to edge in its tile */
 [data-layout="wall"] .case-media { align-items: start; }
@@ -556,9 +553,6 @@ body.stage-open { overflow: hidden; }
 [data-layout="memo"] .reel { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
 
 /* Hard Rated result image crop (was site-overrides.js) */
-[data-project="hard-rated"] .media-unit--half .media-frame { aspect-ratio: 1800 / 1172; }
-[data-project="hard-rated"] .media-unit--half img { display: block; width: 100%; height: 100%; object-fit: cover; }
-[data-project="hard-rated"] img[src$="hard-rated-second-result.png"] { height: 100.6%; transform: translateY(-0.45%); }
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -639,9 +633,6 @@ body.is-awards .corner-pill { opacity: 0; pointer-events: none; }
 @media (max-width: 560px) { .home { padding-top: 64px; } }
 
 /* Hard Rated: the words sit beside the big number, on its baseline, never underneath */
-[data-layout="broadsheet"] .case-pull { flex-wrap: nowrap; align-items: last baseline; }
-[data-layout="broadsheet"] .case-pull b { font-size: clamp(72px, 17vw, 300px); flex: none; }
-[data-layout="broadsheet"] .case-pull span { max-width: 16ch; }
 
 /* spaced like the live site: Lola bottom-left, the Cannes plate right of centre above the foot, Neal under it */
 .home {
@@ -705,8 +696,8 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 .case-pill:hover, .case-pill:focus-visible { transform: translateY(-1px) scale(1.04); outline: none; }
 /* projects whose pill is already dark: near-black wouldn't show, so their "&" takes the project's home-list colour */
 .case-next .next-amp { color: #0b0b0b; } /* bottom BACK&HOME: same dark "&" as the pill */
-[data-project="black-heart"] .case-pill span, [data-project="bulla"] .case-pill span, [data-project="hard-rated"] .case-pill span,
-[data-project="black-heart"] .case-next .next-amp, [data-project="bulla"] .case-next .next-amp, [data-project="hard-rated"] .case-next .next-amp { color: var(--tone); }
+[data-project="black-heart"] .case-pill span, [data-project="bulla"] .case-pill span,
+[data-project="black-heart"] .case-next .next-amp, [data-project="bulla"] .case-next .next-amp { color: var(--tone); }
 [data-layout="awards"] .case-next .next-amp { color: var(--hero-accent); } /* on dark, the "&" cycles like the wordmark's */
 /* Shiny Nonsense sits on dark, like home: light wordmark, and the "&" and pill cycle through the palette */
 [data-layout="awards"] .case-mark { color: var(--fg); }
@@ -749,7 +740,7 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 
 /* smallest phones (≤360px): big stats shrink to fit, and the narrow reels get a round sound button with no label */
 @media (max-width: 360px) {
-  .case-pull b, [data-layout="broadsheet"] .case-pull b, [data-layout="sale"] .case-pull b { font-size: 20vw; }
+  .case-pull b, [data-layout="sale"] .case-pull b { font-size: 20vw; }
 }
 @media (max-width: 560px) {
   .reel .video-controls { bottom: 8px; right: 8px; }

@@ -83,7 +83,7 @@ const projects = [
   {
     id: "hard-rated", year: 2026, client: "Hard Rated", title: "The Hard Rated Homecoming",
     line: "To launch Hard Rated in New Zealand, we turned one Kiwi in Sydney into a national retrieval mission — then gave him every reason to come home.",
-    role: "Launch / Activation / PR", result: "No.1 selling RTD three weeks after launch.",
+    role: "Launch / Activation / PR", result: "An Aussie apology became national news.",
     image: "assets/hard-rated-helicopter-hero.jpg", thumb: "assets/hard-rated-human-billboards.jpg",
     watch: "https://vimeo.com/1195855067",
     awards: ["Spikes Asia ’26 Silver", "Mumbrella ’26 Winner", "Effie ’26 2× Bronze", "AXIS ’26 2× Bronze", "AXIS ’26 3× Finalist", "AWARD ’26 Finalist", "Cairns Crocodiles ’26 2× Finalist", "Bestads Best Print"],
@@ -92,7 +92,8 @@ const projects = [
       { type: "embed", title: "The Homecoming — case study", src: "https://player.vimeo.com/video/1195855067", poster: "assets/hard-rated-helicopter-hero.jpg" },
       { type: "image", title: "Newspaper takeover", src: "assets/hard-rated-newspaper-photo-v3.jpg" },
       { type: "embed", title: "Operation Helicopter", src: "https://player.vimeo.com/video/1195854179", poster: "assets/hard-rated-helicopter-hero.jpg", autoplay: true },
-      { type: "image", title: "Homecoming street posters", src: "assets/hard-rated-homecoming-support-6.jpg" }
+      { type: "image", title: "Homecoming street posters", src: "assets/hard-rated-homecoming-support-6.jpg" },
+      { type: "image", title: "Welcome home Grayson", src: "assets/hard-rated-arrivals-v13.jpg" }
     ]
   },
   {
@@ -716,7 +717,7 @@ function initAudio(root = document) {
    ============================================================= */
 const skins = {
   "abc-know-your-local": { bg: "#ffffff", fg: "#6b4226", accent: "#c8102e", layout: "notes", wght: 800, wdth: 100, tcase: "none", nameSize: "11cqw" },
-  "hard-rated":   { bg: "#ffffff", fg: "#3b444c", accent: "#3b444c", layout: "broadsheet", wght: 800, wdth: 100, tcase: "uppercase", nameSize: "9.4cqw", pull: "No.1", pullAt: 1, pullLabel: "selling RTD, three weeks after launch." },
+  "hard-rated":   { bg: "#ffce00", fg: "#111111", accent: "#111111", backing: "#ffce00", layout: "chase",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "9.4cqw", pull: "No.1", pullAt: 1, pullLabel: "selling RTD, three weeks after launch." },
   "wwf":          { bg: "#ffffff", fg: "#1c7d57", accent: "#0d3f2c", layout: "wall",       wght: 800, wdth: 100, tcase: "uppercase", nameSize: "10.5cqw", pull: "40,000+", pullAt: 1, pullLabel: "fingers given to Shane.", tls: "-0.01em" },
   "x-long-white": { bg: "#ffffff", fg: "#8e3cc7", accent: "#5a1f86", layout: "win95",      wght: 800, wdth: 75,  tcase: "uppercase", nameSize: "9.4cqw", backing: "#3f7fd0" }, // its own Windows 95 desktop: win95.js + win95.css
   "realestate":   { bg: "#ffffff", fg: "#1f6fb8", accent: "#0c2f55", layout: "drive",      wght: 700, wdth: 100, tcase: "none", nameSize: "9cqw" },
@@ -940,6 +941,7 @@ function caseMarkup(p) {
   const pos = order.indexOf(p);
   const next = order[(pos + 1) % order.length];
   const vars = `--bg:${s.bg};--fg:${s.fg};--accent:${s.accent};--t-wght:${s.wght};--t-wdth:${s.wdth}%;--t-case:${s.tcase};${s.tfont ? `--t-font:'${s.tfont}',cursive;` : ""}${s.tls ? `--t-ls:${s.tls};` : ""}--name-size:${s.nameSize};--tone:${tones[p.id]}`;
+  if (s.layout === "chase") return hardRatedMarkup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next }); // the helicopter chase: hardrated.js
   if (s.layout === "win95") return win95Markup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next });
   return `
     <section class="case panel stage-panel" data-project="${p.id}" data-layout="${s.layout}" style="${vars}">
@@ -1028,7 +1030,7 @@ function openProject(id) {
     document.body.classList.add("stage-open");
     // same for the page behind it, once the fade has finished (the home page needs it black until then)
     setTimeout(() => { if (token === openToken && openId === id) document.body.style.backgroundColor = stage.style.backgroundColor; }, 560);
-    stageCleanup = [initVideos(stage), initReveal(stage), initPixelTiles(stage), initWin95(stage)];
+    stageCleanup = [initVideos(stage), initReveal(stage), initPixelTiles(stage), initWin95(stage), initHardRated(stage)];
     initAudio(stage);
     setHud(p.client);
     stage.focus({ preventScroll: true });
