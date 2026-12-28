@@ -77,9 +77,11 @@ function initHardRated(root) {
   const fly = () => {
     frame = 0;
     const box = sky.getBoundingClientRect(), view = root.getBoundingClientRect();
-    // 0 as the photo comes up from the bottom of the screen, 1 as it leaves the top
-    const t = Math.min(1, Math.max(0, (view.bottom - box.top) / (view.height + box.height)));
-    const goal = 21 - 38 * t; // per cent of the photo's width, right to left
+    // 0 when the photo is first seen (on wide screens it already shows as the page opens), 1 as it leaves the top
+    const way = view.height + box.height, seen = (view.bottom - box.top) / way;
+    const first = Math.min(0.5, Math.max(0, seen - root.scrollTop / way));
+    const t = Math.min(1, Math.max(0, (seen - first) / (1 - first)));
+    const goal = 46 - 63 * t; // per cent of the photo's width: it starts over on the right and flies left
     now = now === null ? goal : now + (goal - now) * 0.09;
     if (Math.abs(goal - now) < 0.01) now = goal;
     rig.style.transform = `translate3d(${now.toFixed(3)}%, 0, 0)`;
