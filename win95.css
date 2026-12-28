@@ -123,17 +123,17 @@
 .w95-stickers .w95-art { --h: clamp(96px, 19vw, 290px); width: min(100%, calc(var(--h) * var(--r))); }
 .w95-stickers--one { grid-template-columns: minmax(0, 1fr); }
 .w95-stickers--one .w95-art { --h: clamp(150px, 23vw, 340px); }
-/* each Gary flashes on and off together with his starburst, left to right, one at a time. The starbursts sit at a new angle each round */
+/* each Gary flashes on and off together with his starburst, left to right. Each one stays until the next is on, so the row is never empty. The starbursts sit at a new angle each round */
 .w95-trio { --h: clamp(112px, 19vw, 290px); --t: 3.6s; margin: 0 calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: clip; }
-.w95-duo { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; width: 100%; opacity: 0; animation: w95-flash var(--t) steps(1) infinite; }
+.w95-duo { --d: 0s; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; width: 100%; opacity: 0; animation: w95-flash var(--t) steps(1) var(--d) infinite; }
 .w95-duo > * { grid-area: 1 / 1; }
 .w95-duo .w95-art { --h: inherit; width: calc(var(--h) * var(--r)); }
-.w95-star { display: block; width: calc(var(--h) * 1.42); justify-self: center; animation: w95-angle calc(var(--t) * 3) steps(1) infinite; }
+.w95-star { display: block; width: calc(var(--h) * 1.42); justify-self: center; animation: w95-angle calc(var(--t) * 3) steps(1) var(--d) infinite; }
 .w95-star img { display: block; width: 100%; height: auto; }
 .w95-duo:nth-child(1) { --a: -20deg; --b: 16deg; --c: -4deg; }
-.w95-duo:nth-child(2) { --a: 34deg; --b: -26deg; --c: 12deg; animation-delay: calc(var(--t) / 3); }
-.w95-duo:nth-child(3) { --a: -8deg; --b: 30deg; --c: -30deg; animation-delay: calc(var(--t) / 1.5); }
-@keyframes w95-flash { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+.w95-duo:nth-child(2) { --a: 34deg; --b: -26deg; --c: 12deg; --d: calc(var(--t) / 3); }
+.w95-duo:nth-child(3) { --a: -8deg; --b: 30deg; --c: -30deg; --d: calc(var(--t) / 1.5); }
+@keyframes w95-flash { 0% { opacity: 1; } 40%, 100% { opacity: 0; } } /* a third of the round, plus a short overlap with the next */
 @keyframes w95-angle { 0% { rotate: var(--a); } 33.333% { rotate: var(--b); } 66.666% { rotate: var(--c); } }
 .w95-art.is-flashing img + img { position: absolute; inset: 0; animation: w95-swap 3.2s steps(1) infinite; }
 @keyframes w95-swap { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
