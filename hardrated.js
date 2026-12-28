@@ -61,11 +61,8 @@ function hardRatedMarkup(p, { vars, count, next }) {
 function initHardRated(root) {
   const cuts = root.querySelectorAll(".hr-title, .hr-result");
   if (!cuts.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  // the headline and results cut in as they arrive, and only flicker while they are on screen
-  const cut = new IntersectionObserver((list) => list.forEach((e) => {
-    e.target.classList.toggle("is-on", e.isIntersecting);
-    if (e.intersectionRatio >= 0.35) e.target.classList.add("is-in");
-  }), { root, threshold: [0, 0.35] });
-  cuts.forEach((el) => { el.classList.add("is-cut"); cut.observe(el); });
+  // the headline and results hold still. Only their print wear flickers, and only while they are on screen
+  const cut = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle("is-on", e.isIntersecting)), { root });
+  cuts.forEach((el) => cut.observe(el));
   return () => cut.disconnect();
 }

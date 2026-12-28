@@ -90,7 +90,7 @@ const projects = [
     media: [
       { type: "image", title: "Helicopter banner", src: "assets/hard-rated-helicopter-hero.jpg" },
       { type: "embed", title: "The Homecoming — case study", src: "https://player.vimeo.com/video/1195855067", poster: "assets/hard-rated-helicopter-hero.jpg" },
-      { type: "image", title: "Newspaper takeover", src: "assets/hard-rated-newspaper-photo-v5.jpg" },
+      { type: "image", title: "Newspaper takeover", src: "assets/hard-rated-newspaper-photo-v19.jpg" },
       { type: "embed", title: "Operation Helicopter", src: "https://player.vimeo.com/video/1195854179", poster: "assets/hard-rated-helicopter-hero.jpg", autoplay: true },
       { type: "image", title: "Homecoming street posters", src: "assets/hard-rated-homecoming-support-6.jpg" },
       { type: "image", title: "Welcome home Grayson", src: "assets/hard-rated-arrivals-v14.jpg" }
@@ -141,9 +141,9 @@ const projects = [
     media: [
       { type: "video", title: "Post-it — case study", src: "assets/postit-film-v11.mp4", poster: "assets/vimeo-1258237216.jpg" },
       { type: "screens", items: [
-        { slot: "wide", title: "Pink takeover ad around a news page", src: "assets/postit-display-v10.jpg" },
-        { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v9.jpg" },
-        { slot: "right", title: "Blank teal ad on TikTok", src: "assets/postit-tiktok-v9.jpg" }
+        { slot: "wide", title: "Pink takeover ad around a news page", src: "assets/postit-display-v11.webp", words: { w: 1800, h: 1012, x: 900, y: 346, size: 25 } },
+        { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v11.webp" },
+        { slot: "right", title: "Blank teal ad on TikTok", src: "assets/postit-tiktok-v11.webp", words: { w: 984, h: 1120, x: 492, y: 498, size: 23 } }
       ] }
     ]
   },
@@ -217,7 +217,7 @@ const awardsData = [
 /* signature colour per project — drives a duotone tint for each panel + its index hover */
 const tones = {
   "abc-know-your-local": "#9a6440", // pub-timber brown
-  "hard-rated": "#7c8791",   // gunmetal grey
+  "hard-rated": "#ffce00",   // campaign yellow, same as the project page
   "wwf": "#1c7d57",          // forest green
   "x-long-white": "#8e3cc7", // electric purple
   "realestate": "#1f6fb8",   // signpost blue
@@ -1030,7 +1030,10 @@ function openProject(id) {
     document.body.classList.add("stage-open");
     // same for the page behind it, once the fade has finished (the home page needs it black until then)
     setTimeout(() => { if (token === openToken && openId === id) document.body.style.backgroundColor = stage.style.backgroundColor; }, 560);
-    stageCleanup = [initVideos(stage), initReveal(stage), initPixelTiles(stage), initWin95(stage), initHardRated(stage)];
+    // no page scrolls sideways, so a sideways swipe never drags the page off its background
+    const level = (e) => { if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); };
+    stage.addEventListener("wheel", level, { passive: false });
+    stageCleanup = [() => stage.removeEventListener("wheel", level), initVideos(stage), initReveal(stage), initPixelTiles(stage), initWin95(stage), initHardRated(stage)];
     initAudio(stage);
     setHud(p.client);
     stage.focus({ preventScroll: true });

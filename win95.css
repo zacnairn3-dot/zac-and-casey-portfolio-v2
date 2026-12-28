@@ -34,6 +34,7 @@
 .w95-bar { display: flex; align-items: center; gap: 7px; height: 30px; flex: none; padding: 0 4px 0 6px; background: #000080; color: #fff; font-weight: 700; user-select: none; -webkit-user-select: none; }
 .w95-bar img { width: 20px; height: 20px; flex: none; }
 .w95-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w95-bar--bare { height: 25px; padding: 0 1px; justify-content: flex-end; background: none; } /* only the buttons, on the grey of the window */
 .w95-ctrl { display: flex; gap: 3px; }
 .w95-ctrl button { width: 24px; height: 21px; border: 0; background: var(--face); box-shadow: var(--up); position: relative; }
 .w95-ctrl button:active { box-shadow: var(--down); }
@@ -41,7 +42,9 @@
 .w95-min i { position: absolute; left: 6px; bottom: 5px; width: 9px; height: 3px; background: #000; }
 .w95-x i::before, .w95-x i::after { content: ""; position: absolute; left: 6px; top: 9px; width: 12px; height: 2.5px; background: #000; rotate: 45deg; }
 .w95-x i::after { rotate: -45deg; }
-.w95-body { margin-top: 4px; flex: 1; min-height: 0; }
+.w95-body { flex: 1; min-height: 0; }
+.w95-bar + .w95-body { margin-top: 4px; }
+.w95-bar--bare + .w95-body { margin-top: 2px; }
 .w95-win.is-shaded { align-self: start; }
 .w95-win.is-shaded > :not(.w95-bar) { display: none; }
 

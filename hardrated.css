@@ -39,18 +39,6 @@
 .hr-result.is-on::before { animation: hr-dust 0.48s step-end infinite; }
 @keyframes hr-print { 0% { background-position: 0 0; } 33.3% { background-position: 0 50%; } 66.6% { background-position: 0 100%; } }
 @keyframes hr-dust { 0% { background-position: 0 0; } 25% { background-position: 210px 370px; } 50% { background-position: 430px 90px; } 75% { background-position: 120px 510px; } }
-/* the number lands, each line cuts in after it from its own angle, then the whole thing drifts closer */
-.is-cut .hr-stat i { visibility: hidden; scale: 1.22; rotate: -4deg; }
-.is-cut .hr-stat i:nth-of-type(even) { rotate: 5deg; }
-.hr-result.is-in .hr-stat { animation: hr-push 7s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
-.is-in .hr-stat i, .is-in .hr-stat i:nth-of-type(even) { visibility: visible; scale: 1; rotate: 0deg; transition: scale 0.24s cubic-bezier(0.16, 1, 0.3, 1), rotate 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s; }
-.is-in .hr-stat i:nth-of-type(2) { transition-delay: 0.28s; }
-.is-in .hr-stat i:nth-of-type(3) { transition-delay: 0.44s; }
-.is-in .hr-stat i:nth-of-type(4) { transition-delay: 0.6s; }
-/* the headline is quicker */
-.hr-title.is-in .hr-stat i:nth-of-type(2) { transition-delay: 0.14s; }
-.hr-title.is-in .hr-stat i:nth-of-type(3) { transition-delay: 0.28s; }
-@keyframes hr-push { from { transform: scale(0.965); } to { transform: none; } }
 
 .hr .case-next { max-width: none; margin: 0; padding: clamp(24px, 2.6vw, 44px) var(--pad); border: 0; align-items: center; }
 .hr .case-next .next-amp { color: inherit; }
