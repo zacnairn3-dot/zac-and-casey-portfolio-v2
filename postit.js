@@ -14,11 +14,11 @@ function postitPage(p) {
   const notes = [
     note("yellow", "line", `<h2>A little space to think</h2>`),
     note("teal", "story", `<p class="note-big">${esc(p.line)}</p>
-      <dl><div><dt>Client</dt><dd>${esc(p.client)}</dd></div><div><dt>Discipline</dt><dd>${esc(p.role)}</dd></div><div><dt>Result</dt><dd>${esc(p.result)}</dd></div></dl>`),
+      <dl><div><dt>Client</dt><dd>${esc(p.client)}</dd></div><div><dt>Discipline</dt><dd>${esc(p.role)}</dd></div><div><dt>Result</dt><dd>${esc(p.result)}</dd></div>
+        <div><dt>Awards</dt>${p.awards.map((a) => `<dd>${esc(a)}</dd>`).join("")}</div></dl>`),
     note("orange", "film", `<div class="note-film">${mediaVideoFile(film)}</div>`),
     ...screens.map((s, i) => note(art[i], "art", `<img src="${s.src}" alt="${esc(s.title)}" decoding="async" draggable="false" />`)),
-    note("blush", "end", `<ul class="note-big" aria-label="Awards">${p.awards.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
-      <div class="note-links"><button type="button" data-close>Back to home</button><a href="#${next.id}" data-go="${next.id}">Next: ${esc(next.client)} →</a></div>`)
+    note("blush", "line", `<a href="#${next.id}" data-go="${next.id}">Next: ${esc(next.client)} →</a>`) // closes as quietly as it opened
   ];
   return `
     <section class="case panel stage-panel pad-page" data-project="${p.id}" data-layout="pad" style="--bg:${PAD.yellow};--fg:#111;--accent:#111;--tone:${tones[p.id]};--sheet:${PAD.yellow};--notes:${notes.length}" data-pad>
@@ -35,7 +35,7 @@ function startPad(page, stage) {
   const $ = (q) => page.querySelector(q);
   const pad = $(".pad"), flap = $(".pad-flap"), corner = $(".pad-corner"), notes = [...page.querySelectorAll(".note")];
   const still = matchMedia("(prefers-reduced-motion: reduce)"), last = notes.length - 1;
-  let W = 0, H = 0, step = 1, now = -1, way = 1, before = 0, touching = false, timer = 0, raf = 0, grow = 0, grown = 0, growing = 0, moving = false;
+  let W = 0, H = 0, step = 1, now = -1, timer = 0, raf = 0, grow = 0, grown = 0, growing = 0, moving = false, target = 0;
 
   notes.forEach((n, i) => { n.style.zIndex = notes.length - i; });
   const ends = () => { stage.style.backgroundImage = still.matches ? "" : `linear-gradient(${notes[0].dataset.colour} 50%, ${notes[last].dataset.colour} 50%)`; };
@@ -79,52 +79,110 @@ function startPad(page, stage) {
     go();
   }
 
-  /* never rest halfway through a fold: carry on the way you were going */
+  /* ---- turning notes. One scroll, swipe or key press turns one note, however hard it is thrown ---- */
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function halt() { cancelAnimationFrame(raf); clearTimeout(timer); moving = false; done = 1; }
   function glide(to) {
-    cancelAnimationFrame(raf);
-    const from = stage.scrollTop, end = Math.round(to * step), far = Math.abs(end - from) / step;
-    if (far * step < 2) return;
+    halt();
+    target = to = clamp(to, 0, last);
+    const from = stage.scrollTop, end = to * step, far = Math.abs(end - from) / step;
+    if (far * step < 1) return;
     if (still.matches) { stage.scrollTop = end; return; }
-    const ms = 420 + 480 * Math.min(1, far), t0 = performance.now();
-    moving = true;
+    const ms = 380 + 420 * Math.min(1, far), t0 = performance.now(), whole = far > 0.9;
+    moving = true; done = 0;
     const go = (t) => {
-      const q = Math.min(1, Math.max(0, (t - t0) / ms)), e = far > 0.9 ? (q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2) : 1 - Math.pow(1 - q, 3);
+      const q = done = clamp((t - t0) / ms, 0, 1), e = whole ? (q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2) : 1 - Math.pow(1 - q, 3);
       stage.scrollTop = from + (end - from) * e;
-      if (q < 1 && page.isConnected) raf = requestAnimationFrame(go); else { moving = false; }
+      if (q < 1 && page.isConnected) raf = requestAnimationFrame(go); else moving = false;
     };
     raf = requestAnimationFrame(go);
   }
-  const halt = () => { if (moving) { cancelAnimationFrame(raf); moving = false; } };
-  function settle() {
-    clearTimeout(timer);
-    if (still.matches || moving || touching) return;
-    timer = setTimeout(() => {
-      if (moving || touching || !page.isConnected) return;
-      const at = place(), i = Math.floor(at), f = at - i;
-      if (f < 0.004 || f > 0.996) return;
-      glide(way > 0 ? (f > 0.06 ? i + 1 : i) : (f < 0.94 ? i : i + 1));
-    }, 130);
+  const turn = (dir) => glide((moving ? target : Math.round(place())) + dir);
+
+  // wheel and trackpad. A gentle scroll moves the fold by hand; a push turns the note. What is left of the push is ignored
+  let hand = null, quiet = 0, prev = 0, low = 0, spent = 0, done = 1; // spent: the way of a push that has already turned a note. done: how far a turn has got
+  function follow() { // ease towards the hand, so the steps of a wheel never show
+    const y = stage.scrollTop, to = hand.at * step;
+    if (Math.abs(to - y) > 0.5) stage.scrollTop = y + (to - y) * 0.35;
+    raf = requestAnimationFrame(follow);
   }
-  const onScroll = () => { const y = stage.scrollTop; if (y !== before) way = y > before ? 1 : -1; before = y; draw(); settle(); };
-  const onWheel = () => { halt(); settle(); };
-  const down = () => { touching = true; halt(); }, up = (e) => { if (!e.touches?.length) { touching = false; settle(); } };
-  const onKey = (e) => {
-    if (still.matches || e.altKey || e.ctrlKey || e.metaKey || !page.isConnected || /^(VIDEO|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
-    const press = e.key === " " && e.target.closest?.("button, a, [role=button]");
-    const go = { ArrowDown: 1, PageDown: 1, ArrowRight: 1, ArrowUp: -1, PageUp: -1, ArrowLeft: -1, " ": e.shiftKey ? -1 : 1 }[e.key];
-    const to = e.key === "Home" ? 0 : e.key === "End" ? last : go ? Math.max(0, Math.min(last, Math.round(place()) + go)) : null;
-    if (to === null || press) return;
-    e.preventDefault(); if (!moving) glide(to);
+  function letGo(dir) {
+    const { home, at } = hand, by = at - home;
+    hand = null;
+    glide(home + (dir || (Math.abs(by) > 0.22 ? Math.sign(by) : 0)));
+  }
+  const onWheel = (e) => {
+    if (still.matches || e.ctrlKey) return;
+    e.preventDefault();
+    const d = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : 0) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? step : 1);
+    if (!d) return;
+    const size = Math.abs(d), dir = Math.sign(d), pause = e.timeStamp - quiet > 140;
+    quiet = e.timeStamp;
+    if (spent) {
+      const steady = size >= 40 && size >= prev, push = size > 12 && size > low * 1.6; // a wheel still rolling, or a new push. A dying one only shrinks
+      prev = size; low = Math.min(low, size);
+      if (dir === spent && (moving ? !(pause && done > 0.55) : !(pause || steady || push))) return;
+      if (dir !== spent && size < 4) return;
+      spent = 0;
+    }
+    prev = low = size;
+    if (!hand) { const home = moving ? target : Math.round(place()); halt(); hand = { home, at: place() }; raf = requestAnimationFrame(follow); }
+    clearTimeout(timer);
+    hand.at = clamp(hand.at + d / step, Math.max(0, hand.home - 1), Math.min(last, hand.home + 1));
+    if (size >= 40 || (hand.at - hand.home) * dir > 0.5) { spent = dir; letGo(dir); return; }
+    timer = setTimeout(() => { if (hand) letGo(0); }, 260);
   };
-  stage.addEventListener("scroll", onScroll, { passive: true });
-  stage.addEventListener("wheel", onWheel, { passive: true });
-  stage.addEventListener("touchstart", down, { passive: true });
-  stage.addEventListener("touchend", up, { passive: true });
-  stage.addEventListener("touchcancel", up, { passive: true });
-  stage.addEventListener("keydown", onKey);
+
+  // touch: the fold follows the finger, and a flick or a fair pull turns the note
+  let finger = null;
+  const onDown = (e) => {
+    if (still.matches || e.touches.length > 1) { if (finger?.on) glide(finger.home); finger = null; return; }
+    const p = e.touches[0];
+    finger = { x: p.clientX, y: p.clientY, home: moving ? target : Math.round(place()), on: false, trail: [[e.timeStamp, p.clientY]] };
+  };
+  const onMove = (e) => {
+    if (!finger) return;
+    const p = e.touches[0], dx = p.clientX - finger.x, dy = p.clientY - finger.y;
+    if (!finger.on) {
+      if (Math.hypot(dx, dy) < 8) return;
+      if (Math.abs(dx) > Math.abs(dy)) { finger = null; return; } // sideways belongs to the film's timeline
+      halt(); finger.on = true; finger.y = p.clientY; finger.from = place();
+    }
+    if (e.cancelable) e.preventDefault();
+    finger.trail = [...finger.trail.filter(([t]) => e.timeStamp - t < 90), [e.timeStamp, p.clientY]];
+    stage.scrollTop = step * clamp(finger.from - (p.clientY - finger.y) / (step * 0.72), Math.max(0, finger.home - 1), Math.min(last, finger.home + 1));
+  };
+  const onUp = (e) => {
+    if (!finger?.on) { finger = null; return; }
+    const { trail, home } = finger, [t0, y0] = trail[0], [t1, y1] = trail.at(-1), by = place() - home;
+    const speed = e.timeStamp - t1 > 80 || t1 === t0 ? 0 : (y0 - y1) / (t1 - t0); // pixels a millisecond, up is on
+    finger = null;
+    if (Math.abs(speed) > 0.3) glide(home + (Math.sign(speed) === Math.sign(by) ? Math.sign(by) : 0));
+    else glide(home + (Math.abs(by) > 0.3 ? Math.sign(by) : 0));
+  };
+  const onCancel = () => { if (finger?.on) glide(Math.round(place())); finger = null; };
+
+  // anything else that scrolls (the scroll bar, find on page): follow it, then tidy to the nearest note
+  const onScroll = () => {
+    draw();
+    if (still.matches || moving || hand || finger) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (page.isConnected && !moving && !hand && !finger && Math.abs(place() - Math.round(place())) > 0.002) glide(Math.round(place())); }, 400);
+  };
+  const onKey = (e) => {
+    if (still.matches || e.altKey || e.ctrlKey || e.metaKey || /^(VIDEO|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (e.key === " " && e.target.closest?.("button, a, [role=button]")) return;
+    const dir = { ArrowDown: 1, PageDown: 1, ArrowRight: 1, ArrowUp: -1, PageUp: -1, ArrowLeft: -1, " ": e.shiftKey ? -1 : 1 }[e.key];
+    if (!dir && e.key !== "Home" && e.key !== "End") return;
+    e.preventDefault();
+    if (e.repeat && moving) return;
+    if (dir) turn(dir); else glide(e.key === "Home" ? 0 : last);
+  };
+  const live = [["scroll", onScroll], ["wheel", onWheel], ["touchstart", onDown], ["touchmove", onMove], ["touchend", onUp], ["touchcancel", onCancel], ["keydown", onKey]];
+  live.forEach(([n, f]) => stage.addEventListener(n, f, { passive: !["wheel", "touchmove", "keydown"].includes(n) }));
   // tabbing to something on another note turns to that note
-  page.addEventListener("focusin", (e) => { const i = notes.indexOf(e.target.closest(".note")); pad.scrollTop = 0; if (i >= 0 && i !== Math.round(place()) && !still.matches) glide(i); });
-  corner.addEventListener("click", () => { if (!moving) glide(Math.min(last, Math.floor(place() + 0.01) + 1)); });
+  page.addEventListener("focusin", (e) => { const i = notes.indexOf(e.target.closest(".note")); pad.scrollTop = 0; if (i >= 0 && !moving && i !== Math.round(place()) && !still.matches) glide(i); });
+  corner.addEventListener("click", () => turn(1));
   corner.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") lift(1.35); });
   corner.addEventListener("pointerleave", () => lift(1));
 
@@ -148,7 +206,7 @@ function startPad(page, stage) {
   return () => {
     watch.disconnect(); still.removeEventListener?.("change", measure); clearTimeout(timer);
     [raf, growing].forEach(cancelAnimationFrame);
-    [["scroll", onScroll], ["wheel", onWheel], ["touchstart", down], ["touchend", up], ["touchcancel", up], ["keydown", onKey]].forEach(([n, f]) => stage.removeEventListener(n, f));
+    live.forEach(([n, f]) => stage.removeEventListener(n, f));
     stage.style.backgroundImage = "";
   };
 }

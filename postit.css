@@ -7,7 +7,7 @@
   --h: calc(100svh / var(--wide, 1)); --u: min(1vw / var(--wide, 1), 1.7 * 1svh / var(--wide, 1)); /* one size unit that respects width and height */
   padding: 0; height: calc(var(--h) * var(--notes)); font-family: "Figtree", var(--font); font-weight: 500; color: #111;
 }
-.pad { position: sticky; top: 0; height: var(--h); overflow: hidden; isolation: isolate; }
+.pad { position: sticky; top: 0; height: var(--h); overflow: hidden; isolation: isolate; touch-action: pinch-zoom; }
 .note { position: absolute; inset: 0; background: var(--sheet); display: grid; padding: clamp(56px, 11svh, 104px) var(--pad); }
 .note.is-under { visibility: hidden; }
 .pad-flap { position: absolute; inset: 0; pointer-events: none; clip-path: polygon(0 0); }
@@ -21,12 +21,12 @@
 .pad .case-pill { background: #111; color: #fff; box-shadow: none; }
 .pad .case-pill span { color: var(--sheet); } /* the "&" takes the colour of the note you are on */
 
-.note h2 { margin: 0; place-self: center; text-align: center; font: inherit; font-size: clamp(18px, calc(13px + 1.15 * var(--u)), 34px); line-height: 1.2; letter-spacing: -0.005em; }
+.note--line > * { margin: 0; place-self: center; text-align: center; font: inherit; font-size: clamp(18px, calc(13px + 1.15 * var(--u)), 34px); line-height: 1.2; letter-spacing: -0.005em; }
 .note-big { margin: 0; font-size: clamp(22px, calc(8px + 3.1 * var(--u)), 68px); line-height: 1.16; letter-spacing: -0.022em; }
 
 .note--story { align-content: space-between; gap: 24px; }
-.note--story .note-big { max-width: 21em; text-wrap: pretty; }
-.note--story dl { margin: 0; display: flex; flex-wrap: wrap; gap: 14px clamp(28px, 6vw, 110px); padding-right: clamp(60px, 13svh, 110px); }
+.note--story .note-big { max-width: 21em; text-wrap: balance; }
+.note--story dl { margin: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px clamp(28px, 6vw, 110px); padding-right: clamp(60px, 13svh, 110px); }
 .note--story dt, .note--story dd { margin: 0; font-size: clamp(14px, calc(9px + 0.6 * var(--u)), 20px); line-height: 1.35; }
 .note--story dt { opacity: 0.6; }
 
@@ -39,15 +39,11 @@
 
 @media (max-height: 560px) { .note--art img { top: 44px; height: calc(100% - 44px); } } /* sideways phones: clear of the top bar */
 
-.note--end { align-content: space-between; gap: 24px; }
-.note--end ul { list-style: none; padding: 0; }
-.note-links { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 28px; font-size: clamp(16px, calc(9px + 0.9 * var(--u)), 26px); }
-.note-links button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.note-links a, .note-links button { padding: 6px 0; line-height: 1.2; }
-.note-links :is(a, button):hover, .note-links :is(a, button):focus-visible { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 2px; outline: none; }
+.note--line a { padding: 12px; }
+.note--line a:hover, .note--line a:focus-visible { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1.5px; outline: none; }
 
 /* reduced motion: no folding, the notes stack */
 .pad-page.is-flat { height: auto; }
-.is-flat .pad { position: relative; height: auto; overflow: visible; }
+.is-flat .pad { position: relative; height: auto; overflow: visible; touch-action: auto; }
 .is-flat .note { position: relative; min-height: var(--h); }
 .is-flat .pad-flap, .is-flat .pad-corner { display: none; }
