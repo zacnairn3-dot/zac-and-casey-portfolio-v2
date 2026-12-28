@@ -4,7 +4,7 @@
   const root = document.documentElement, stage = document.querySelector(".stage");
   // extra wide, short screens (from 2.1:1, fully by 2.35:1): shrink the page until its tallest image fits the height, and centre it.
   // Heights are each project's tallest image when the column is 1680 wide. No Ugly Gut and the awards keep the full width on purpose.
-  const TALLEST = { "abc-know-your-local": 945, "post-it": 945, "black-heart": 834, "bulla": 1183, "hard-rated": 1188, "realestate": 1188, "wwf": 1200, "x-long-white": 1271 };
+  const TALLEST = { "abc-know-your-local": 945, "post-it": 945, "black-heart": 834, "bulla": 1183, "hard-rated": 1188, "realestate": 1188, "wwf": 1200, "x-long-white": 1340 };
   const FULL = ["no-ugly", "awards"];
   const set = () => {
     const w = (stage && stage.clientWidth) || innerWidth, h = innerHeight;
@@ -595,6 +595,37 @@ function initVideos(root = document) {
     });
   });
 
+  // a film that only loads when its window is opened (the Windows 95 desktop); opening it is a click, so it starts with sound
+  boxes.forEach((box) => {
+    if (!box.dataset.loop) return;
+    const mine = () => entries.find((e) => e.box === box);
+    box.playLoop = () => {
+      if (!mine()) {
+        const iframe = document.createElement("iframe");
+        iframe.src = box.dataset.loop;
+        iframe.title = box.dataset.title || "Video";
+        iframe.allow = "autoplay; fullscreen; picture-in-picture";
+        box.querySelector(".w95-screen").replaceChildren(iframe);
+        box.classList.add("is-loaded");
+        register(box, iframe, false);
+      }
+      const entry = mine();
+      entry?.player.ready().then(() => {
+        if (!active || box.closest("[hidden]")) return;
+        claimAudio(entry.player);
+        entry.player.setCurrentTime(0).catch(() => {});
+        entry.player.play().catch(() => {});
+        setAutoplayMuted(entry, false);
+      }).catch(() => {});
+    };
+    box.stopLoop = () => {
+      const entry = mine();
+      if (!entry) return;
+      entry.player.pause().catch(() => {});
+      setAutoplayMuted(entry, true);
+    };
+  });
+
   // load the Vimeo SDK to manage cross-pausing + pause/resume on scroll
   const startSdk = () => {
     if (!active || !window.Vimeo?.Player) return;
@@ -688,7 +719,7 @@ const skins = {
   "abc-know-your-local": { bg: "#ffffff", fg: "#6b4226", accent: "#c8102e", layout: "notes", wght: 800, wdth: 100, tcase: "none", nameSize: "11cqw" },
   "hard-rated":   { bg: "#ffffff", fg: "#3b444c", accent: "#3b444c", layout: "broadsheet", wght: 800, wdth: 100, tcase: "uppercase", nameSize: "9.4cqw", pull: "No.1", pullAt: 1, pullLabel: "selling RTD, three weeks after launch." },
   "wwf":          { bg: "#ffffff", fg: "#1c7d57", accent: "#0d3f2c", layout: "wall",       wght: 800, wdth: 100, tcase: "uppercase", nameSize: "10.5cqw", pull: "40,000+", pullAt: 1, pullLabel: "fingers given to Shane.", tls: "-0.01em" },
-  "x-long-white": { bg: "#ffffff", fg: "#8e3cc7", accent: "#5a1f86", layout: "sale",       wght: 800, wdth: 100, tcase: "uppercase", nameSize: "9.4cqw" },
+  "x-long-white": { bg: "#ffffff", fg: "#8e3cc7", accent: "#5a1f86", layout: "win95",      wght: 800, wdth: 75,  tcase: "uppercase", nameSize: "9.4cqw", backing: "#3f7fd0" }, // its own Windows 95 desktop: win95.js + win95.css
   "realestate":   { bg: "#ffffff", fg: "#1f6fb8", accent: "#0c2f55", layout: "drive",      wght: 700, wdth: 100, tcase: "none", nameSize: "9cqw" },
   "black-heart":  { bg: "#ffffff", fg: "#3a0f1d", accent: "#8a2a47", layout: "ballad",     wght: 400, wdth: 100, tcase: "none",      nameSize: "12.5cqw", tfont: "Italianno", tls: "0" },
   "no-ugly":      { bg: "#ffffff", fg: "#c8463a", accent: "#7d1f17", layout: "billboard",  wght: 800, wdth: 75,  tcase: "uppercase", nameSize: "11.5cqw", pull: "Beauty is gut deep.", pullKind: "quote", pullAt: 99 },
@@ -908,6 +939,7 @@ function caseMarkup(p) {
   const pos = order.indexOf(p);
   const next = order[(pos + 1) % order.length];
   const vars = `--bg:${s.bg};--fg:${s.fg};--accent:${s.accent};--t-wght:${s.wght};--t-wdth:${s.wdth}%;--t-case:${s.tcase};${s.tfont ? `--t-font:'${s.tfont}',cursive;` : ""}${s.tls ? `--t-ls:${s.tls};` : ""}--name-size:${s.nameSize};--tone:${tones[p.id]}`;
+  if (s.layout === "win95") return win95Markup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next });
   return `
     <section class="case panel stage-panel" data-project="${p.id}" data-layout="${s.layout}" style="${vars}">
       <div class="case-head">
@@ -982,7 +1014,8 @@ function openProject(id) {
   document.body.classList.toggle("is-awards", id === "awards");
   // the backing takes the page's own colour, so bouncing past the top or bottom never shows a black bar
   const panel = stage.querySelector(".stage-panel");
-  if (panel) stage.style.backgroundColor = getComputedStyle(panel).backgroundColor;
+  if (panel) stage.style.backgroundColor = skins[id]?.backing || getComputedStyle(panel).backgroundColor;
+  stage.classList.toggle("is-win95", skins[id]?.layout === "win95");
   stage.scrollTop = 0;
   home?.classList.add("is-opening");
   home?.querySelectorAll(".word").forEach((w) => w.classList.toggle("is-chosen", w.dataset.id === id));
@@ -994,7 +1027,7 @@ function openProject(id) {
     document.body.classList.add("stage-open");
     // same for the page behind it, once the fade has finished (the home page needs it black until then)
     setTimeout(() => { if (token === openToken && openId === id) document.body.style.backgroundColor = stage.style.backgroundColor; }, 560);
-    stageCleanup = [initVideos(stage), initReveal(stage), initPixelTiles(stage)];
+    stageCleanup = [initVideos(stage), initReveal(stage), initPixelTiles(stage), initWin95(stage)];
     initAudio(stage);
     setHud(p.client);
     stage.focus({ preventScroll: true });
