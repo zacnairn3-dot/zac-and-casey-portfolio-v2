@@ -10,6 +10,65 @@ const campaignNext = (next) => `<div class="case-next">
 
 /* ---------- WWF: the finger rises out of a torn paper sea, then the work comes up over the water ----------
    The words scroll away first. The sea holds still behind them until the whole finger is out. */
+/* The emails people sent. The words are theirs, from the real ones; names are left off. Each row: left, top, width, tilt, then left, top, width on phones */
+const ASK = "Until you commit to protecting 30% of our ocean by 2030, New Zealand is committed to giving you the finger.";
+const MAIL = [
+  ["", "I know the fisheries are your buds but MATE we need to make sure they've got fish to catch at the least!", 3, 4, 27, -4, 3, 6, 64],
+  [ASK, "COME ON OLD MAN!", 70, 2, 26, 3.5, 33, 56, 64],
+  [ASK, "Just stop, think about it for a second and maybe, just maybe try to be a good person.", 5, 41, 27, 3, 0, 0, 0],
+  [ASK, "You deserve a box of them. You don't deserve the title of Minister for Oceans.", 68, 39, 28, -3, 31, 249, 66],
+  ["", "Kia Ora Shane! I hope this finger finds you well. Actually, I hope it finds you badly as you don't seem to have enough empathy to care what the average Kiwi thinks anyway. " + ASK, 30.5, 9, 39, -1.2, 5, 112, 90],
+  [ASK, "Chur", 38, 61, 23, 5, 4, 313, 58]
+];
+const HEAP = [
+  [8.7, 3.0, 20.5, -10.6, 40.9, 4.0, 52.1],
+  [82.5, 14.7, 23.0, -5.1, 57.7, 112.8, 52.8],
+  [61.0, 4.7, 21.5, 4.2, 30.2, 39.2, 48.6],
+  [-4.4, 48.3, 19.3, -7.1, -17.2, 180.9, 49.6],
+  [29.9, 46.5, 21.9, -9.6, 68.8, 197.7, 47.6],
+  [-9.3, 2.5, 21.5, 2.3, -9.8, -2.7, 45.8],
+  [62.8, 36.5, 23.4, 2.7, 27.0, 162.9, 48.2],
+  [10.8, 62.3, 21.9, 3.2, 40.9, 252.6, 47.8],
+  [-7.6, 64.6, 20.8, 4.8, -11.1, 243.0, 53.0],
+  [84.4, 48.6, 21.7, 6.2, 65.0, 225.1, 53.0],
+  [27.4, -1.7, 22.3, 3.0, 76.8, 22.1, 45.6],
+  [26.7, 63.9, 24.0, 9.9, 67.8, 260.6, 51.3],
+  [77.7, 6.0, 22.5, -4.8, 65.0, 51.1, 46.3],
+  [49.3, 13.9, 19.3, 7.7, -12.5, 84.5, 45.8],
+  [40.9, 2.2, 20.2, -12.2, -14.4, 24.9, 48.6],
+  [62.5, 53.3, 19.1, 3.5, 32.0, 223.4, 48.8],
+  [76.6, 29.3, 22.5, -6.3, 64.6, 166.3, 52.2],
+  [14.7, 50.9, 20.0, -12.6, 35.8, 192.7, 46.7],
+  [7.1, 35.2, 19.4, -10.7, 36.3, 126.6, 49.8],
+  [-6.3, 13.6, 23.2, -3.0, -11.3, 57.1, 53.6],
+  [27.6, 18.0, 19.4, -4.4, 74.8, 76.0, 53.6],
+  [43.1, 64.9, 23.2, -10.8, -9.2, 268.7, 51.5],
+  [-10.7, 32.2, 19.5, 12.7, -10.5, 119.7, 46.1],
+  [81.5, 61.0, 22.4, -7.7, 55.1, 287.6, 45.7],
+  [14.7, 13.0, 21.3, 12.5, 35.1, 72.0, 48.0],
+  [46.0, 30.5, 23.1, -6.5, -13.5, 152.5, 45.9],
+  [24.7, 33.8, 23.8, -0.4, 70.7, 138.1, 49.7],
+  [50.1, 53.8, 21.9, -9.4, -8.4, 210.7, 44.4],
+  [65.8, 16.6, 19.7, 3.7, 26.9, 100.5, 45.2],
+  [58.6, 63.8, 22.5, -0.1, 29.8, 276.8, 50.1]
+];
+function mailHeap() {
+  const at = ([x, y, w, r, px, py, pw]) => `--x:${x};--y:${y};--w:${w};--r:${r}deg;--px:${px};--py:${py};--pw:${pw}`;
+  const mail = (ask, own, spot, n, cls, top) => `
+    <div class="ml ${cls}" style="${at(spot)};--n:${n}"${spot[6] ? "" : " data-wide"}${cls === "ml--back" ? ' aria-hidden="true"' : ""}><div class="ml-win">
+      <div class="ml-bar"><b>New Message</b><span>${top ? "1 of 40,000+" : ""}</span></div>
+      <div class="ml-to">To <b><i>S</i>Shane Jones</b></div>
+      <div class="ml-paper">
+        <p class="ml-hey">Hey Shane Jones,</p>
+        <p class="ml-says">${ask ? `<span>${ask}</span> ` : ""}${own}</p>
+        <div class="ml-frame">${top ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/wwf/mail-finger-still.webp" /><img class="ml-gif" src="assets/wwf/mail-finger.webp" alt="A fish finger rising out of the sea" width="500" height="359" loading="lazy" decoding="async" /></picture>` : `<img class="ml-gif" src="assets/wwf/mail-finger-still.webp" alt="" width="500" height="359" decoding="async" />`}<img src="assets/wwf/mail-frame.webp" alt="" width="578" height="449" decoding="async" /></div>
+        <img class="ml-panda" src="assets/wwf/panda.svg" alt="" width="64" height="90" decoding="async" />
+      </div>
+      <div class="ml-send"><b>Send</b></div>
+    </div></div>`;
+  return `<div class="oc-heap">${HEAP.map((s, n) => mail(ASK, "", s, n % 5, "ml--back")).join("")}${MAIL.map(([ask, own, ...s], n) => mail(ask, own, s, n % 3, "ml--top", s[2] === 39)).join("")}</div>`;
+}
+
 function wwfMarkup(p, { vars, count, next }) {
   const film = p.media.find((m) => m.type === "embed");
   const pics = Object.fromEntries(p.media.flatMap((m) => m.type === "imageGrid" ? m.items : m.type === "image" ? [m] : []).map((m) => [m.src.match(/seq-(\d+)/)[1], m]));
@@ -48,15 +107,13 @@ function wwfMarkup(p, { vars, count, next }) {
       <div class="oc-water">
         ${wave(5, -0.02)}
         <div class="oc-film">${mediaEmbed(film)}</div>
-        ${big("beehive-g", 2500, 1601, 1400, 1890, pics["01"].title)}
-        <div class="oc-pair oc-pair--screens">${framed("02")}${framed("03")}</div>
-        <div class="oc-run">
-          ${big("stink-m", 2880, 1559, 1400, 1438, "Kick up a stink, on a building in central Wellington")}
-        </div>
-        <div class="oc-pair oc-pair--one oc-pair--left">${framed("04")}</div>
-        <div class="oc-pair oc-pair--one">${framed("06")}</div>
-        <div class="oc-pair oc-pair--one oc-pair--right">${framed("05")}</div>
-        <div class="oc-run">
+        <div class="oc-drift">
+          <div class="oc-mast" aria-hidden="true"><div class="oc-held"><img src="assets/wwf/finger.webp" alt="" width="620" height="1686" decoding="async" />${wave(3, 0.03)}</div></div>
+          ${big("beehive-g", 2500, 1601, 1400, 1890, pics["01"].title)}
+          ${framed("02")}${framed("03")}
+          ${mailHeap()}
+          <img class="oc-pic oc-pic--stink" src="assets/wwf/loose-stink.webp" alt="Kick up a stink, on a building in central Wellington" width="2300" height="1617" decoding="async" />
+          ${framed("04")}${framed("06")}${framed("05")}
           ${big("our-h", 2500, 1550, 1375, 1550, "Our Government is acting fishy, on a wall beside Parliament")}
         </div>
         ${campaignNext(next)}
@@ -69,7 +126,7 @@ function initCampaigns(root) {
   // WWF: the finger rises, the waves slide past each other, and each picture lifts and straightens. Only ever moves with the scroll.
   const rise = root.querySelector(".oc-rise");
   if (!rise) return () => {};
-  const page = rise.parentElement, waves = [...page.querySelectorAll("[data-drift]")], pics = [...page.querySelectorAll(".oc-pic, .oc-big img")], get = (k) => rise.querySelector(k);
+  const page = rise.parentElement, waves = [...page.querySelectorAll("[data-drift]")], pics = [...page.querySelectorAll(".oc-pic, .oc-big img, .oc-heap")], get = (k) => rise.querySelector(k);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   page.querySelectorAll("img").forEach((i) => i.decode?.().catch(() => {})); // get the pictures ready before they're needed
   const scene = get(".oc-scene"), sheet = get(".oc-sheet"), sky = get(".oc-sky"), words = get(".oc-head"), afloat = [["boat", 2.4, 0, 2.5], ["tuna", 1.8, 1.9, 1.5], ["tentacle", 2, 3.4, 0]].map(([k, ...how]) => [get(`.oc-${k}`), ...how]);
