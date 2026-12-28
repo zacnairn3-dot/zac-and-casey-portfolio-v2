@@ -90,7 +90,7 @@ const projects = [
     media: [
       { type: "image", title: "Helicopter banner", src: "assets/hard-rated-helicopter-hero.jpg" },
       { type: "embed", title: "The Homecoming — case study", src: "https://player.vimeo.com/video/1195855067", poster: "assets/hard-rated-helicopter-hero.jpg" },
-      { type: "image", title: "Newspaper takeover", src: "assets/hard-rated-newspaper-photo-v3.jpg" },
+      { type: "image", title: "Newspaper takeover", src: "assets/hard-rated-newspaper-photo-v5.jpg" },
       { type: "embed", title: "Operation Helicopter", src: "https://player.vimeo.com/video/1195854179", poster: "assets/hard-rated-helicopter-hero.jpg", autoplay: true },
       { type: "image", title: "Homecoming street posters", src: "assets/hard-rated-homecoming-support-6.jpg" },
       { type: "image", title: "Welcome home Grayson", src: "assets/hard-rated-arrivals-v14.jpg" }
