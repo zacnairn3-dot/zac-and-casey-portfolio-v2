@@ -933,6 +933,9 @@ function openProject(id) {
   const token = ++openToken;
   stage.innerHTML = id === "awards" ? awardsMarkup() : caseMarkup(p);
   document.body.classList.toggle("is-awards", id === "awards");
+  // the backing takes the page's own colour, so bouncing past the top or bottom never shows a black bar
+  const panel = stage.querySelector(".stage-panel");
+  if (panel) stage.style.backgroundColor = getComputedStyle(panel).backgroundColor;
   stage.scrollTop = 0;
   home?.classList.add("is-opening");
   home?.querySelectorAll(".word").forEach((w) => w.classList.toggle("is-chosen", w.dataset.id === id));
@@ -942,6 +945,8 @@ function openProject(id) {
     stage.classList.add("is-open");
     stage.setAttribute("aria-hidden", "false");
     document.body.classList.add("stage-open");
+    // same for the page behind it, once the fade has finished (the home page needs it black until then)
+    setTimeout(() => { if (token === openToken && openId === id) document.body.style.backgroundColor = stage.style.backgroundColor; }, 560);
     stageCleanup = [initVideos(stage), initReveal(stage), initPixelTiles(stage)];
     initAudio(stage);
     setHud(p.client);
@@ -959,6 +964,7 @@ function closeProject() {
   const token = ++openToken;
   stage.classList.remove("is-open");
   document.body.classList.remove("stage-open", "is-awards");
+  document.body.style.removeProperty("background-color");
   setHomeInert(false);
   if (stage.contains(document.activeElement)) {
     const trigger = homeTrigger?.isConnected && homeTrigger !== document.body ? homeTrigger : document.querySelector(".corner-pill");
