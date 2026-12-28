@@ -4,8 +4,8 @@
   const root = document.documentElement, stage = document.querySelector(".stage");
   // extra wide, short screens (from 2.1:1, fully by 2.35:1): shrink the page until its tallest image fits the height, and centre it.
   // Heights are each project's tallest image when the column is 1680 wide. No Ugly Gut and the awards keep the full width on purpose.
-  const TALLEST = { "abc-know-your-local": 945, "post-it": 945, "black-heart": 834, "bulla": 1183, "hard-rated": 1188, "realestate": 1188, "wwf": 1200, "x-long-white": 1340 };
-  const FULL = ["no-ugly", "awards"];
+  const TALLEST = { "abc-know-your-local": 945, "post-it": 945, "black-heart": 834, "bulla": 1183, "hard-rated": 1188, "realestate": 1188, "x-long-white": 1340 };
+  const FULL = ["no-ugly", "wwf", "awards"];
   const set = () => {
     const w = (stage && stage.clientWidth) || innerWidth, h = innerHeight;
     let wide = Math.max(1, w / 1848), column = 1680;
@@ -718,7 +718,7 @@ function initAudio(root = document) {
 const skins = {
   "abc-know-your-local": { bg: "#ffffff", fg: "#6b4226", accent: "#c8102e", layout: "notes", wght: 800, wdth: 100, tcase: "none", nameSize: "11cqw" },
   "hard-rated":   { bg: "#ffce00", fg: "#111111", accent: "#111111", backing: "#ffce00", layout: "chase",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "9.4cqw", pull: "No.1", pullAt: 1, pullLabel: "selling RTD, three weeks after launch." },
-  "wwf":          { bg: "#ffffff", fg: "#1c7d57", accent: "#0d3f2c", layout: "wall",       wght: 800, wdth: 100, tcase: "uppercase", nameSize: "10.5cqw", pull: "40,000+", pullAt: 1, pullLabel: "fingers given to Shane.", tls: "-0.01em" },
+  "wwf":          { bg: "#e4ded4", fg: "#231f20", accent: "#1f6072", backing: "#4ea2d3", layout: "ocean",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "10.5cqw" },
   "x-long-white": { bg: "#ffffff", fg: "#8e3cc7", accent: "#5a1f86", layout: "win95",      wght: 800, wdth: 75,  tcase: "uppercase", nameSize: "9.4cqw", backing: "#3f7fd0" }, // its own Windows 95 desktop: win95.js + win95.css
   "realestate":   { bg: "#ffffff", fg: "#1f6fb8", accent: "#0c2f55", layout: "drive",      wght: 700, wdth: 100, tcase: "none", nameSize: "9cqw" },
   "black-heart":  { bg: "#ffffff", fg: "#3a0f1d", accent: "#8a2a47", layout: "ballad",     wght: 400, wdth: 100, tcase: "none",      nameSize: "12.5cqw", tfont: "Italianno", tls: "0" },
@@ -942,6 +942,7 @@ function caseMarkup(p) {
   const next = order[(pos + 1) % order.length];
   const vars = `--bg:${s.bg};--fg:${s.fg};--accent:${s.accent};--t-wght:${s.wght};--t-wdth:${s.wdth}%;--t-case:${s.tcase};${s.tfont ? `--t-font:'${s.tfont}',cursive;` : ""}${s.tls ? `--t-ls:${s.tls};` : ""}--name-size:${s.nameSize};--tone:${tones[p.id]}`;
   if (s.layout === "chase") return hardRatedMarkup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next }); // the helicopter chase: hardrated.js
+  if (s.layout === "ocean") return wwfMarkup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next }); // campaigns.js
   if (s.layout === "win95") return win95Markup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next });
   return `
     <section class="case panel stage-panel" data-project="${p.id}" data-layout="${s.layout}" style="${vars}">
@@ -1033,7 +1034,7 @@ function openProject(id) {
     // no page scrolls sideways, so a sideways swipe never drags the page off its background
     const level = (e) => { if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); };
     stage.addEventListener("wheel", level, { passive: false });
-    stageCleanup = [() => stage.removeEventListener("wheel", level), initVideos(stage), initReveal(stage), initPixelTiles(stage), initWin95(stage), initHardRated(stage)];
+    stageCleanup = [() => stage.removeEventListener("wheel", level), initVideos(stage), initReveal(stage), initPixelTiles(stage), initWin95(stage), initHardRated(stage), initCampaigns(stage)];
     initAudio(stage);
     setHud(p.client);
     stage.focus({ preventScroll: true });
