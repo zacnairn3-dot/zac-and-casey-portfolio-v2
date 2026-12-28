@@ -27,6 +27,7 @@
   --rule: color-mix(in srgb, var(--fg) 16%, transparent);
 
   --maxw: 1680px;
+  --gap: clamp(16px, 2vw, 32px); /* the one space between images, in every project (No Ugly Gut runs edge to edge on purpose) */
   --pad: clamp(18px, 4.4vw, 84px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -291,7 +292,7 @@ sup { font-size: 0.5em; vertical-align: super; }
 .case-awards .tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 11px; border: 1px solid var(--rule); border-radius: 999px; color: var(--fg-dim); }
 
 /* media grid */
-.case-media { max-width: var(--maxw); margin: clamp(40px, 6vw, 96px) auto 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(12px, 1.6vw, 26px); }
+.case-media { max-width: var(--maxw); margin: clamp(40px, 6vw, 96px) auto 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); }
 .case-media { counter-reset: fig; }
 .media-unit { position: relative; grid-column: span 12; display: flex; flex-direction: column; counter-increment: fig; }
 .media-frame { position: relative; overflow: hidden; background: rgba(0,0,0,0.12); }
@@ -354,12 +355,11 @@ sup { font-size: 0.5em; vertical-align: super; }
 .video.sound-on .video-sound::before { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, #fff 35%, transparent); }
 @media (max-width: 560px) {
   .award-tally li { flex-basis: 50%; }
-  [data-layout="memo"] .reel { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .video-controls { bottom: 11px; right: 11px; gap: 8px; } /* sizes now scale via clamp on the base rule */
 }
 
 /* reel of portrait videos */
-.reel { grid-column: span 12; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: clamp(12px, 1.6vw, 26px); }
+.reel { grid-column: span 12; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--gap); }
 .reel .video { grid-column: auto; }
 
 /* audio / radio players (Black Heart) */
@@ -505,12 +505,11 @@ body.stage-open { overflow: hidden; }
 [data-layout] .case-pull { color: var(--fg); }
 
 /* broadsheet (Hard Rated): newsprint. Heavy rules, hero, a 3-column grid of figures */
-[data-layout="broadsheet"] .case-media { row-gap: clamp(28px, 3.4vw, 56px); }
 [data-layout="broadsheet"] .media-unit figcaption { padding-top: 8px; border-top: 2px solid var(--fg); color: var(--fg); }
 [data-layout="broadsheet"] .case-pull b { color: var(--fg); }
 
 /* wall (WWF): a flat, clean grid. Big pull number, then the work edge to edge in its tile */
-[data-layout="wall"] .case-media { row-gap: clamp(12px, 1.6vw, 26px); align-items: start; }
+[data-layout="wall"] .case-media { align-items: start; }
 [data-layout="wall"] .case-pull b { color: var(--fg); }
 
 /* sale (X by Long White): a sugar-sale flyer. Screens, tilted tiles, starburst stickers */
@@ -536,7 +535,6 @@ body.stage-open { overflow: hidden; }
 [data-layout="ballad"] .track-head span::before { content: counter(song, decimal-leading-zero) "  ·  "; }
 [data-layout="ballad"] .track-lyrics { columns: 2; max-width: 40rem; }
 [data-layout="ballad"] .media-unit figcaption { text-align: center; }
-[data-layout="ballad"] .case-media > .media-unit { margin-top: clamp(32px, 5vw, 80px); }
 
 /* billboard (No Ugly Gut): edge-to-edge, no frames. The tall poster sits beside the line */
 [data-layout="billboard"] .case-media { max-width: none; margin-inline: calc(var(--pad) * -1); gap: 0; row-gap: 0; }
@@ -547,11 +545,10 @@ body.stage-open { overflow: hidden; }
 [data-layout="billboard"] .case-pull--quote { grid-column: 6 / -1; align-self: center; padding: clamp(20px, 3vw, 56px) var(--pad); }
 
 /* notes (Post-it): the work on the yellow, in a simple two-up grid */
-[data-layout="notes"] .case-media { gap: clamp(16px, 2vw, 32px); }
 [data-layout="notes"] .media-unit, [data-layout="notes"] .media-unit--portrait { grid-column: span 6; max-width: none; }
 
 /* memo (Bulla): an office memo. Header block, the film, phones, an attachment */
-[data-layout="memo"] .reel { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: clamp(14px, 2.4vw, 40px); }
+[data-layout="memo"] .reel { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
 
 /* Hard Rated result image crop (was site-overrides.js) */
 [data-project="hard-rated"] .media-unit--half .media-frame { aspect-ratio: 1800 / 1172; }
@@ -572,11 +569,9 @@ body.stage-open { overflow: hidden; }
 @media (max-width: 900px) {
   .screens { grid-template-columns: 1fr; }
   .award-tally li { flex-basis: 33%; }
-    [data-layout="wall"] .case-media > :nth-child(n+3) { grid-column: 1 / -1 !important; margin-top: 0 !important; }
   [data-layout="ballad"] .track { grid-template-columns: 1fr; }
   [data-layout="billboard"] .case-media > .media-unit--portrait, [data-layout="billboard"] .case-media > .media-unit--portrait ~ .media-unit, [data-layout="billboard"] .case-pull--quote { grid-column: 1 / -1; grid-row: auto; }
     [data-layout="memo"] .reel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .media-unit--half { grid-column: span 12; }
   .video--portrait { grid-column: span 6; }
   .award-board { column-count: 2; }
   .tracks { grid-template-columns: 1fr; }
@@ -680,7 +675,7 @@ body.is-awards .corner-pill { opacity: 0; pointer-events: none; }
 /* three boards in one row */
 [data-layout="notes"] .media-unit--third { grid-column: span 4; }
 [data-layout="notes"] .media-unit--third .media-frame { aspect-ratio: 1800 / 1273; }
-@media (max-width: 900px) { [data-layout="notes"] .media-unit--third { grid-column: span 12; } }
+@media (max-width: 560px) { .media-unit--half, [data-layout="notes"] .media-unit--third { grid-column: span 12; } }
 
 /* the corner pill belongs to the home page only */
 body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
@@ -727,7 +722,7 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 /* ABC: badge tiles are square */
 [data-project="abc-know-your-local"] .media-unit--third .media-frame { aspect-ratio: 4 / 5; }
 [data-project="abc-know-your-local"] .media-unit:not(.media-unit--half) { grid-column: 1 / -1; }
-[data-project="abc-know-your-local"] .media-unit--half:not(.media-unit--third) { grid-column: span 6; min-width: 0; }
+@media (min-width: 561px) { [data-project="abc-know-your-local"] .media-unit--half:not(.media-unit--third) { grid-column: span 6; min-width: 0; } }
 [data-project="abc-know-your-local"] .media-unit--half:not(.media-unit--third) .media-frame { aspect-ratio: 1000 / 563; }
 
 /* contact: out of the sentence, smaller, pinned bottom left. Lola sits on top of it. */
@@ -788,8 +783,6 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 }
 
 /* Post-it screens: wide, pair, wide. The mockups lead, the results sit quietly below */
-[data-project="post-it"] .case-media { row-gap: clamp(36px, 3.6vw, 60px); }
-[data-project="post-it"][data-layout="notes"] .case-media .video[data-video] { box-shadow: none; }
 [data-project="post-it"] .screen { grid-column: 1 / -1; max-width: none; }
 [data-project="post-it"] .screen--left, [data-project="post-it"] .screen--right { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }
 [data-project="post-it"] .screen--left { grid-column: 1 / span 7; }
@@ -798,27 +791,36 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 .screen--wide .media-frame { aspect-ratio: 1800 / 1012; }
 .screen--left .media-frame { aspect-ratio: 1400 / 1120; }
 .screen--right .media-frame img { position: absolute; inset: 0; }
-/* one caption, sized by its own width: number | words, logos always in the words column */
-.media-unit.screen figcaption { margin-top: 14px; font: 400 15px/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--fg); container-type: inline-size; }
+/* one caption at every size: number, words, logos, all on the image's left edge */
+.media-unit.screen figcaption { margin-top: 14px; padding-bottom: clamp(14px, 1.4vw, 22px); font: 400 15px/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--fg); }
 .media-unit.screen figcaption::before { content: none; }
-.screen-cap { display: grid; grid-template-columns: 4em minmax(0, 1fr); column-gap: 12px; row-gap: 10px; align-items: start; }
-.screen-cap b { font-weight: 600; }
-.screen-text { max-width: 44ch; text-wrap: balance; }
-.screen-logos { --h: 12px; grid-column: 2; display: flex; align-items: center; gap: calc(var(--h) * 1.35); height: 21px; }
-.screen-logo { flex: none; height: var(--h); width: calc(var(--h) * var(--ratio)); background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
-.screen-cap--inline { display: flex; column-gap: 8px; }
-@container (min-width: 760px) {
-  .screen-cap:not(.screen-cap--inline) { grid-template-columns: 4em minmax(0, 1fr) auto; }
-  .screen-cap:not(.screen-cap--inline) .screen-logos { --h: 15px; grid-column: 3; }
-}
-/* smallest phones: keep the three news logos inside the page margin */
-@container (max-width: 310px) { .screen-logos { --h: 10.5px; } }
-/* side by side, the pair always share the stacked caption */
-@media (min-width: 901px) {
-  .screen--left .screen-cap:not(.screen-cap--inline), .screen--right .screen-cap:not(.screen-cap--inline) { grid-template-columns: 4em minmax(0, 1fr); }
-  .screen--left .screen-cap:not(.screen-cap--inline) .screen-logos, .screen--right .screen-cap:not(.screen-cap--inline) .screen-logos { --h: 12px; grid-column: 2; }
-}
+.screen-cap b { display: block; margin-bottom: 6px; font-size: 28px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
+.screen-text { display: block; max-width: 62ch; text-wrap: balance; }
+.screen-logos { --h: 13px; display: flex; align-items: center; gap: calc(var(--h) * 1.35); height: 21px; margin-top: 10px; }
+.screen-logo { flex: none; height: var(--h); width: calc(var(--h) * var(--ratio)); background: currentColor; -webkit-mask: var(--logo) left center / contain no-repeat; mask: var(--logo) left center / contain no-repeat; }
+.screen-cap--inline { display: flex; align-items: center; gap: 8px; }
+.screen-cap--inline .screen-logos { margin-top: 0; }
 @media (max-width: 900px) {
   [data-project="post-it"] .screen--left, [data-project="post-it"] .screen--right { grid-column: 1 / -1; display: flex; }
   .screen--right .media-frame { aspect-ratio: 984 / 1120; }
 }
+
+/* film posters sit flat like the images, so the space under them reads the same */
+[data-project]:not([data-project="no-ugly"]) .video:not(.is-loaded) { box-shadow: none; }
+
+/* WWF: the label sits on one line, clear of the big number's comma */
+[data-layout="wall"] .case-pull { row-gap: clamp(12px, 1.8vw, 28px); }
+[data-layout="wall"] .case-pull span:not(.x) { flex-basis: 100%; max-width: none; }
+
+/* very wide windows: the whole project page scales up together so it always fills the width.
+   --wide and --wide-home are set in script.js (1 on normal screens) */
+.stage-panel { zoom: var(--wide, 1); min-height: calc(100svh / var(--wide, 1)); }
+.home, .hud, .corner-pill { zoom: var(--wide-home, 1); }
+.home {
+  height: calc(100svh / var(--wide-home, 1));
+  --plate-bottom: max(48px, calc(6vh / var(--wide-home, 1)));
+  --plate-w: clamp(170px, 15vw, 285px); --dog-w: clamp(66px, 7vw, 116px);
+}
+.home-inner { max-width: none; }
+.peek { width: calc(clamp(200px, 20vw, 320px) * var(--wide-home, 1)); }
+@media (max-width: 560px) { .home { --plate-w: 130px; --dog-w: 52px; --plate-bottom: calc(16px + var(--contact-h, 80px) + 10px); } }
