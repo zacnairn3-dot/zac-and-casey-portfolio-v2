@@ -93,7 +93,7 @@ const projects = [
       { type: "image", title: "Newspaper takeover", src: "assets/hard-rated-newspaper-photo-v25.jpg" },
       { type: "embed", title: "Operation Helicopter", src: "https://player.vimeo.com/video/1195854179", poster: "assets/hard-rated-helicopter-hero.jpg", autoplay: true },
       { type: "image", title: "Homecoming street posters", src: "assets/hard-rated-homecoming-support-6.jpg" },
-      { type: "image", title: "Welcome home Grayson", src: "assets/hard-rated-arrivals-v17.jpg" }
+      { type: "image", title: "Welcome home Grayson", src: "assets/hard-rated-arrivals-v19.jpg" }
     ]
   },
   {

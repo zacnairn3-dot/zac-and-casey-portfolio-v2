@@ -49,7 +49,7 @@ function hardRatedMarkup(p, { vars, count, next }) {
         ["cut-kiwi", 2438, 1110, [-0.7, 0, 56.6], [-1.2, 0, 102.4]],
         ["cut-brought", 1836, 416, [58.2, 13, 42.2], [4, 50, 96.6]],
         ["cut-mates", 1627, 377, [60.8, 54, 35.6], [-1, 75.5, 84]])}
-      ${photo("arrivals", 3840, 2160)}
+      ${photo("arrivals", 3840, 2292)}
 
       <div class="case-next">
         <button type="button" data-close aria-label="Back to the home page">Back<span class="next-amp">&amp;</span>Home</button>
