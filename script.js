@@ -178,10 +178,10 @@ const projects = [
           logos: [["dailymail", "Daily Mail", 4.72], ["nyt", "The New York Times", 7.72], ["seven", "7NEWS", 3.7]] },
         { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v9.jpg",
           stat: "17M+", text: "Total campaign impressions across TikTok, Facebook, Instagram, YouTube and digital display",
-          logos: [["instagram", "Instagram", 1], ["facebook", "Facebook", 5.1]] },
+          logos: [["instagram-v2", "Instagram", 1], ["facebook", "Facebook", 5.1]] },
         { slot: "right", title: "Blank teal ad on TikTok", src: "assets/postit-tiktok-v9.jpg",
           stat: "4.6M+", text: "Impressions on TikTok alone on a AU$16K media investment",
-          logos: [["tiktok", "TikTok", 0.86]] },
+          logos: [["tiktok-v2", "TikTok", 0.87]] },
         { slot: "wide", title: "Blank yellow ad on YouTube", src: "assets/postit-youtube-v9.jpg",
           text: "Also ran on", logos: [["youtube", "YouTube", 4.48]] }
       ] }
