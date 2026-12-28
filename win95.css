@@ -137,6 +137,10 @@
 @keyframes w95-angle { 0% { rotate: var(--a); } 33.333% { rotate: var(--b); } 66.666% { rotate: var(--c); } }
 .w95-art.is-flashing img + img { position: absolute; inset: 0; animation: w95-swap 3.2s steps(1) infinite; }
 @keyframes w95-swap { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+/* "Wow! Zero sugar" pulses like Gary's logo on the campaign website: 82% to full size and back, steady, every 0.9s, with the colour changing at the biggest point. Centred on the drawn size, so it takes the same room on the page */
+.w95-stickers .w95-art--burst-pink { animation: w95-pulse 0.9s linear infinite; }
+.w95-stickers .w95-art--burst-pink.is-flashing img + img { animation: w95-swap 1.8s steps(1) 0.45s infinite; }
+@keyframes w95-pulse { 0%, 100% { scale: 0.9; } 50% { scale: 1.1; } }
 
 /* pop-ups */
 .w95-pop { position: fixed; inset: 0; margin: auto; width: min(760px, calc(100% - 28px), calc((100svh - 190px) * 1.333)); height: fit-content; z-index: 200; }
@@ -184,7 +188,7 @@
   .w95-trio { --h: clamp(112px, 36vw, 170px); padding-inline: 12vw; column-gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .w95-word .tx, .w95-art img, .w95-duo, .w95-star { animation: none !important; }
+  .w95-word .tx, .w95-art, .w95-art img, .w95-duo, .w95-star { animation: none !important; }
   .w95-duo { opacity: 1; } .w95-star { rotate: var(--a); }
   .w95-word--1 .tx, .w95-word--3 .tx { fill: var(--yellow); stroke: #111; }
   .w95-word--2 .tx { fill: var(--purple); stroke: #111; }
