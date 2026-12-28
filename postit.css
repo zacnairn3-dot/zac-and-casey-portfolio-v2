@@ -1,0 +1,49 @@
+/* =============================================================
+   POST-IT: the page as a pad of notes. One flat colour and one thing per screen. Works with postit.js.
+   ============================================================= */
+@font-face { font-family: "Figtree"; src: url("assets/figtree-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+.stage-panel.pad-page {
+  --h: calc(100svh / var(--wide, 1)); --u: min(1vw / var(--wide, 1), 1.7 * 1svh / var(--wide, 1)); /* one size unit that respects width and height */
+  padding: 0; height: calc(var(--h) * var(--notes)); font-family: "Figtree", var(--font); font-weight: 500; color: #111;
+}
+.pad { position: sticky; top: 0; height: var(--h); overflow: hidden; isolation: isolate; touch-action: pinch-zoom; }
+.note { position: absolute; inset: 0; background: var(--sheet); display: grid; padding: clamp(56px, 11svh, 104px) var(--pad); }
+.note.is-under { visibility: hidden; }
+.pad-flap { position: absolute; inset: 0; pointer-events: none; clip-path: polygon(0 0); }
+.pad-corner { position: absolute; right: 0; bottom: 0; z-index: 20; width: clamp(56px, 12svh, 104px); height: clamp(56px, 12svh, 104px); padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pad-corner[hidden] { display: none; }
+.pad-corner:focus { outline: none; }
+.pad-corner:focus-visible { outline: 2px solid #111; outline-offset: -8px; }
+.pad .case-top { z-index: 21; pointer-events: none; }
+.pad .case-top > * { pointer-events: auto; }
+.pad .case-count { color: #111; }
+.pad .case-pill { background: #111; color: #fff; box-shadow: none; }
+.pad .case-pill span { color: var(--sheet); } /* the "&" takes the colour of the note you are on */
+
+.note--line > * { margin: 0; place-self: center; text-align: center; font: inherit; font-size: clamp(18px, calc(13px + 1.15 * var(--u)), 34px); line-height: 1.2; letter-spacing: -0.005em; }
+.note-big { margin: 0; font-size: clamp(22px, calc(8px + 3.1 * var(--u)), 68px); line-height: 1.16; letter-spacing: -0.022em; }
+
+.note--story { align-content: space-between; gap: 24px; }
+.note--story .note-big { max-width: 21em; text-wrap: balance; }
+.note--story dl { margin: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px clamp(28px, 4.5vw, 96px); padding-right: 36px; }
+.note--story dt, .note--story dd { margin: 0; font-size: clamp(14px, calc(9px + 0.6 * var(--u)), 20px); line-height: 1.35; }
+.note--story dt { opacity: 0.6; }
+
+.note--film { place-items: center; }
+.note-film { width: min(100%, calc((var(--h) - 2 * clamp(56px, 11svh, 104px)) * 16 / 9)); }
+.note-film .video { box-shadow: none; }
+
+.note--art { padding: 0; }
+.note--art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; }
+
+@media (max-height: 560px) { .note--art img { top: 44px; height: calc(100% - 44px); } } /* sideways phones: clear of the top bar */
+
+.note--line a { padding: 12px; }
+.note--line a:hover, .note--line a:focus-visible { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1.5px; outline: none; }
+
+/* reduced motion: no folding, the notes stack */
+.pad-page.is-flat { height: auto; }
+.is-flat .pad { position: relative; height: auto; overflow: visible; touch-action: auto; }
+.is-flat .note { position: relative; min-height: var(--h); }
+.is-flat .pad-flap, .is-flat .pad-corner { display: none; }
