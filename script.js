@@ -142,8 +142,7 @@ const projects = [
       { type: "screens", items: [
         { slot: "wide", title: "Pink takeover ad around a news page", src: "assets/postit-display-v10.jpg" },
         { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v9.jpg" },
-        { slot: "right", title: "Blank teal ad on TikTok", src: "assets/postit-tiktok-v9.jpg" },
-        { slot: "wide", title: "Blank yellow ad on YouTube", src: "assets/postit-youtube-v9.jpg" }
+        { slot: "right", title: "Blank teal ad on TikTok", src: "assets/postit-tiktok-v9.jpg" }
       ] }
     ]
   },

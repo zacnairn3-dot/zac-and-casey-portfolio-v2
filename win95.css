@@ -124,7 +124,7 @@
 .w95-stickers--one { grid-template-columns: minmax(0, 1fr); }
 .w95-stickers--one .w95-art { --h: clamp(150px, 23vw, 340px); }
 /* each Gary flashes on and off together with his starburst, left to right. Each one stays until the next is on, so the row is never empty. The starbursts sit at a new angle each round */
-.w95-trio { --h: clamp(112px, 19vw, 290px); --t: 3.6s; margin: 0 calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: clip; }
+.w95-trio { --h: clamp(112px, 19vw, 290px); --t: 2.4s; margin: 0 calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: clip; }
 .w95-duo { --d: 0s; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; width: 100%; opacity: 0; animation: w95-flash var(--t) steps(1) var(--d) infinite; }
 .w95-duo > * { grid-area: 1 / 1; }
 .w95-duo .w95-art { --h: inherit; width: calc(var(--h) * var(--r)); }
