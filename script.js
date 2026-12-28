@@ -167,7 +167,7 @@ const projects = [
     id: "post-it", year: 2022, client: "Post-it", title: "A Little Space to Think",
     line: "We made the humble note relevant again, when the world was glued to screens in COVID lockdown.",
     role: "Film / Digital / Participation", result: "People reached for a pen again.",
-    image: "assets/postit-1.jpg", thumb: "assets/postit-display-v10.jpg",
+    image: "assets/postit-1.jpg", thumb: "assets/postit-hover-four-colours.jpg",
     watch: "https://vimeo.com/1195858195",
     awards: ["AWARD ’22 Bronze", "AWARD ’22 2× Finalist", "Immortal ANZ Finalist", "MAD STARS Finalist", "Bestads Interactive"],
     media: [
@@ -672,7 +672,7 @@ function drawPixelated(ctx, img, cw, ch, blocks) {
   const r = Math.max(cw / iw, ch / ih), sw = cw / r, sh = ch / r;
   const sx = (iw - sw) / 2, sy = (ih - sh) / 2;
   ctx.clearRect(0, 0, cw, ch);
-  if (!blocks) { ctx.imageSmoothingEnabled = true; ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch); return; }
+  if (!blocks) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch); return; }
   const bw = Math.max(2, Math.round(blocks)), bh = Math.max(2, Math.round(blocks * ch / cw));
   const tmp = drawPixelated.tmp || (drawPixelated.tmp = document.createElement("canvas"));
   tmp.width = bw; tmp.height = bh;
