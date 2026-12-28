@@ -1,0 +1,189 @@
+/* =============================================================
+   GARY 95 — the Sugar Liquidation Sale page as a mid-90s desktop (see win95.js)
+   ============================================================= */
+.stage.is-win95 { background-image: url("assets/win95/clouds.png"); background-size: cover; background-position: 100% 0; image-rendering: pixelated; } /* top right: keeps blue sky behind the white logo */
+@media (min-aspect-ratio: 2/1) { .stage.is-win95 { background-size: 150% auto; } }
+
+.w95 {
+  --face: #c0c0c0; --lo: #808080; --hi: #ffffff; --purple: #b51eb8; --yellow: #ffe000; --pink: #d98fde; --ink: #111;
+  --up: inset -1px -1px #000, inset 1px 1px var(--hi), inset -2px -2px var(--lo), inset 2px 2px #dfdfdf;
+  --down: inset 1px 1px var(--lo), inset -1px -1px var(--hi), inset 2px 2px #000, inset -2px -2px #dfdfdf;
+  --ui: Tahoma, Verdana, Geneva, Arial, sans-serif;
+  background: none; color: var(--ink); padding-bottom: 0; overflow-x: clip;
+  display: flex; flex-direction: column;
+  font-family: var(--ui); font-size: 14px; line-height: 1.35;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 12 19' shape-rendering='crispEdges'%3E%3Cpath d='M.5.5v16l4-4 2.500 6 2.500-1-2.500-6h5z' fill='%23fff' stroke='%23000'/%3E%3C/svg%3E") 0 0, default;
+}
+.w95-desk button, .w95-desk a, .w95-desk label, .w95-pop button { cursor: inherit; font-family: inherit; color: inherit; }
+.w95 img { image-rendering: auto; }
+.w95 img[src*="icon-"] { image-rendering: pixelated; }
+.w95 :focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+
+/* top bar: exactly the same as every other project (styles.css) */
+.w95 .case-mark, .w95 .case-pill { cursor: inherit; }
+.w95 .case-mark .case-amp { color: var(--purple); } .w95 .case-pill { background: var(--purple); box-shadow: none; } /* the headline's purple: the project purple sinks into the blue */
+.w95 .case-count { color: #0b0b0b; }
+
+/* the desktop */
+.w95-desk { width: 100%; margin-top: 0; flex: 1; align-content: start; padding-bottom: clamp(40px, 6vw, 80px); }
+.w95-win {
+  grid-column: span var(--span, 12); min-width: 0; position: relative; display: flex; flex-direction: column;
+  background: var(--face); box-shadow: var(--up); padding: 4px; translate: var(--x, 0) var(--y, 0);
+  scroll-margin-top: 16px;
+}
+.w95-bar { display: flex; align-items: center; gap: 7px; height: 30px; flex: none; padding: 0 4px 0 6px; background: #000080; color: #fff; font-weight: 700; user-select: none; -webkit-user-select: none; }
+.w95-bar img { width: 20px; height: 20px; flex: none; }
+.w95-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w95-ctrl { display: flex; gap: 3px; }
+.w95-ctrl button { width: 24px; height: 21px; border: 0; background: var(--face); box-shadow: var(--up); position: relative; }
+.w95-ctrl button:active { box-shadow: var(--down); }
+.w95-ctrl button::after { content: ""; position: absolute; inset: -6px -2px; } /* easier to hit with a thumb */
+.w95-min i { position: absolute; left: 6px; bottom: 5px; width: 9px; height: 3px; background: #000; }
+.w95-x i::before, .w95-x i::after { content: ""; position: absolute; left: 6px; top: 9px; width: 12px; height: 2.5px; background: #000; rotate: 45deg; }
+.w95-x i::after { rotate: -45deg; }
+.w95-body { margin-top: 4px; flex: 1; min-height: 0; }
+.w95-win.is-shaded { align-self: start; }
+.w95-win.is-shaded > :not(.w95-bar) { display: none; }
+
+/* buttons */
+.w95-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 96px; min-height: 34px; padding: 6px 14px; border: 0; border-radius: 0;
+  background: var(--face); box-shadow: var(--up); color: #000; font: 400 14px/1.2 var(--ui); text-align: center;
+}
+.w95-btn:active { box-shadow: var(--down); }
+.w95-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+/* headline: straight on the desktop, in the campaign lettering. It flashes the way the sale website does:
+   black, then Sugar lights yellow, Liquidation purple, Sale! yellow, and back again */
+.w95-headline { grid-column: 1 / -1; margin: 0; padding: clamp(2px, 1vw, 14px) 0 clamp(6px, 1.4vw, 22px); }
+.w95-type { display: block; width: 100%; height: auto; overflow: visible; }
+.w95-type--tall { display: none; }
+.w95-word .sh { fill: #111; }
+.w95-word .tx { fill: #111; stroke: #fff; stroke-width: 11; paint-order: stroke; animation: 2.4s steps(1) infinite; }
+.w95-word--0 .tx { fill: #fff; stroke: #111; }
+.w95-by { fill: #fff; }
+@media (max-width: 1000px) { .w95-type--wide .w95-by { transform-box: fill-box; transform-origin: 100% 100%; transform: scale(1.35); } } /* keeps "Long White" readable on small screens */
+.w95-word--1 .tx { animation-name: w95-sugar; }
+.w95-word--2 .tx { animation-name: w95-liquidation; }
+.w95-word--3 .tx { animation-name: w95-sale; }
+@keyframes w95-sugar { 0%, 100% { fill: #111; stroke: #fff; } 10% { fill: var(--yellow); stroke: #111; } }
+@keyframes w95-liquidation { 0%, 82%, 100% { fill: #111; stroke: #fff; } 27% { fill: var(--purple); stroke: #111; } }
+@keyframes w95-sale { 0%, 68%, 100% { fill: #111; stroke: #fff; } 45% { fill: var(--yellow); stroke: #111; } }
+
+/* the words */
+.w95-readme .w95-body { background: #fff; box-shadow: var(--down); padding: clamp(16px, 1.7vw, 26px); }
+.w95-readme p { font-family: var(--mono); font-size: clamp(16px, 1.32vw, 20px); line-height: 1.5; text-wrap: pretty; }
+.w95-props .w95-body { padding: clamp(10px, 1vw, 16px); }
+.w95-props dl > div { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--lo); box-shadow: 0 1px var(--hi); }
+.w95-props dl > div:last-child { border: 0; box-shadow: none; }
+.w95-props dd { font-weight: 700; }
+.w95-props dd:has(ul) { font-weight: 400; background: #fff; box-shadow: var(--down); padding: 7px 10px; }
+.w95-props ul { list-style: none; }
+
+/* desktop icons */
+.w95-icons { grid-column: span 3; position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 8px; align-content: center; justify-items: center; }
+.w95-icons .w95-icon:nth-of-type(1) { grid-column: 1 / -1; }
+.w95-icon { width: 100%; max-width: 130px; border: 0; background: none; padding: 6px 2px; display: grid; justify-items: center; gap: 7px; color: #fff; font-size: 14px; -webkit-tap-highlight-color: transparent; }
+.w95-icon img { width: 80px; height: 80px; }
+.w95-icon span { padding: 1px 5px 2px; background: #1d4fa3; color: #fff; }
+.w95-icon:hover span, .w95-icon:focus-visible span { background: #000080; outline: 1px dotted #fff; outline-offset: -1px; }
+.w95-icon:focus-visible { outline: none; }
+.w95-icon:active img { filter: brightness(0.6); }
+.w95-tip { grid-column: 1 / -1; margin-bottom: -10px; background: #ffffe1; color: #000; border: 1px solid #000; padding: 3px 7px; font-size: 13px; white-space: nowrap; }
+
+/* pictures and films */
+.w95-body > .media-unit { height: 100%; }
+.w95 .media-frame { background: #fff; aspect-ratio: var(--shape); }
+.w95-win:has(.media-unit) .w95-body, .w95-win:has(.video) > .w95-body { border: 1px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+.w95 .video { cursor: inherit; }
+.w95 .video:hover .video-poster { transform: none; }
+.w95 .video:not(.is-loaded) .video-play::before { display: none; }
+.w95 .video:not(.is-loaded) .video-play span, .w95 .video:not(.is-loaded):hover .video-play span {
+  border: 0; border-radius: 0; background: var(--face); color: #000; box-shadow: var(--up); transform: none; transition: none;
+  font: 700 clamp(15px, 1.3vw, 19px)/1 var(--ui); letter-spacing: 0; text-transform: none; min-height: 52px; padding: 0 24px;
+}
+.w95 .video:not(.is-loaded):active .video-play span { box-shadow: var(--down); }
+.w95-player { background: var(--face); overflow: visible; display: flex; flex-direction: column; }
+.w95-player::before { display: none; }
+.w95-screen { width: 100%; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.w95-screen iframe { inset: 0; width: 100%; height: 100%; pointer-events: none; } /* the films keep their own black bars */
+.w95-transport { display: flex; align-items: center; gap: 6px; padding: 7px 5px 4px; }
+.w95-transport .w95-btn, .w95-transport .w95-btn:hover { background: var(--face); color: #000; opacity: 1; transform: none; backdrop-filter: none; transition: none; border-radius: 0; font: 400 14px/1.2 var(--ui); letter-spacing: 0; text-transform: none; padding: 6px 12px; }
+.w95-transport .video-restart { min-width: 0; width: 40px; height: 34px; }
+.w95-transport .video-restart svg, .w95-transport .video-restart:hover svg { width: 13px; height: 13px; transform: none; }
+.w95-transport .video-sound { min-width: 92px; }
+.w95-transport .video-sound::before { display: none; }
+.w95 .video.sound-on .video-sound { background: var(--face); box-shadow: var(--down); }
+.w95-track { flex: 1; height: 4px; margin: 0 8px; box-shadow: inset 1px 1px var(--lo), inset -1px -1px var(--hi); background: #000; }
+
+/* Gary's illustrations between the work, as drawn */
+.w95-stickers { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; justify-items: center; gap: 0 clamp(14px, 3vw, 48px); padding: clamp(14px, 2.4vw, 40px) 0; }
+.w95-art { position: relative; display: block; line-height: 0; }
+.w95-art img { display: block; width: 100%; height: auto; }
+.w95-stickers .w95-art { --h: clamp(96px, 19vw, 290px); width: min(100%, calc(var(--h) * var(--r))); }
+.w95-stickers--one { grid-template-columns: minmax(0, 1fr); }
+.w95-stickers--one .w95-art { --h: clamp(150px, 23vw, 340px); }
+/* each Gary flashes on and off together with his starburst, left to right, one at a time. The starbursts sit at a new angle each round */
+.w95-trio { --h: clamp(112px, 19vw, 290px); --t: 3.6s; margin: 0 calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: clip; }
+.w95-duo { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; width: 100%; opacity: 0; animation: w95-flash var(--t) steps(1) infinite; }
+.w95-duo > * { grid-area: 1 / 1; }
+.w95-duo .w95-art { --h: inherit; width: calc(var(--h) * var(--r)); }
+.w95-star { display: block; width: calc(var(--h) * 1.42); justify-self: center; animation: w95-angle calc(var(--t) * 3) steps(1) infinite; }
+.w95-star img { display: block; width: 100%; height: auto; }
+.w95-duo:nth-child(1) { --a: -20deg; --b: 16deg; --c: -4deg; }
+.w95-duo:nth-child(2) { --a: 34deg; --b: -26deg; --c: 12deg; animation-delay: calc(var(--t) / 3); }
+.w95-duo:nth-child(3) { --a: -8deg; --b: 30deg; --c: -30deg; animation-delay: calc(var(--t) / 1.5); }
+@keyframes w95-flash { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes w95-angle { 0% { rotate: var(--a); } 33.333% { rotate: var(--b); } 66.666% { rotate: var(--c); } }
+.w95-art.is-flashing img + img { position: absolute; inset: 0; animation: w95-swap 3.2s steps(1) infinite; }
+@keyframes w95-swap { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+/* pop-ups */
+.w95-pop { position: fixed; inset: 0; margin: auto; width: min(760px, calc(100% - 28px), calc((100svh - 190px) * 1.333)); height: fit-content; z-index: 200; }
+.w95-pop[hidden] { display: none; }
+.w95-pop .w95-bar { touch-action: none; }
+.w95-dialog { width: min(380px, calc(100% - 28px)); }
+.w95-dialog .w95-body, .w95-off .w95-body { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; padding: 20px 18px 18px; font-size: 16px; }
+.w95-dialog .w95-row, .w95-off .w95-row { grid-column: 1 / -1; }
+.w95-dialog .w95-row:empty { display: none; }
+.w95-dialog[inert] .w95-bar { background: var(--lo); }
+.w95-say--art { grid-column: 1 / -1; justify-self: center; width: min(280px, 100%); }
+.w95-progress { display: flex; gap: 2px; margin-top: 10px; padding: 4px; height: 26px; box-shadow: var(--down); background: #fff; }
+.w95-progress i { flex: 1; }
+.w95-progress i.on { background: #000080; }
+.w95-ghost { position: fixed; z-index: 9999; height: 30px; background: #000080; border: 1px solid #fff; pointer-events: none; }
+.w95-off { justify-self: center; width: min(460px, 100%); margin-top: clamp(10px, 2vw, 32px); }
+
+/* screen saver */
+.w95-saver { position: fixed; inset: 0; z-index: 9999; background: #000; overflow: hidden; cursor: none; outline: none !important; }
+/* the campaign's own "Gary's Sugar Liquidation Sale" sticker. It changes colour once, each time he lands in a corner */
+.w95-bounce { position: absolute; left: 0; top: 0; width: clamp(190px, 25vw, 420px); aspect-ratio: 625.27 / 469.82; will-change: transform; }
+.w95-bounce img { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.w95-bounce img.is-on { visibility: visible; }
+
+@media (max-width: 1100px) {
+  .w95-readme { --span: 12 !important; }
+  .w95-props { --span: 7 !important; }
+  .w95-icons { grid-column: span 5; }
+}
+@media (max-width: 520px) {
+  .w95-type--wide { display: none; }
+  .w95-type--tall { display: block; width: min(100%, 44svh, 330px); margin: 0 auto; }
+}
+@media (max-width: 700px) {
+  .w95-win { --span: 12 !important; }
+  .w95-headline { order: -2; }
+  .w95-icons { order: -1; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } /* phones: the icons come straight after the headline */
+  .w95-icons .w95-icon:nth-of-type(1) { grid-column: auto; }
+  .w95-icon img { width: 60px; height: 60px; }
+  .w95-tip { justify-self: start; }
+  .w95-trio { --h: clamp(112px, 36vw, 170px); padding-inline: 12vw; column-gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w95-word .tx, .w95-art img, .w95-duo, .w95-star { animation: none !important; }
+  .w95-duo { opacity: 1; } .w95-star { rotate: var(--a); }
+  .w95-word--1 .tx, .w95-word--3 .tx { fill: var(--yellow); stroke: #111; }
+  .w95-word--2 .tx { fill: var(--purple); stroke: #111; }
+  .w95-art img + img { opacity: 0; }
+  .w95-bounce { left: 50%; top: 50%; translate: -50% -50%; }
+}
