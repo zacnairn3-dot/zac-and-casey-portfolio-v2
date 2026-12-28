@@ -137,7 +137,7 @@ const projects = [
     watch: "https://vimeo.com/1258237216",
     awards: ["AWARD ’22 Bronze", "AWARD ’22 2× Finalist", "Immortal ANZ Finalist", "MAD STARS Finalist", "Bestads Interactive"],
     media: [
-      { type: "video", title: "Post-it — case study", src: "assets/postit-film-v6.mp4", poster: "assets/vimeo-1258237216.jpg" },
+      { type: "video", title: "Post-it — case study", src: "assets/postit-film-v7.mp4", poster: "assets/vimeo-1258237216.jpg" },
       { type: "screens", items: [
         { slot: "wide", title: "Pink takeover ad around a news page", src: "assets/postit-display-v10.jpg" },
         { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v9.jpg" },
@@ -287,6 +287,7 @@ function mediaEmbed(item) {
     const asrc = `${item.src}?background=1&autoplay=1&muted=1&loop=1&dnt=1`;
     return `<div class="video ${portrait ? "video--portrait" : ""} is-loaded">
       <iframe src="${asrc}" title="${esc(item.title || "video")}" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      ${poster ? `<img class="video-cover" src="${poster}" alt="" decoding="async" />` : ""}
       <div class="video-controls">
         <button class="video-restart" type="button" aria-label="Restart from the beginning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
         <button class="video-sound" type="button" aria-label="Unmute video">Unmute</button>
@@ -295,7 +296,7 @@ function mediaEmbed(item) {
   }
   const src = `${item.src}?title=0&byline=0&portrait=0&dnt=1`;
   return `<div class="video ${portrait ? "video--portrait" : ""}" data-video="${src}" role="button" tabindex="0" aria-label="Play ${esc(item.title || "video")}">
-      <img class="video-poster" src="${poster}" alt="" loading="lazy" decoding="async" />
+      <img class="video-poster" src="${poster}" alt="" decoding="async" />
       <span class="video-play"><span>▶</span></span>
     </div>`;
 }
@@ -303,7 +304,7 @@ function mediaVideoFile(item) {
   // self-hosted clip — identical poster + ▶ treatment to a non-autoplay embed; click swaps in a <video>
   const portrait = item.orientation === "portrait";
   return `<div class="video ${portrait ? "video--portrait" : ""}" data-video-file="${item.src}" role="button" tabindex="0" aria-label="Play ${esc(item.title || "video")}">
-      <img class="video-poster" src="${item.poster}" alt="" loading="lazy" decoding="async" />
+      <img class="video-poster" src="${item.poster}" alt="" decoding="async" />
       <span class="video-play"><span>▶</span></span>
     </div>`;
 }
@@ -487,6 +488,15 @@ function initVideos(root = document) {
     const entry = { box, player, sound, muted: true };
     entries.push(entry);
     if (sound) player.on("play", () => claimAudio(player));
+    // the still stays up until the picture is really moving
+    const onTime = (d) => {
+      if (!(d.seconds > 0)) return;
+      player.off("timeupdate", onTime);
+      box.classList.add("is-playing");
+      if (sound) reveal(box);
+    };
+    player.on("timeupdate", onTime);
+    player.ready().then(() => { entry.ready = true; }).catch(() => {});
     const soundBtn = box.querySelector(".video-sound");
     if (soundBtn) soundBtn.addEventListener("click", (ev) => {
       ev.stopPropagation();
@@ -501,34 +511,64 @@ function initVideos(root = document) {
     io?.observe(box);
   };
 
-  // click-to-play (sound) — works regardless of the SDK
+  /* click-to-play films: the player loads behind the still as soon as the project opens, and the
+     still only lifts once the film is moving, so there is never a blank box or a spinner to look at */
+  const waits = new Map(); // box -> timer that swaps the button to "Loading" when the wait is long enough to notice
+  const begin = (box) => {
+    box.classList.add("is-starting");
+    waits.set(box, setTimeout(() => box.classList.add("is-waiting"), 500));
+  };
+  const settle = (box) => {
+    clearTimeout(waits.get(box));
+    waits.delete(box);
+    box.classList.remove("is-starting", "is-waiting");
+  };
+  const reveal = (box) => {
+    settle(box);
+    box.classList.add("is-loaded");
+    box.querySelector("iframe, video")?.removeAttribute("inert");
+  };
+  const onPlayRequest = (box, open) => {
+    const go = () => { if (!box.classList.contains("is-loaded") && !box.classList.contains("is-starting")) open(); };
+    box.addEventListener("click", go);
+    box.addEventListener("keydown", (e) => {
+      if (e.target !== box || (e.key !== "Enter" && e.key !== " ")) return;
+      if (box.classList.contains("is-loaded")) return;
+      e.preventDefault(); go();
+    });
+  };
+
+  // Vimeo films
   boxes.forEach((box) => {
     if (!box.dataset.video) return;
-    const open = () => {
-      if (box.classList.contains("is-loaded")) return;
-      claimAudio(null); // stop any audio already playing
-      const iframe = document.createElement("iframe");
+    const iframe = document.createElement("iframe");
+    iframe.src = box.dataset.video;
+    iframe.title = box.getAttribute("aria-label") || "Video";
+    iframe.allow = "autoplay; fullscreen; picture-in-picture";
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("inert", "");
+    box.prepend(iframe);
+    // plan B: hand over to Vimeo's own player, which starts itself or shows its own play button
+    const handOver = () => {
+      if (!active || !box.classList.contains("is-starting")) return;
       iframe.src = box.dataset.video + "&autoplay=1";
-      iframe.title = box.getAttribute("aria-label") || "Video";
-      iframe.allow = "autoplay; fullscreen; picture-in-picture";
-      iframe.setAttribute("allowfullscreen", "");
-      box.appendChild(iframe);
-      box.classList.add("is-loaded");
-      register(box, iframe, true);
-      // the click is a user gesture, so start with sound straight away — no second "unmute" tap
-      const entry = entries.find((e) => e.box === box);
-      entry?.player.ready().then(() => {
-        if (!active) return;
-        entry.player.setMuted(false).catch(() => {});
-        entry.player.setVolume(1).catch(() => {});
-        entry.player.play().catch(() => {});
-      }).catch(() => {});
+      reveal(box);
     };
-    box.addEventListener("click", open);
-    box.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    onPlayRequest(box, () => {
+      const entry = entries.find((e) => e.box === box);
+      claimAudio(entry?.player); // stop any audio already playing
+      begin(box);
+      if (!entry) { handOver(); return; }
+      // the click is a user gesture, so start with sound straight away — no second "unmute" tap
+      entry.player.setMuted(false).catch(() => {});
+      entry.player.setVolume(1).catch(() => {});
+      entry.player.play().catch(handOver);
+      // still nothing after 5s: show the player itself (it is only reloaded if it never answered)
+      setTimeout(() => { if (entry.ready && box.classList.contains("is-starting")) reveal(box); else handOver(); }, 5000);
+    });
   });
 
-  // click-to-play for self-hosted video files — same poster + ▶ treatment as the embeds
+  // films hosted on the site
   const fileVidIO = ("IntersectionObserver" in window) ? new IntersectionObserver((obs) => {
     obs.forEach((o) => { if (!o.isIntersecting) o.target.querySelector("video")?.pause(); }); // pause on scroll-away, like the embeds
   }, { threshold: 0.2 }) : null;
@@ -536,20 +576,22 @@ function initVideos(root = document) {
     const fileSrc = box.dataset.videoFile;
     if (!fileSrc) return;
     fileVidIO?.observe(box);
-    const open = () => {
-      if (box.classList.contains("is-loaded")) return;
-      claimAudio(null); // stop anything else already making sound
-      const v = document.createElement("video");
-      v.src = fileSrc; v.controls = true; v.autoplay = true; v.playsInline = true;
-      v.setAttribute("playsinline", "");
-      box.appendChild(v);
-      box.classList.add("is-loaded");
-      fileVideos.push(v);
-      v.addEventListener("play", () => { if (active) claimAudio(v); });
-      v.play().catch(() => {});
-    };
-    box.addEventListener("click", open);
-    box.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    const v = document.createElement("video");
+    v.preload = navigator.connection?.saveData ? "none" : "auto"; // browsers only fetch the first few seconds ahead
+    v.controls = true; v.playsInline = true;
+    v.setAttribute("playsinline", "");
+    v.setAttribute("inert", "");
+    v.src = fileSrc;
+    box.prepend(v);
+    fileVideos.push(v);
+    v.addEventListener("play", () => { if (active) claimAudio(v); });
+    v.addEventListener("playing", () => reveal(box));
+    v.addEventListener("pause", () => settle(box)); // scrolled away before it began: the button comes back
+    onPlayRequest(box, () => {
+      claimAudio(v); // stop anything else already making sound
+      begin(box);
+      v.play().catch((err) => { if (active && err.name !== "AbortError") reveal(box); }); // refused: show the film's own controls
+    });
   });
 
   // load the Vimeo SDK to manage cross-pausing + pause/resume on scroll
@@ -561,14 +603,14 @@ function initVideos(root = document) {
           const entry = entries.find((x) => x.box === o.target);
           if (!entry) return;
           if (o.isIntersecting) { if (!entry.sound) entry.player.play().catch(() => {}); } // resume muted loops
-          else { entry.player.pause().catch(() => {}); if (!entry.sound) setAutoplayMuted(entry, true); } // pause + re-mute on exit
+          else { entry.player.pause().catch(() => {}); if (!entry.sound) setAutoplayMuted(entry, true); else settle(entry.box); } // pause + re-mute on exit
         });
       }, { threshold: 0.2 });
     }
-    // register any already-loaded iframes (ambient autoplay loops + anything clicked before the SDK arrived)
+    // register every player: ambient autoplay loops + the click-to-play films waiting behind their stills
     boxes.forEach((box) => {
       const iframe = box.querySelector("iframe");
-      if (box.classList.contains("is-loaded") && iframe) register(box, iframe, !!box.dataset.video);
+      if (iframe) register(box, iframe, !!box.dataset.video);
     });
   };
   if (window.Vimeo?.Player) startSdk();
@@ -581,6 +623,8 @@ function initVideos(root = document) {
       document.head.appendChild(sdk);
     }
     sdk.addEventListener("load", startSdk, { once: true });
+    // no Vimeo helper (blocked, offline): lift the stills so the loops can still be seen
+    sdk.addEventListener("error", () => boxes.forEach((box) => box.classList.add("is-playing")), { once: true });
   }
   return () => {
     active = false;
@@ -588,7 +632,8 @@ function initVideos(root = document) {
     io?.disconnect();
     fileVidIO?.disconnect();
     entries.forEach(({ player }) => player.destroy().catch(() => {}));
-    fileVideos.forEach((v) => v.pause());
+    waits.forEach((t) => clearTimeout(t));
+    fileVideos.forEach((v) => { v.pause(); v.removeAttribute("src"); v.load(); }); // stop downloading once the project closes
   };
 }
 
