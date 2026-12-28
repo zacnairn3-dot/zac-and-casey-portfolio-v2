@@ -2,14 +2,32 @@
    The home page also has to fit the height, so it scales by whichever runs out first. Set first, so later resize work measures the right size. */
 (function fitWide() {
   const root = document.documentElement, stage = document.querySelector(".stage");
+  // extra wide, short screens (from 2.1:1, fully by 2.35:1): shrink the page until its tallest image fits the height, and centre it.
+  // Heights are each project's tallest image when the column is 1680 wide. No Ugly Gut and the awards keep the full width on purpose.
+  const TALLEST = { "abc-know-your-local": 945, "post-it": 945, "black-heart": 834, "bulla": 1183, "hard-rated": 1188, "realestate": 1188, "wwf": 1200, "x-long-white": 1271 };
+  const FULL = ["no-ugly", "awards"];
   const set = () => {
-    const w = (stage && stage.clientWidth) || innerWidth;
-    root.style.setProperty("--wide", Math.max(1, w / 1848).toFixed(4));
+    const w = (stage && stage.clientWidth) || innerWidth, h = innerHeight;
+    let wide = Math.max(1, w / 1848), column = 1680;
+    const id = stage?.querySelector(".stage-panel")?.dataset.project;
+    if (w > 1848 && id && !FULL.includes(id)) {
+      const amount = Math.max(0, Math.min(1, (w / h - 2.1) / 0.25));
+      const fit = h / ((TALLEST[id] || 1200) * 1.05); // a little air above and below
+      wide += (Math.max(1, Math.min(wide, fit)) - wide) * amount;
+      column -= column * (1 - Math.max(0.6, Math.min(1, fit))) * amount;
+    }
+    root.style.setProperty("--wide", wide.toFixed(4));
+    if (stage) {
+      stage.style.setProperty("--maxw", column.toFixed(1) + "px");
+      if (w > 1848) stage.style.setProperty("--pad", ((w / wide - column) / 2).toFixed(2) + "px");
+      else stage.style.removeProperty("--pad");
+    }
     root.style.setProperty("--wide-home", Math.max(1, Math.min(innerWidth / 1848, innerHeight / 760)).toFixed(4));
   };
   set();
   addEventListener("resize", set);
   if (stage && "ResizeObserver" in window) new ResizeObserver(set).observe(stage);
+  if (stage) new MutationObserver(set).observe(stage, { childList: true }); // a project opened
 })();
 
 /* =============================================================
