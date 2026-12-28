@@ -223,7 +223,7 @@ const tones = {
   "realestate": "#1f6fb8",   // signpost blue
   "black-heart": "#8c2747",  // oxblood
   "no-ugly": "#c8463a",      // coral red
-  "post-it": "#c8930c",      // post-it gold
+  "post-it": "#e5e340",      // campaign lime, from the film and the first note
   "bulla": "#2f8fb5"         // dairy teal
 };
 
