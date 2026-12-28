@@ -791,15 +791,28 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 .screen--wide .media-frame { aspect-ratio: 1800 / 1012; }
 .screen--left .media-frame { aspect-ratio: 1400 / 1120; }
 .screen--right .media-frame img { position: absolute; inset: 0; }
-/* one caption at every size: number, words, logos, all on the image's left edge */
-.media-unit.screen figcaption { margin-top: 14px; padding-bottom: clamp(14px, 1.4vw, 22px); font: 400 15px/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--fg); }
+/* captions. Across the full width: number left, logos right, words underneath.
+   In the side-by-side pair and on phones: number, words, logos in one stack, with the pair's logos on the same line */
+.media-unit.screen figcaption { display: grid; margin-top: clamp(18px, 1.7vw, 24px); padding-bottom: clamp(28px, 3vw, 44px); font: 400 clamp(16px, 1.25vw, 18px)/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--fg); }
 .media-unit.screen figcaption::before { content: none; }
-.screen-cap b { display: block; margin-bottom: 6px; font-size: 28px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
-.screen-text { display: block; max-width: 62ch; text-wrap: balance; }
-.screen-logos { --h: 13px; display: flex; align-items: center; gap: calc(var(--h) * 1.35); height: 21px; margin-top: 10px; }
-.screen-logo { flex: none; height: var(--h); width: calc(var(--h) * var(--ratio)); background: currentColor; -webkit-mask: var(--logo) left center / contain no-repeat; mask: var(--logo) left center / contain no-repeat; }
-.screen-cap--inline { display: flex; align-items: center; gap: 8px; }
-.screen-cap--inline .screen-logos { margin-top: 0; }
+.screen-cap { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 32px; }
+.screen-cap b { grid-area: 1 / 1; font-size: clamp(36px, 3vw, 44px); line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
+.screen-text { grid-area: 2 / 1 / 3 / -1; text-wrap: balance; }
+.screen-logos { --h: clamp(17px, 2.6vw, 24px); grid-area: 1 / 2; display: flex; align-items: center; gap: calc(var(--h) * 1.3); }
+/* --k evens out how big each logo looks */
+.screen-logo { flex: none; height: calc(var(--h) * var(--k, 1)); width: calc(var(--h) * var(--k, 1) * var(--ratio)); background: currentColor; -webkit-mask: var(--logo) left center / contain no-repeat; mask: var(--logo) left center / contain no-repeat; }
+.screen-cap--inline { display: flex; gap: 12px; }
+@media (min-width: 901px) {
+  .screen--left .screen-cap, .screen--right .screen-cap { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .screen--left .screen-text, .screen--right .screen-text { max-width: 38ch; }
+  .screen--left .screen-logos, .screen--right .screen-logos { margin-top: auto; padding-top: 14px; height: calc(var(--h) * 1.15 + 14px); }
+}
+@media (max-width: 560px) {
+  .screen-cap:not(.screen-cap--inline) { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .screen-logos { --h: 22px; }
+  .screen-cap:not(.screen-cap--inline) .screen-logos { margin-top: 14px; }
+  .screen--wide .screen-cap:not(.screen-cap--inline) .screen-logos { --h: clamp(13px, 4.2vw, 20px); } /* three wordmarks in one row */
+}
 @media (max-width: 900px) {
   [data-project="post-it"] .screen--left, [data-project="post-it"] .screen--right { grid-column: 1 / -1; display: flex; }
   .screen--right .media-frame { aspect-ratio: 984 / 1120; }
