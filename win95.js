@@ -57,10 +57,12 @@ function w95Art(names) {
   const img = (n) => `<img src="${W95}${n}${size ? ".webp" : ".svg"}" alt="" loading="lazy" draggable="false" ${size ? `width="${size[0]}" height="${size[1]}"` : ""} />`;
   return `<span class="w95-art w95-art--${a}${b ? " is-flashing" : ""}"${size ? ` style="--r:${(size[0] / size[1]).toFixed(3)}"` : ""}>${img(a)}${b ? img(b) : ""}</span>`;
 }
-const w95Row = (name) => `<div class="w95-stickers w95-stickers--one" aria-hidden="true">${w95Art(name)}</div>`;
-/* the three Garys carrying the can: each one flashes on and off with his own campaign starburst, left to right */
-const w95Walk = `<div class="w95-stickers w95-trio" aria-hidden="true">${[["walk1", "yellow"], ["walk2", "pink"], ["walk3", "purple"]]
-  .map(([gary, colour]) => `<div class="w95-duo"><span class="w95-star"><img src="${W95}star-${colour}.svg" alt="" width="456" height="271" draggable="false" /></span>${w95Art(gary)}</div>`).join("")}</div>`;
+/* the two pulsing stickers are real gifs: hard pixels, with a coarser copy for smaller screens so the pixels stay about 1.5px. Still for anyone who asks for less motion */
+const w95Gif = (name, width, height) => `<div class="w95-stickers w95-stickers--one" aria-hidden="true"><span class="w95-art w95-gif" style="--r:${(width / height).toFixed(3)}"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="${W95}${name}-still.png" /><source media="(max-width: 900px)" srcset="${W95}${name}-s.gif" /><source media="(max-width: 1250px)" srcset="${W95}${name}-m.gif" />
+  <img src="${W95}${name}-l.gif" alt="" loading="lazy" draggable="false" /></picture></span></div>`;
+/* the three Garys carrying the pouring can, each on his own campaign starburst: they flash on and off, left to right, each one pulsing as he appears */
+const w95Walk = `<div class="w95-stickers w95-trio" aria-hidden="true">${`<div class="w95-duo"><i></i></div>`.repeat(3)}</div>`;
 
 function win95Markup(p, { vars, count, next }) {
   const all = p.media.flatMap((m) => m.items || [m]);
@@ -90,7 +92,7 @@ function win95Markup(p, { vars, count, next }) {
 
         ${w95Window({ title: "Case study.avi", body: mediaVideoFile(get("xlong-final.mp4")) })}
         ${w95Window({ title: "Gary’s ad.avi", body: w95Player(get("1132862636")) })}
-        ${w95Row("burst-pink|burst-yellow")}
+        ${w95Gif("wow", 899, 534)}
         ${pic("seq-01", "Billboard 1.bmp", 12, "2500 / 1628")}
         ${pic("seq-02", "Billboard 2.bmp", 6, "3 / 2")}
         ${pic("seq-03", "Billboard 3.bmp", 6, "3 / 2")}
@@ -98,7 +100,7 @@ function win95Markup(p, { vars, count, next }) {
         ${w95Walk}
         ${pic("seq-04", "sugarliquidationsale.co.nz", 12, "1920 / 1250")}
         ${w95Window({ title: "Sugar pour.avi", body: w95Player(get("1195854720")) })}
-        ${w95Row("unx-y|unx-p")}
+        ${w95Gif("unx", 1000, 573)}
         ${pic("merch-grid", "Merch.bmp", 12, "2800 / 1979")}
         ${pic("support-7", "Stickers.bmp", 12, "2031 / 1536")}
         ${pic("playing-cards", "Playing cards.bmp", 12, "2400 / 1697")}
