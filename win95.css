@@ -55,7 +55,7 @@
 
 /* headline: straight on the desktop, in the campaign lettering. It flashes the way the sale website does:
    black, then Sugar lights yellow, Liquidation purple, Sale! yellow, and back again */
-.w95-headline { grid-column: 1 / -1; margin: 0; padding: clamp(2px, 1vw, 14px) 0 clamp(6px, 1.4vw, 22px); }
+.w95-headline { grid-column: 1 / -1; margin: 0; padding: clamp(2px, 1vw, 14px) 0 clamp(20px, 4vw, 72px); } /* room to breathe before the windows */
 .w95-type { display: block; width: 100%; height: auto; overflow: visible; }
 .w95-type--tall { display: none; }
 .w95-word .sh { fill: #111; }

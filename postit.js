@@ -100,7 +100,7 @@ function startPad(page, stage) {
   const turn = (dir) => glide((moving ? target : Math.round(place())) + dir);
 
   // wheel and trackpad. A gentle scroll moves the fold by hand; a push turns the note. What is left of the push is ignored
-  let hand = null, quiet = 0, prev = 0, low = 0, spent = 0, done = 1; // spent: the way of a push that has already turned a note. done: how far a turn has got
+  let hand = null, quiet = 0, low = 0, rise = 0, spent = 0, done = 1; // spent: the way of a push that has already turned a note. done: how far a turn has got
   function follow() { // ease towards the hand, so the steps of a wheel never show
     const y = stage.scrollTop, to = hand.at * step;
     if (Math.abs(to - y) > 0.5) stage.scrollTop = y + (to - y) * 0.35;
@@ -116,16 +116,18 @@ function startPad(page, stage) {
     e.preventDefault();
     const d = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : 0) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? step : 1);
     if (!d) return;
-    const size = Math.abs(d), dir = Math.sign(d), pause = e.timeStamp - quiet > 140;
+    const size = Math.abs(d), dir = Math.sign(d), pause = e.timeStamp - quiet > 200;
     quiet = e.timeStamp;
     if (spent) {
-      const steady = size >= 40 && size >= prev, push = size > 12 && size > low * 1.6; // a wheel still rolling, or a new push. A dying one only shrinks
-      prev = size; low = Math.min(low, size);
-      if (dir === spent && (moving ? !(pause && done > 0.55) : !(pause || steady || push))) return;
+      // one scroll, one note: the rest of it is ignored, however hard or long it is. The next note needs a stop,
+      // or a fresh push: the scroll has almost died away and then clearly builds again, several steps in a row
+      low = Math.min(low, size);
+      rise = low <= 4 && size >= 20 ? rise + 1 : 0;
+      if (dir === spent && !(moving ? pause && done > 0.55 : pause || rise >= 3)) return;
       if (dir !== spent && size < 4) return;
       spent = 0;
     }
-    prev = low = size;
+    low = size; rise = 0;
     if (!hand) { const home = moving ? target : Math.round(place()); halt(); hand = { home, at: place() }; raf = requestAnimationFrame(follow); }
     clearTimeout(timer);
     hand.at = clamp(hand.at + d / step, Math.max(0, hand.home - 1), Math.min(last, hand.home + 1));

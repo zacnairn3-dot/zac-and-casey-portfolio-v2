@@ -874,12 +874,12 @@ function noWidow(t) {
   return esc(t).replace(/ (\S{1,6})$/, "&nbsp;$1");
 }
 
-function fitSentence() {
+function fitSentence(returning = false) {
   const ol = document.querySelector("[data-sentence]");
   const homeEl = document.querySelector("[data-home]");
-  if (!ol || !homeEl || openId || homeReturning || document.body.classList.contains("stage-open")) return;
+  if (!ol || !homeEl || openId || (homeReturning && !returning) || document.body.classList.contains("stage-open")) return;
   // Measure the layout, not animated positions; preserve running animations.
-  homeEl.classList.add("is-measuring");
+  homeEl.classList.add("is-still", "is-measuring");
   try {
   fitAmps();
   const cs = getComputedStyle(homeEl);
@@ -908,6 +908,8 @@ function fitSentence() {
   fitLeading();
   } finally {
     homeEl.classList.remove("is-measuring");
+    void getComputedStyle(ol.querySelector(".w") || ol).transform; // settle first, so names scattered by an open project still glide back
+    homeEl.classList.remove("is-still");
   }
 }
 
@@ -1054,6 +1056,7 @@ function closeProject() {
   stage.inert = true;
   stage.setAttribute("aria-hidden", "true");
   releaseStage();
+  fitSentence(true); // right size before the names show, in case the window or font changed while a project was open
   home?.classList.remove("is-opening");
   home?.querySelectorAll(".word.is-chosen").forEach((w) => w.classList.remove("is-chosen"));
   setHud("Selected work");
