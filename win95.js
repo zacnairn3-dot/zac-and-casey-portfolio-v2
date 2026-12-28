@@ -57,7 +57,7 @@ function w95Art(names) {
   const img = (n) => `<img src="${W95}${n}${size ? ".webp" : ".svg"}" alt="" loading="lazy" draggable="false" ${size ? `width="${size[0]}" height="${size[1]}"` : ""} />`;
   return `<span class="w95-art w95-art--${a}${b ? " is-flashing" : ""}"${size ? ` style="--r:${(size[0] / size[1]).toFixed(3)}"` : ""}>${img(a)}${b ? img(b) : ""}</span>`;
 }
-/* the two pulsing stickers are real gifs: hard pixels, with a coarser copy for smaller screens so the pixels stay about 2px. Still for anyone who asks for less motion */
+/* the two pulsing stickers are real gifs: hard pixels, with a coarser copy for smaller screens so the pixels stay about 1.5px. Still for anyone who asks for less motion */
 const w95Gif = (name, width, height) => `<div class="w95-stickers w95-stickers--one" aria-hidden="true"><span class="w95-art w95-gif" style="--r:${(width / height).toFixed(3)}"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="${W95}${name}-still.png" /><source media="(max-width: 900px)" srcset="${W95}${name}-s.gif" /><source media="(max-width: 1250px)" srcset="${W95}${name}-m.gif" />
   <img src="${W95}${name}-l.gif" alt="" loading="lazy" draggable="false" /></picture></span></div>`;

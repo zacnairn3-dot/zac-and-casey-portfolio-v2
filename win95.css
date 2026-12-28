@@ -124,7 +124,7 @@
 .w95-stickers--one { grid-template-columns: minmax(0, 1fr); }
 .w95-stickers--one .w95-art { --h: clamp(150px, 23vw, 340px); }
 /* each Gary flashes on and off together with his starburst, left to right. Each one stays until the next is on, so the row is never empty. He pulses once as he appears, and his starburst sits at a new angle each round.
-   Each Gary is one sheet of pixel drawings: 16 sizes across, 3 angles down. A coarser sheet on smaller screens keeps the pixels about 2px */
+   Each Gary is one sheet of pixel drawings: 16 sizes across, 3 angles down. A coarser sheet on smaller screens keeps the pixels about 1.5px */
 .w95-trio { --h: clamp(112px, 19vw, 290px); --t: 2.4s; margin: 0 calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: clip; }
 .w95-duo { --d: 0s; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; width: 100%; opacity: 0; animation: w95-flash var(--t) steps(1) var(--d) infinite; }
 .w95-duo i {
@@ -142,7 +142,7 @@
 @keyframes w95-turn { 0% { background-position-y: 0%; } 33.333% { background-position-y: 50%; } 66.666% { background-position-y: 100%; } }
 .w95-art.is-flashing img + img { position: absolute; inset: 0; animation: w95-swap 3.2s steps(1) infinite; }
 @keyframes w95-swap { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
-/* "Wow! Zero sugar" and "That's unxpected" are real gifs, like the ones on the campaign website: hard pixels the size of the sky's, pulsing from 82% to full size and back every 0.9s, with the colour changing at the biggest point. The gif hangs 5% over the sticker's space on each side, so nothing around it moves */
+/* "Wow! Zero sugar" and "That's unxpected" are real gifs, like the ones on the campaign website: hard pixels a touch finer than the sky, pulsing from 82% to full size and back every 0.9s, with the colour changing at the biggest point. The gif hangs 5% over the sticker's space on each side, so nothing around it moves */
 .w95-gif { aspect-ratio: var(--r); }
 .w95-gif img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 110.8%; image-rendering: pixelated; }
 
