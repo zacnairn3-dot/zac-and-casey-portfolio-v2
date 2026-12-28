@@ -23,20 +23,19 @@
 .hr-photo { position: relative; margin: 0; overflow: hidden; }
 .hr-photo img { display: block; width: 100%; height: auto; }
 
-.hr-film { background: #111; padding: var(--air) var(--pad); }
+.hr-film { position: relative; background: #111; padding: var(--air) var(--pad); overflow: hidden; }
 .hr-film .video, .hr-film .video:not(.is-loaded) { border-radius: 0; box-shadow: none; }
 
-/* a result, set like the case study film: each line on its own angle, on dusty black */
+/* a result, set like the case study film: each line on its own angle. The films sit on the same dusty black, so it reads as one surface */
 .hr-result { position: relative; background: #111; padding: calc(var(--air) * 1.2) var(--pad); overflow: hidden; }
-.hr-result::before { content: ""; position: absolute; inset: 0; background: url(assets/hardrated/dust.webp) 0 0 / 640px; opacity: 0.5; }
-.hr-film + .hr-result::before { -webkit-mask: linear-gradient(transparent, #000 40%); mask: linear-gradient(transparent, #000 40%); } /* eases in under the film */
+.hr-film::before, .hr-result::before { content: ""; position: absolute; inset: 0; background: url(assets/hardrated/dust.webp) 0 0 / 640px; opacity: 0.5; }
 .hr-film + .hr-result { margin-top: -1px; padding-top: calc(var(--air) * 0.4); } /* same black, so one breath between them, not two */
 .hr-stat { display: block; position: relative; max-width: none; margin: 0; aspect-ratio: var(--wide); }
 .hr-stat i { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: var(--r); background: 0 0 / 100% 300% no-repeat; }
 /* three prints of the same words, swapped on film time, so the wear flickers and the words hold still */
 .is-on .hr-stat i { animation: hr-print 0.36s step-end infinite; }
 .is-on .hr-stat i:nth-of-type(even) { animation-delay: -0.12s; }
-.hr-result.is-on::before { animation: hr-dust 0.48s step-end infinite; }
+.hr-film.is-on::before, .hr-result.is-on::before { animation: hr-dust 0.48s step-end infinite; }
 @keyframes hr-print { 0% { background-position: 0 0; } 33.3% { background-position: 0 50%; } 66.6% { background-position: 0 100%; } }
 @keyframes hr-dust { 0% { background-position: 0 0; } 25% { background-position: 210px 370px; } 50% { background-position: 430px 90px; } 75% { background-position: 120px 510px; } }
 
@@ -46,7 +45,7 @@
 @media (max-width: 700px) {
   .hr-stat { aspect-ratio: var(--phone); }
   .hr-stat i { left: var(--mx); top: var(--my); width: var(--mw); }
-  .hr-result::before { background-size: 460px; }
+  .hr-film::before, .hr-result::before { background-size: 460px; }
   .hr-film { padding-left: 0; padding-right: 0; }
 }
 @media (max-width: 385px), (min-width: 701px) and (max-width: 840px) { .hr .case-awards { gap: 6px; } .hr .case-awards .tag { padding: 5px 8px; letter-spacing: 0; } }
