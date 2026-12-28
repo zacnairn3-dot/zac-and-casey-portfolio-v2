@@ -121,3 +121,6 @@
 .oc .video:not(.is-loaded) .video-play span::before, .oc .video:not(.is-loaded) .video-play span::after { color: var(--on-play); }
 .oc .case-mark .case-amp { color: #e9811a; } /* the finger's orange */
 .oc .case-pill .next-amp, .oc .case-pill span { color: #f08a1c !important; }
+/* past the top and bottom of the page: the same paper and water, not a flat colour */
+.stage-back[data-page="wwf"]::before, .stage-back[data-page="wwf"]::after { content: ""; position: absolute; inset: 0 0 50%; background: url("assets/wwf/sky.webp") 50% 0 / 1000px auto; }
+.stage-back[data-page="wwf"]::after { inset: 50% 0 0; background: url("assets/wwf/sea-water.webp") 50% 100% / 2000px auto; }

@@ -277,6 +277,10 @@ function mediaScreen(item) {
     </figure>`;
 }
 
+/* looping films: the whole picture is the sound button. One click turns the sound on, the next turns it off. The small speaker shows which */
+function soundButton(cls = "") {
+  return `<button class="video-sound ${cls}" type="button" aria-label="Turn sound on" aria-pressed="false"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="is-off" d="m16 9.500 5 5m0-5-5 5"/><path class="is-on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/></svg></span></button>`;
+}
 function mediaEmbed(item) {
   const portrait = item.orientation === "portrait";
   // Use the video's real Vimeo thumbnail (downloaded to assets/vimeo-<id>.jpg) so the
@@ -284,15 +288,12 @@ function mediaEmbed(item) {
   const vid = item.src.match(/\/video\/(\d+)/)?.[1];
   const poster = vid ? `assets/vimeo-${vid}.jpg` : item.poster;
   if (item.autoplay) {
-    // ambient autoplaying video — muted, looping (Vimeo background mode) + custom restart / unmute controls
+    // ambient autoplaying video — muted, looping (Vimeo background mode) + click for sound
     const asrc = `${item.src}?background=1&autoplay=1&muted=1&loop=1&dnt=1`;
     return `<div class="video ${portrait ? "video--portrait" : ""} is-loaded">
       <iframe src="${asrc}" title="${esc(item.title || "video")}" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe>
       ${poster ? `<img class="video-cover" src="${poster}" alt="" decoding="async" />` : ""}
-      <div class="video-controls">
-        <button class="video-restart" type="button" aria-label="Restart from the beginning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
-        <button class="video-sound" type="button" aria-label="Unmute video">Unmute</button>
-      </div>
+      ${soundButton()}
     </div>`;
   }
   const src = `${item.src}?title=0&byline=0&portrait=0&dnt=1`;
@@ -470,7 +471,7 @@ function initVideos(root = document) {
     else entry.player.setMuted(false).then(() => entry.player.setVolume(1)).catch(() => {});
     entry.box.classList.toggle("sound-on", !muted);
     const b = entry.box.querySelector(".video-sound");
-    if (b) { b.textContent = muted ? "Unmute" : "Mute"; b.setAttribute("aria-label", muted ? "Unmute video" : "Mute video"); }
+    if (b) { b.setAttribute("aria-label", muted ? "Turn sound on" : "Turn sound off"); b.setAttribute("aria-pressed", String(!muted)); }
   };
 
   // exactly one source may have audio — pause sound videos, mute ambient loops, stop file clips
@@ -503,11 +504,6 @@ function initVideos(root = document) {
       ev.stopPropagation();
       if (entry.muted === false) setAutoplayMuted(entry, true);
       else { claimAudio(player); setAutoplayMuted(entry, false); }
-    });
-    const restartBtn = box.querySelector(".video-restart");
-    if (restartBtn) restartBtn.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      player.setCurrentTime(0).then(() => player.play()).catch(() => {});
     });
     io?.observe(box);
   };
@@ -718,7 +714,7 @@ function initAudio(root = document) {
 const skins = {
   "abc-know-your-local": { bg: "#ffffff", fg: "#6b4226", accent: "#c8102e", layout: "notes", wght: 800, wdth: 100, tcase: "none", nameSize: "11cqw" },
   "hard-rated":   { bg: "#ffce00", fg: "#111111", accent: "#111111", backing: "#ffce00", layout: "chase",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "9.4cqw", pull: "No.1", pullAt: 1, pullLabel: "selling RTD, three weeks after launch." },
-  "wwf":          { bg: "#e4ded4", fg: "#231f20", accent: "#1f6072", backing: "#4ea2d3", layout: "ocean",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "10.5cqw" },
+  "wwf":          { bg: "#e4ded4", fg: "#231f20", accent: "#1f6072", backing: ["#e4ded4", "#4ea2d3"], layout: "ocean",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "10.5cqw" },
   "x-long-white": { bg: "#ffffff", fg: "#8e3cc7", accent: "#5a1f86", layout: "win95",      wght: 800, wdth: 75,  tcase: "uppercase", nameSize: "9.4cqw", backing: "#3f7fd0" }, // its own Windows 95 desktop: win95.js + win95.css
   "realestate":   { bg: "#ffffff", fg: "#1f6fb8", accent: "#0c2f55", layout: "drive",      wght: 700, wdth: 100, tcase: "none", nameSize: "9cqw" },
   "black-heart":  { bg: "#ffffff", fg: "#3a0f1d", accent: "#8a2a47", layout: "ballad",     wght: 400, wdth: 100, tcase: "none",      nameSize: "12.5cqw", tfont: "Italianno", tls: "0" },
@@ -986,6 +982,9 @@ function awardsMarkup() {
    ============================================================= */
 const home = document.querySelector("[data-home]");
 const stage = document.querySelector("[data-stage]");
+const stageBack = document.createElement("div");
+stageBack.className = "stage-back";
+stage?.before(stageBack);
 const hudLabel = document.querySelector("[data-hud-label]");
 let openId = null;
 let openToken = 0;
@@ -1016,10 +1015,12 @@ function openProject(id) {
   const token = ++openToken;
   stage.innerHTML = id === "awards" ? awardsMarkup() : caseMarkup(p);
   document.body.classList.toggle("is-awards", id === "awards");
-  // the backing takes the page's own colour, so bouncing past the top or bottom never shows a black bar
+  // a still sheet behind the page, matching its top edge above and its bottom edge below, so bouncing past either end never shows a bar of another colour
   const panel = stage.querySelector(".stage-panel");
-  if (panel) stage.style.backgroundColor = skins[id]?.backing || getComputedStyle(panel).backgroundColor;
-  stage.classList.toggle("is-win95", skins[id]?.layout === "win95");
+  const [above, below = above] = [].concat(skins[id]?.backing || getComputedStyle(panel).backgroundColor);
+  stageBack.style.setProperty("--above", above);
+  stageBack.style.setProperty("--below", below);
+  stageBack.dataset.page = id;
   stage.scrollTop = 0;
   home?.classList.add("is-opening");
   home?.querySelectorAll(".word").forEach((w) => w.classList.toggle("is-chosen", w.dataset.id === id));
@@ -1027,10 +1028,11 @@ function openProject(id) {
     if (token !== openToken || openId !== id) return;
     stage.inert = false;
     stage.classList.add("is-open");
+    stageBack.classList.add("is-open");
     stage.setAttribute("aria-hidden", "false");
     document.body.classList.add("stage-open");
     // same for the page behind it, once the fade has finished (the home page needs it black until then)
-    setTimeout(() => { if (token === openToken && openId === id) document.body.style.backgroundColor = stage.style.backgroundColor; }, 560);
+    setTimeout(() => { if (token === openToken && openId === id) document.body.style.backgroundColor = above; }, 560);
     // no page scrolls sideways, so a sideways swipe never drags the page off its background
     const level = (e) => { if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); };
     stage.addEventListener("wheel", level, { passive: false });
@@ -1050,6 +1052,7 @@ function closeProject() {
   homeReturning = true;
   const token = ++openToken;
   stage.classList.remove("is-open");
+  stageBack.classList.remove("is-open");
   document.body.classList.remove("stage-open", "is-awards");
   document.body.style.removeProperty("background-color");
   setHomeInert(false);

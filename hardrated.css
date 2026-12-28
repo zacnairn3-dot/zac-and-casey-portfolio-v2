@@ -57,4 +57,4 @@
 /* the film button in campaign colours */
 .hr .video:not(.is-loaded) .video-play span, .hr .video:not(.is-loaded):hover .video-play span { background: #111; color: #ffce00; border-color: transparent; box-shadow: none; text-shadow: none; animation: none; }
 .hr .video:not(.is-loaded) .video-play span::before, .hr .video:not(.is-loaded) .video-play span::after { color: #ffce00; }
-.hr .video.sound-on .video-sound { background: #ffce00; color: #111; }
+.hr .sound-on .video-sound span { background: #ffce00; }

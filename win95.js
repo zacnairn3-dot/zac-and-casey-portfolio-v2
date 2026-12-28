@@ -35,14 +35,8 @@ function w95Player(item, { lazy = false } = {}) {
   const src = `${item.src}?background=1&autoplay=1&muted=1&loop=1&dnt=1`;
   const frame = `<iframe src="${src}" title="${esc(item.title)}" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
   return `<div class="video w95-player ${lazy ? "" : "is-loaded"}" ${lazy ? `data-loop="${src}" data-title="${esc(item.title)}"` : ""}>
-      <div class="w95-show">
-        <div class="w95-screen">${lazy ? "" : frame}</div>
-      </div>
-      <div class="w95-transport">
-        <button class="video-restart w95-btn" type="button" aria-label="Restart from the beginning"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1h2v10H1zM11 1v10L4 6z" fill="currentColor"/></svg></button>
-        <button class="video-sound w95-btn" type="button" aria-label="Unmute video">Unmute</button>
-        <span class="w95-track" aria-hidden="true"></span>
-      </div>
+      <div class="w95-screen">${lazy ? "" : frame}</div>
+      ${soundButton()}
     </div>`;
 }
 
@@ -64,11 +58,35 @@ const w95Pulse = (name, width, height) => `<div class="w95-stickers w95-stickers
 const w95Walk = `<div class="w95-stickers w95-trio" aria-hidden="true">${["yellow", "pink", "purple"]
   .map((colour, i) => `<div class="w95-duo"><i><img class="w95-star" src="${W95}star-${colour}.svg" alt="" draggable="false" /><img src="${W95}walk${i + 1}.webp" alt="" loading="lazy" draggable="false" /></i></div>`).join("")}</div>`;
 
+/* the sale floor: everything thrown down loose, like a sale. Windows stay square to the screen, cut-outs sit at any angle.
+   at: [left, gap above, width] as a share of the page; the second set is for phones */
+const w95At = (big, small = big) => `--l:${big[0]};--rise:${big[1]};--wd:${big[2]};--pl:${small[0]};--pup:${small[1]};--pwd:${small[2]}`;
+const w95Loose = (cls, html, big, small) => `<div class="w95-loose ${cls}" style="${w95At(big, small)}">${html}</div>`;
+/* merch, all from the campaign's own merch sheet: the clothes cut out, the photos in small windows. [name, left, top, width, tilt, then left, top, width on phones] */
+const W95_MERCH = [
+  ["tee-face", 1, 3, 28, -8, 0, 0, 52], ["hoodie-back", 27, 0, 25, 0, 50, 6, 48], ["overalls", 51, 1, 26, 5, 44, 62, 54], ["tee-grandma", 78, 7, 22, 0, 2, 60, 42],
+  ["trousers", 2, 36, 21, 7, -1, 140, 46], ["tee-gary", 24, 34, 25, 0, 48, 166, 50], ["jacket", 46, 48, 33, -5, 0, 232, 62], ["hoodie-front", 77, 47, 23, 0, 54, 230, 44]
+];
+const w95Merch = () => `<div class="w95-rack">${W95_MERCH.map(([n, x, y, w, r, px, py, pw]) => {
+  const pic = `<img src="${W95}sale/${n}.webp" alt="" loading="lazy" draggable="false" />`;
+  return `<div class="w95-item" style="--l:${x};--t:${y};--wd:${w};--r:${r}deg;--pl:${px};--pt:${py};--pwd:${pw}${r ? "" : ";z-index:2"}">${r ? pic : w95Window({ title: "Merch", body: pic })}</div>`;
+}).join("")}</div>`;
+/* Gary's drawings as loose stickers. [number, left, top, tilt, then left, top on phones]; every one keeps its size against the others */
+const W95_STICKS = [
+  [0, 1, 2, -6, 1, 1], [20, 18, 0, 5, 36, 0], [2, 36, 3, -10, 70, 3], [1, 49, 6, 4, 2, 31], [10, 64, 1, -4, 35, 28], [7, 78, 1, 6, 66, 28], [4, 86, 5, 8, 0, 54],
+  [15, 2, 17, 5, 78, 50], [6, 13, 14, -7, 38, 52], [23, 27, 16, 7, 4, 74], [13, 40, 15, -3, 34, 76], [8, 55, 13, 5, 68, 78], [14, 67, 16, -9, 1, 101], [24, 84, 15, 6, 38, 102],
+  [12, 1, 31, -5, 68, 107], [21, 17, 28, 9, 3, 118], [18, 29, 29, -6, 35, 128], [19, 42, 29, 5, 65, 124], [22, 58, 27, -8, 2, 146], [17, 71, 29, 4, 32, 155], [9, 87, 28, -5, 70, 145],
+  [3, 5, 42, 4, 1, 175], [16, 26, 42, -4, 48, 178], [11, 46, 42, 5, 8, 192], [5, 66, 43, -6, 48, 196]
+];
+const W95_WIDE = [282, 221, 196, 313, 270, 328, 185, 111, 175, 176, 203, 242, 234, 231, 246, 157, 298, 231, 180, 237, 233, 183, 185, 181, 188]; // their widths in the drawing sheet
+const w95Sticks = () => `<div class="w95-sheet" role="img" aria-label="Gary stickers">${W95_STICKS.map(([n, x, y, r, px, py]) =>
+  `<img src="${W95}sale/s${String(n).padStart(2, "0")}.webp" alt="" loading="lazy" draggable="false" style="--l:${x};--t:${y};--wd:${W95_WIDE[n]};--r:${r}deg;--pl:${px};--pt:${py}" />`).join("")}</div>`;
+
 function win95Markup(p, { vars, count, next }) {
   const all = p.media.flatMap((m) => m.items || [m]);
   const get = (part) => all.find((m) => m.src.includes(part));
   // shape: the picture's proportions, so its space is held before it loads
-  const pic = (part, title, span, shape) => w95Window({ title, span, shape, body: mediaImage(get(part), "") });
+  const pic = (part, title, shape) => w95Window({ title, shape, body: mediaImage(get(part), "") });
   const icon = (act, img, label) => `<button type="button" class="w95-icon" data-act="${act}"><img src="${W95}${img}.png" alt="" width="40" height="40" draggable="false" /><span>${label}</span></button>`;
   const row = (dt, dd) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`;
 
@@ -91,19 +109,21 @@ function win95Markup(p, { vars, count, next }) {
         </div>
 
         ${w95Window({ title: "Case study.avi", body: mediaVideoFile(get("xlong-final.mp4")) })}
-        ${w95Window({ title: "Gary’s ad.avi", body: w95Player(get("1132862636")) })}
-        ${w95Pulse("wow", 899, 534)}
-        ${pic("seq-01", "Billboard 1.bmp", 12, "2500 / 1628")}
-        ${pic("seq-02", "Billboard 2.bmp", 6, "3 / 2")}
-        ${pic("seq-03", "Billboard 3.bmp", 6, "3 / 2")}
-        ${w95Window({ title: "Gary dancing.avi", body: w95Player(get("1132863466")) })}
-        ${w95Walk}
-        ${pic("seq-04", "sugarliquidationsale.co.nz", 12, "1920 / 1250")}
-        ${w95Window({ title: "Sugar pour.avi", body: w95Player(get("1195854720")) })}
-        ${w95Pulse("unx", 1000, 573)}
-        ${pic("merch-grid", "Merch.bmp", 12, "2800 / 1979")}
-        ${pic("support-7", "Stickers.bmp", 12, "2031 / 1536")}
-        ${pic("playing-cards", "Playing cards.bmp", 12, "2400 / 1697")}
+        <div class="w95-floor">
+          ${w95Loose("", w95Window({ title: "Gary’s ad.avi", body: w95Player(get("1132862636")) }), [0, 0, 70], [0, 0, 100])}
+          ${w95Loose("is-front", w95Pulse("wow", 899, 534), [63, -37, 38], [-3, -7, 62])}
+          ${w95Loose("", pic("seq-01", "Billboard 1.bmp", "2500 / 1628"), [28, 17, 72], [8, 3, 92])}
+          ${w95Loose("is-front", pic("seq-02", "Billboard 2.bmp", "2500 / 1628"), [0, -11, 52], [0, -8, 84])}
+          ${w95Loose("is-front", pic("seq-03", "Billboard 3.bmp", "2500 / 1666"), [43, -9, 57], [12, -8, 88])}
+          ${w95Loose("", w95Window({ title: "Gary dancing.avi", body: w95Player(get("1132863466")) }), [6, 5, 78], [0, 7, 100])}
+          ${w95Walk}
+          ${w95Loose("w95-laptop", `<img src="${get("seq-04").src}" alt="The Sugar Liquidation Sale website on an old laptop" width="1920" height="1250" loading="lazy" draggable="false" />`, [1, -5, 98], [-18, -4, 136])}
+          ${w95Loose("is-front", w95Window({ title: "Sugar pour.avi", body: w95Player(get("1195854720")) }), [13, -9, 87], [0, -13, 100])}
+          ${w95Loose("is-front", w95Pulse("unx", 1000, 573), [-1, -9, 38], [-2, -6, 66])}
+          ${w95Merch()}
+          ${w95Sticks()}
+          ${w95Loose("", pic("playing-cards", "Playing cards.bmp", "2400 / 1697"), [9, 4, 82], [0, 6, 100])}
+        </div>
 
         <section class="w95-win w95-off" style="--span:12" aria-label="Shut down">
           <div class="w95-body">
