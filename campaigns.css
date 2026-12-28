@@ -23,7 +23,7 @@
 .oc-sheet > img { position: absolute; height: auto; }
 .oc-tuna, .oc-tentacle { will-change: transform; }
 .oc-boat { transform-origin: 50% 88%; } .oc-tentacle { transform-origin: 35% 46%; } .oc-tuna { transform-origin: 0 60%; }
-.oc-hold { height: calc(var(--full) * 0.34); }
+.oc-hold { height: calc(var(--full) * 0.52); }
 .oc-scene { --fw: min(calc(var(--full) * 0.272), 27vw); --fh: calc(var(--fw) * 2.7194); --base: calc(var(--full) * 0.872); position: sticky; top: 0; height: var(--full); overflow: clip; }
 .oc-scene > img { position: absolute; height: auto; will-change: transform; }
 .oc-finger { left: 50%; top: calc(var(--base) - var(--fh)); width: var(--fw); margin-left: calc(var(--fw) / -2); }
