@@ -61,7 +61,7 @@ function w95Art(names) {
 const w95Gif = (name, width, height) => `<div class="w95-stickers w95-stickers--one" aria-hidden="true"><span class="w95-art w95-gif" style="--r:${(width / height).toFixed(3)}"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="${W95}${name}-still.png" /><source media="(max-width: 900px)" srcset="${W95}${name}-s.gif" /><source media="(max-width: 1250px)" srcset="${W95}${name}-m.gif" />
   <img src="${W95}${name}-l.gif" alt="" loading="lazy" draggable="false" /></picture></span></div>`;
-/* the three Garys carrying the pouring can, each on his own campaign starburst: they flash on and off, left to right, each one pulsing as he appears */
+/* the three Garys carrying the pouring can, each on his own campaign starburst: they flash on and off, left to right */
 const w95Walk = `<div class="w95-stickers w95-trio" aria-hidden="true">${`<div class="w95-duo"><i></i></div>`.repeat(3)}</div>`;
 
 function win95Markup(p, { vars, count, next }) {
