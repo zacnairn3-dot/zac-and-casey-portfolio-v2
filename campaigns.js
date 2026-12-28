@@ -16,7 +16,7 @@ function wwfMarkup(p, { vars, count, next }) {
   const shows = new Map(); // one entry per award show: "AXIS ’25" → 3 Bronze, Finalist
   p.awards.forEach((a) => { const [, show, won] = a.match(/^(.*’\d\d) (.*)$/); shows.set(show, [...(shows.get(show) || []), won.replace("×", "")]); });
   // the smaller pictures hang in the campaign's own gold frames; torn edges are kept for the full-width ones
-  const frames = { "02": ["gold-02", 1884, 1091], "03": ["gold-03", 2018, 1237], "04": ["gold-04", 2305, 1601], "05": ["gold-05", 2218, 1621], "06": ["gold-06", 2058, 1383] };
+  const frames = { "02": ["gold-02", 1884, 1091], "03": ["gold-03", 2018, 1237], "04": ["gold-04b", 2305, 1601], "05": ["gold-05b", 2218, 1621], "06": ["gold-06", 2058, 1383] };
   const framed = (n) => `<img class="oc-pic oc-pic--${n}" src="assets/wwf/${frames[n][0]}.webp" alt="${esc(pics[n].title)}" width="${frames[n][1]}" height="${frames[n][2]}" decoding="async" />`;
   // edge to edge, with a taller crop for phones
   const big = (n, w, h, pw, ph, alt) => `<picture class="oc-big oc-big--${n}"><source media="(max-width: 700px)" srcset="assets/wwf/big-${n}-p.webp" width="${pw}" height="${ph}" /><img src="assets/wwf/big-${n}.webp" alt="${alt}" width="${w}" height="${h}" decoding="async" /></picture>`;
@@ -51,7 +51,7 @@ function wwfMarkup(p, { vars, count, next }) {
         ${big("beehive-g", 2500, 1601, 1400, 1890, pics["01"].title)}
         <div class="oc-pair oc-pair--screens">${framed("02")}${framed("03")}</div>
         <div class="oc-run">
-          ${big("stink-l", 2880, 1559, 1400, 1438, "Kick up a stink, on a building in central Wellington")}
+          ${big("stink-m", 2880, 1559, 1400, 1438, "Kick up a stink, on a building in central Wellington")}
         </div>
         <div class="oc-pair oc-pair--one oc-pair--left">${framed("04")}</div>
         <div class="oc-pair oc-pair--one">${framed("06")}</div>
@@ -87,10 +87,10 @@ function initCampaigns(root) {
   const move = (now) => {
     queued = 0;
     const y = still ? 0 : root.scrollTop, h = root.clientHeight, dt = now - last > 100 ? 16 : Math.max(1, now - last); last = now;
-    glide += (y - glide) * (1 - Math.exp(-dt / 70)); // evens out the steps of a mouse wheel
-    sway += (y - sway) * (1 - Math.exp(-dt / 260)); // the water takes a moment longer to settle
+    glide += (y - glide) * (1 - Math.exp(-dt / 130)); // evens out the steps of a mouse wheel
+    sway += (y - sway) * (1 - Math.exp(-dt / 360)); // the water takes a moment longer to settle
     if (Math.abs(y - glide) < 0.2) glide = y;
-    const on = Math.max(0, Math.min(1, (glide - start) / hold)), swell = (late) => still ? 0 : Math.sin(sway / full * 8 - late); // on: 0 when the sea takes hold, 1 when it lets go
+    const on = Math.max(0, Math.min(1, (glide - start) / hold)), swell = (late) => still ? 0 : Math.sin(sway / full * 5.5 - late); // on: 0 when the sea takes hold, 1 when it lets go
     sheet.style.transform = `translate3d(0,${(far * (1 - on) / full * 100).toFixed(3)}%,0)`; // shares of their own height, which every browser agrees on when the page is enlarged
     sky.style.transform = `translate3d(0,${(-far * on / full * 50).toFixed(3)}%,0)`;
     waves.forEach((w, n) => {
