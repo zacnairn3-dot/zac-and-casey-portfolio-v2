@@ -36,9 +36,11 @@
 .pad .note--film .note-film .video.video { box-shadow: 0 0 0 1px rgb(17 17 17 / 0.28); } /* a fine line round the film, before and during play */
 
 .note--art { padding: 0; }
+.note--art svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.note--art text { font-family: "Figtree", var(--font); font-weight: 500; fill: #111; text-anchor: middle; } /* live type, so it is sharp at every size */
 .note--art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; }
 
-@media (max-height: 560px) { .note--art img { top: 44px; height: calc(100% - 44px); } } /* sideways phones: clear of the top bar */
+@media (max-height: 560px) { .note--art img, .note--art svg { top: 44px; height: calc(100% - 44px); } } /* sideways phones: clear of the top bar */
 
 .note--line a { padding: 12px; }
 .note--line a:hover, .note--line a:focus-visible { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1.5px; outline: none; }
