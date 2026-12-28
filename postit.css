@@ -33,6 +33,7 @@
 .note--film { place-items: center; }
 .note-film { width: min(100%, calc((var(--h) - 2 * clamp(56px, 11svh, 104px)) * 16 / 9)); }
 .note-film .video, .note-film .video > video:not(:fullscreen) { background: none; box-shadow: none; } /* no black hairline round the film */
+.pad .note--film .note-film .video.video { box-shadow: 0 0 0 1px rgb(17 17 17 / 0.28); } /* a fine line round the film, before and during play */
 
 .note--art { padding: 0; }
 .note--art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; }
