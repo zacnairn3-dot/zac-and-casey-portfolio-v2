@@ -1017,7 +1017,7 @@ function openProject(id) {
   document.body.classList.toggle("is-awards", id === "awards");
   // a still sheet behind the page, matching its top edge above and its bottom edge below, so bouncing past either end never shows a bar of another colour
   const panel = stage.querySelector(".stage-panel");
-  const [above, below = above] = [].concat(skins[id]?.backing || getComputedStyle(panel).backgroundColor);
+  const [above, below = above] = [].concat(skins[id]?.backing || panel.style.getPropertyValue("--bg") || getComputedStyle(panel).backgroundColor);
   stageBack.style.setProperty("--above", above);
   stageBack.style.setProperty("--below", below);
   stageBack.dataset.page = id;
