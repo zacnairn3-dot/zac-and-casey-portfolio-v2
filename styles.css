@@ -786,3 +786,39 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 @media (max-height: 500px) {
   .home { min-height: 600px; }
 }
+
+/* Post-it screens: wide, pair, wide. The mockups lead, the results sit quietly below */
+[data-project="post-it"] .case-media { row-gap: clamp(36px, 3.6vw, 60px); }
+[data-project="post-it"][data-layout="notes"] .case-media .video[data-video] { box-shadow: none; }
+[data-project="post-it"] .screen { grid-column: 1 / -1; max-width: none; }
+[data-project="post-it"] .screen--left, [data-project="post-it"] .screen--right { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }
+[data-project="post-it"] .screen--left { grid-column: 1 / span 7; }
+[data-project="post-it"] .screen--right { grid-column: 8 / -1; }
+.screen .media-frame { background: none; }
+.screen--wide .media-frame { aspect-ratio: 1800 / 1012; }
+.screen--left .media-frame { aspect-ratio: 1400 / 1120; }
+.screen--right .media-frame img { position: absolute; inset: 0; }
+/* one caption, sized by its own width: number | words, logos always in the words column */
+.media-unit.screen figcaption { margin-top: 14px; font: 400 15px/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--fg); container-type: inline-size; }
+.media-unit.screen figcaption::before { content: none; }
+.screen-cap { display: grid; grid-template-columns: 4em minmax(0, 1fr); column-gap: 12px; row-gap: 10px; align-items: start; }
+.screen-cap b { font-weight: 600; }
+.screen-text { max-width: 44ch; text-wrap: balance; }
+.screen-logos { --h: 12px; grid-column: 2; display: flex; align-items: center; gap: calc(var(--h) * 1.35); height: 21px; }
+.screen-logo { flex: none; height: var(--h); width: calc(var(--h) * var(--ratio)); background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.screen-cap--inline { display: flex; column-gap: 8px; }
+@container (min-width: 760px) {
+  .screen-cap:not(.screen-cap--inline) { grid-template-columns: 4em minmax(0, 1fr) auto; }
+  .screen-cap:not(.screen-cap--inline) .screen-logos { --h: 15px; grid-column: 3; }
+}
+/* smallest phones: keep the three news logos inside the page margin */
+@container (max-width: 310px) { .screen-logos { --h: 10.5px; } }
+/* side by side, the pair always share the stacked caption */
+@media (min-width: 901px) {
+  .screen--left .screen-cap:not(.screen-cap--inline), .screen--right .screen-cap:not(.screen-cap--inline) { grid-template-columns: 4em minmax(0, 1fr); }
+  .screen--left .screen-cap:not(.screen-cap--inline) .screen-logos, .screen--right .screen-cap:not(.screen-cap--inline) .screen-logos { --h: 12px; grid-column: 2; }
+}
+@media (max-width: 900px) {
+  [data-project="post-it"] .screen--left, [data-project="post-it"] .screen--right { grid-column: 1 / -1; display: flex; }
+  .screen--right .media-frame { aspect-ratio: 984 / 1120; }
+}
