@@ -61,3 +61,15 @@
 .track.is-playing .track-play {
   padding-left: 0;
 }
+
+/* the still sits over the player until the film is moving, then cuts away cleanly */
+.video-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.video.is-playing .video-cover { opacity: 0; }
+.video.is-loaded .video-poster { transition: none; }
+.video:not(.is-loaded) > :is(iframe, video) { opacity: 0; }
+
+/* clicked, film about to start: the button bows out, and only comes back as "Loading" if the wait is noticeable */
+.video.is-starting { cursor: default; }
+.video.is-starting .video-play span { opacity: 0; transition: opacity 0.2s; }
+.video.is-starting.is-waiting .video-play span { opacity: 1; font-size: 0; gap: 0; }
+.video.is-starting.is-waiting .video-play span::after { content: "Loading"; font-size: clamp(13px, 1.1vw, 17px); }
