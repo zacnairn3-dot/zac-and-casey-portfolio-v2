@@ -108,10 +108,13 @@
 .stage-panel .case-next :is(button, a) { rotate: none !important; white-space: nowrap; }
 .stage-panel:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl) .case-next a { font: var(--bar); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); margin: -12px 0; padding: 12px 0; }
 .stage-panel[data-project="abc-know-your-local"] .case-next :is(button, a) { color: var(--fg); }
-.stage-panel .case-next .next-amp { color: inherit !important; }
+/* the footer "&" matches the top bar's, or a deeper shade where that would be hard to see */
+.stage-panel.ky.ky .case-next .next-amp { color: #c06a2c !important; }
+.stage-panel[data-layout="awards"] .case-next .next-amp { color: #f2b21b; }
+.stage-panel.w95 .w95-btn .next-amp { color: #8e3cc7; }
 .stage-panel.hr .case-next { align-items: center; }
 .stage-panel.hr .case-next a { --h: 18px; margin: -12px 0; padding: 12px 0; }
-.stage-panel.hr .case-next button .hr-amp { fill: currentColor; }
+.stage-panel.hr .case-next button .hr-amp { fill: #fff; }
 .stage-panel[data-layout="awards"] .case-next button { font: 800 17px/24px var(--font); letter-spacing: -0.02em; }
 
 /* ---- phones: no flash and no box when something is tapped. Computers keep the keyboard outline ---- */

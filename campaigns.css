@@ -319,6 +319,14 @@
 .stage-panel.ky :is(.case-mark, .case-count, .case-pill) { color: #fff6e0; font-weight: 600; }
 .stage-panel.ky :is(.case-mark .case-amp, .case-pill span) { color: #e0a468 !important; }
 .ky-bleed, .ky-wide { display: block; width: 100%; height: auto; }
+/* phones and tablets: the names sit on cream above the photo, so the strip behind the clock is cream from top to bottom */
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  .stage-panel.ky { padding-top: 58px; }
+  .stage-panel.ky::before { content: none; }
+  .stage-panel.ky :is(.case-mark, .case-count, .case-pill) { color: var(--fg); }
+  .stage-panel.ky :is(.case-mark .case-amp, .case-pill span) { color: #c06a2c !important; }
+}
+@media (max-width: 700px) { .ky-bleed { aspect-ratio: 1290 / 770; object-fit: cover; object-position: 50% 100%; } } /* less empty curtain, now the names have moved off it */
 .ky-wide { width: calc(100% - 2 * var(--pad)); margin: 0 var(--pad); }
 .ky-line { padding: clamp(32px, 3.6vw, 68px) var(--pad) 0; }
 .ky-line p:first-child { max-width: 27em; font: 500 clamp(20px, 1.95vw, 36px)/1.36 var(--font); letter-spacing: 0; text-wrap: pretty; }
