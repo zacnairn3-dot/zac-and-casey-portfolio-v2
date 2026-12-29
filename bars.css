@@ -1,0 +1,55 @@
+/* =============================================================
+   BARS — the top bar and the foot of every project.
+   Quiet projects: plain words, set in the project's own typeface. No shape, no fill.
+   The two loud ones (Hard Rated, X by Long White) keep a button cut from their campaign.
+   On the quiet ones Zac&Casey is set to match; its "&" keeps the project's colour.
+   ============================================================= */
+
+/* ---- plain words ---- */
+[data-project="abc-know-your-local"], [data-project="realestate"] { --amp: var(--fg); }
+.ng { --amp: #e2333f; } .oc { --amp: #e9811a; } .oc .case-next { --amp: #f6a24a; } .pad { --amp: #168079; }
+[data-project="abc-know-your-local"], [data-project="realestate"] { --bar: 700 16px/20px var(--font); --bar-next: 700 clamp(20px, 2.3vw, 36px)/1.1 var(--font); --bar-ls: -0.015em; }
+.ng { --bar: 800 17px/20px var(--font); --bar-w: 75%; --bar-next: 800 clamp(22px, 2.6vw, 40px)/1.1 var(--font); --bar-ls: -0.01em; }
+.oc { --bar: 400 19px/20px "IM Fell English", Georgia, serif; --bar-next: 400 clamp(23px, 2.6vw, 42px)/1.1 "IM Fell English", Georgia, serif; --bar-ls: 0; }
+.pad { --bar: 500 16px/20px "Figtree", var(--font); --bar-ls: -0.005em; }
+
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .pad) :is(.case-pill, .case-next button) {
+  display: inline-block; margin: -12px 0; padding: 12px 0; border: 0; border-radius: 0; box-shadow: none; background: none; color: inherit;
+  font: var(--bar); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); text-transform: none; white-space: nowrap; transition: none;
+}
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .pad) :is(.case-pill, .case-next button, .case-next a):is(:hover, :focus-visible) {
+  transform: none; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+}
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .pad) :is(.case-pill, .case-next button):focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .pad) :is(.case-pill span, .case-next .next-amp, .case-mark .case-amp) { color: var(--amp) !important; } /* the "&" is always the project's own colour, in all three places */
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .pad) .case-count { font: var(--bar); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); color: inherit; opacity: 0.75; }
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .pad) .case-bar-end { align-items: baseline; margin-top: 0; }
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .pad) .case-next { align-items: baseline; }
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc) .case-next a { font: var(--bar-next); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); text-transform: none; }
+
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .pad) .case-mark { font: var(--bar); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); text-transform: none; }
+.stage-panel.oc .case-next button { color: #fff; }
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .pad) .case-top { align-items: baseline; }
+[data-project="abc-know-your-local"] :is(.case-pill, .case-next button), [data-project="realestate"] :is(.case-pill, .case-next button) { color: #0b0b0b; } /* same black as Zac&Casey, so the "&" can stand out */
+
+/* ---- the two loud ones ---- */
+/* X by Long White: a grey Windows button. It presses in */
+.stage-panel.w95 .case-pill { border-radius: 0; background: var(--face); color: #000; box-shadow: var(--up); transition: none; }
+.stage-panel.w95 .case-pill span { color: var(--purple); }
+.stage-panel.w95 .case-pill:hover, .stage-panel.w95 .case-pill:focus-visible { transform: none; }
+.stage-panel.w95 .case-pill:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+.stage-panel.w95 .case-pill:active { box-shadow: var(--down); }
+
+/* Hard Rated: the wonky black panel from the logo, top and bottom */
+.stage-panel.hr :is(.case-pill, .case-next button) {
+  display: inline-flex; align-items: center; padding: 9px 17px; border-radius: 0; clip-path: polygon(0 7%, 99% 0, 100% 95%, 2.5% 100%); background: #111; color: #fff;
+  font-family: var(--mono); font-size: 12px; line-height: 14px; letter-spacing: 0.08em; font-weight: 600; transition: transform 0.3s var(--ease);
+}
+.stage-panel.hr :is(.case-pill span, .case-next .next-amp) { color: var(--bg); }
+.stage-panel.hr .case-next button:is(:hover, :focus-visible) { transform: translateY(-1px) scale(1.04); text-decoration: none; }
+.stage-panel.hr :is(.case-pill, .case-next button):focus-visible { outline: 2px solid var(--bg); outline-offset: -5px; }
+@media (max-width: 560px) { .stage-panel.hr .case-pill { padding: 7px 13px; font-size: 11px; } }
+
+/* ---- the two plain pages: same step down to the pictures and to the foot as everyone else ---- */
+:is([data-project="abc-know-your-local"], [data-project="realestate"]) .case-media { margin-top: clamp(28px, 3.6vw, 64px); }
+:is([data-project="abc-know-your-local"], [data-project="realestate"]) .case-next { margin-top: clamp(36px, 4.6vw, 84px); }
