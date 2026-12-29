@@ -1,12 +1,14 @@
 /* =============================================================
    Project pages built around one idea (styles in campaigns.css):
    wwfMarkup         the pictures rise out of a torn paper ocean
+   noUglyMarkup      the work, and the bacteria enormous
    initCampaigns() sets the moving parts going and returns its own clean-up.
    ============================================================= */
 const campaignNext = (next) => `<div class="case-next">
         <button type="button" data-close aria-label="Back to the home page">Back<span class="next-amp">&amp;</span>Home</button>
         <a href="#${next.id}" data-go="${next.id}">Next: ${esc(next.client)} →</a>
       </div>`;
+const awardsLine = (p) => p.awards.map((a) => `<span>${esc(a)}</span>`).join(" ");
 
 /* ---------- WWF: the finger rises out of a torn paper sea, then the work comes up over the water ----------
    The words scroll away first. The sea holds still behind them until the whole finger is out. */
@@ -114,14 +116,48 @@ function wwfMarkup(p, { vars, count, next }) {
           ${mailHeap()}
           <img class="oc-pic oc-pic--stink" src="assets/wwf/loose-stink.webp" alt="Kick up a stink, on a building in central Wellington" width="2300" height="1617" decoding="async" />
           ${framed("04")}${framed("06")}${framed("05")}
-          ${big("our-h", 2500, 1550, 1375, 1550, "Our Government is acting fishy, on a wall beside Parliament")}
+          ${big("our-i", 2500, 1550, 1375, 1550, "Our Government is acting fishy, on a wall beside Parliament")}
         </div>
         ${campaignNext(next)}
       </div>
     </section>`;
 }
 
+/* ---------- No Ugly Gut: a clean white bench, and the dishes are the only colour ---------- */
+function noUglyMarkup(p, { vars, count, next }) {
+  const [film, cover, street, press] = p.media; // the dark award board stays off this page: its pictures are here at full size instead
+  const pic = (m, cls, h) => `<img class="${cls}" src="${m.src}" alt="${esc(m.title)}" width="1800" height="${h}" loading="lazy" />`;
+  const dish = (n, w, h, alt, cls = "") => `<img class="${cls}" src="assets/nougly/${n}.webp" alt="${alt}" width="${w}" height="${h}" decoding="async" />`;
+  return `
+    <section class="case panel stage-panel ng" data-project="${p.id}" data-layout="dishes" style="${vars}">
+      ${caseBar(count)}
+      <header class="ng-head">
+        ${dish("whole-red", 2600, 2532, "A petri dish of red, pink and blue bacteria", "ng-hero")}
+        <div><h2>${esc(p.title)}</h2><p>${noWidow(p.line)}</p></div>
+      </header>
+      <div class="ng-wide">${mediaEmbed(film)}</div>
+      ${pic(cover, "ng-wide", 1013)}
+      ${dish("close-swirl", 3200, 1800, "Close-up of blue bacteria grown in a swirl", "ng-bleed")}
+      ${pic(street, "ng-wide", 1273)}
+      <div class="ng-three">
+        ${dish("close-pink", 1600, 2000, "Close-up of pink bacteria")}
+        ${dish("close-yellow", 1600, 2000, "Close-up of yellow bacteria")}
+        ${dish("close-blue", 1600, 2000, "Close-up of blue bacteria")}
+      </div>
+      ${dish("scraping", 1002, 1100, "Hands scraping bacteria across a petri dish with a blue stick", "ng-hands")}
+      <div class="ng-two">
+        ${dish("taped-red-clean", 1600, 2234, "Three red dishes on a light table, marked out with black tape")}
+        ${pic(press, "ng-press", 2622)}
+      </div>
+      ${dish("street-three-12", 3000, 2000, "Three No Ugly Gut posters in black frames on a sunny New Zealand street", "ng-wide")}
+      <picture><source media="(max-width: 700px)" srcset="assets/nougly/taped-blue.webp" width="2000" height="3000" />${dish("taped-blue-wide", 2880, 1920, "Three blue dishes on a light table, marked out with black tape", "ng-table")}</picture>
+      <footer class="ng-end">${dish("close-edge-2", 3200, 1999, "Close-up of the edge of a dish, with purple and blue bacteria")}<p>${awardsLine(p)}</p></footer>
+      ${campaignNext(next)}
+    </section>`;
+}
+
 /* ---------- moving parts ---------- */
+const SKY = 100 / 2.6; // the sky is 2.6 scenes tall
 function initCampaigns(root) {
   // WWF: the finger rises, the waves slide past each other, and each picture lifts and straightens. Only ever moves with the scroll.
   const rise = root.querySelector(".oc-rise");
@@ -130,9 +166,11 @@ function initCampaigns(root) {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   page.querySelectorAll("img").forEach((i) => i.decode?.().catch(() => {})); // get the pictures ready before they're needed
   const scene = get(".oc-scene"), sheet = get(".oc-sheet"), sky = get(".oc-sky"), words = get(".oc-head"), afloat = [["boat", 2.4, 0, 2.5], ["tuna", 1.8, 1.9, 1.5], ["tentacle", 2, 3.4, 0]].map(([k, ...how]) => [get(`.oc-${k}`), ...how]);
+  const line = !still && window.ScrollTimeline ? new ScrollTimeline({ source: root, axis: "block" }) : null, runs = [];
   let full = 1, far = 0, start = 0, hold = 1, tiles = [], queued = 0, last = 0, glide = root.scrollTop, sway = glide;
   // the words, the finger, the fish and the tentacle are one sheet, held on a sea that stays put. Everything is measured once, so scrolling only slides it
   const measure = () => {
+    runs.splice(0).forEach((a) => a.cancel());
     const box = words.getBoundingClientRect(), end = (get(".oc-awards").getBoundingClientRect().bottom - box.top) / Math.max(1, box.height) * words.offsetHeight; // where the awards finish
     full = Math.max(1, scene.offsetHeight);
     far = Math.max(0, Math.min(end + full * 0.07, full * 0.775) - get(".oc-finger").offsetTop); // how far the finger has to come
@@ -140,16 +178,37 @@ function initCampaigns(root) {
     hold = Math.max(1, get(".oc-hold").getBoundingClientRect().height);
     tiles = waves.map((w) => w.offsetHeight * 2400 / 760); // one length of the printed sea, which joins itself end to end
     words.style.transform = `translate3d(0,${(-far / Math.max(1, words.offsetHeight) * 100).toFixed(3)}%,0)`; // the words sit just above the finger
+    if (line) tie();
+  };
+  // newer browsers: hand every movement to the browser as a track along the scroll, so it can never lag behind or stutter
+  const tie = () => {
+    const h = root.clientHeight, end = Math.max(1, root.scrollHeight - h), top = root.getBoundingClientRect().top - root.scrollTop;
+    const track = (e, stops, pose) => runs.push(e.animate([...new Set([0, ...stops, end].map((y) => Math.max(0, Math.min(end, y))))].sort((a, b) => a - b).map((y) => ({ offset: y / end, ...pose(y) })), { timeline: line, fill: "both" }));
+    const at = (y) => Math.max(0, Math.min(1, (y - start) / hold)), swell = (y, late) => Math.sin(y / full * 5.5 - late);
+    const beats = Array.from({ length: 24 }, (_, n) => n * full * 0.095); // enough points to draw the swell, for as long as the scene is in view
+    track(sheet, [start, start + hold], (y) => ({ transform: `translate3d(0,${(far * (1 - at(y)) / full * 100).toFixed(3)}%,0)` }));
+    track(sky, [start, start + hold], (y) => ({ transform: `translate3d(0,${(-far * at(y) / full * SKY).toFixed(3)}%,0)` }));
+    waves.forEach((w, n) => {
+      const slide = Math.max(-1, Math.min(1, end * w.dataset.drift / tiles[n])) * tiles[n], from = slide > 0 ? -slide : 0, heaves = scene.contains(w);
+      track(w, heaves ? beats : [], (y) => ({ transform: `translate3d(${(from + slide * y / end).toFixed(2)}px,${heaves ? (swell(y, n * 1.1) * full * 0.003).toFixed(2) : 0}px,0)` }));
+    });
+    afloat.forEach(([e, turn, late, bob]) => track(e, beats, (y) => ({ transform: `translate3d(0,${(swell(y, late) * bob).toFixed(2)}%,0) rotate(${(swell(y, late + 1.2) * turn).toFixed(2)}deg)` })));
+    pics.map((p) => [p, p.getBoundingClientRect()]).forEach(([p, r]) => {
+      const from = r.top - top - h, run = Math.max(1, Math.min(r.height * 1.1, h)), more = (y) => (1 - Math.max(0, Math.min(1, (y - from) / run))) ** 2, stops = [0, 1, 2, 3, 4, 5, 6].map((k) => from + run * k / 6);
+      if (p.matches(".oc-heap")) p.querySelectorAll(".ml").forEach((m) => { const n = +getComputedStyle(m).getPropertyValue("--n") + 1; track(m, stops, (y) => ({ translate: `0 ${(more(y) * n * full * 0.05).toFixed(2)}px` })); });
+      else if (p.matches(".oc-pic")) { const tilt = parseFloat(getComputedStyle(p).getPropertyValue("--tilt")) || 0; track(p, stops, (y) => ({ translate: `0 ${(more(y) * full * 0.045).toFixed(2)}px`, rotate: `${(tilt * (1 + more(y) * 1.2)).toFixed(3)}deg` })); }
+      else track(p, stops, (y) => ({ translate: `0 ${(more(y) * full * 0.04).toFixed(2)}px` }));
+    });
   };
   const move = (now) => {
     queued = 0;
-    const y = still ? 0 : root.scrollTop, h = root.clientHeight, dt = now - last > 100 ? 16 : Math.max(1, now - last); last = now;
+    const y = still ? 0 : Math.max(0, root.scrollTop), h = root.clientHeight, dt = now - last > 100 ? 16 : Math.max(1, now - last); last = now;
     glide += (y - glide) * (1 - Math.exp(-dt / 130)); // evens out the steps of a mouse wheel
     sway += (y - sway) * (1 - Math.exp(-dt / 360)); // the water takes a moment longer to settle
     if (Math.abs(y - glide) < 0.2) glide = y;
     const on = Math.max(0, Math.min(1, (glide - start) / hold)), swell = (late) => still ? 0 : Math.sin(sway / full * 5.5 - late); // on: 0 when the sea takes hold, 1 when it lets go
     sheet.style.transform = `translate3d(0,${(far * (1 - on) / full * 100).toFixed(3)}%,0)`; // shares of their own height, which every browser agrees on when the page is enlarged
-    sky.style.transform = `translate3d(0,${(-far * on / full * 50).toFixed(3)}%,0)`;
+    sky.style.transform = `translate3d(0,${(-far * on / full * SKY).toFixed(3)}%,0)`;
     waves.forEach((w, n) => {
       const bob = scene.contains(w) ? swell(n * 1.1) * full * 0.003 : 0; // the sea heaves a little, each row after the last
       w.style.transform = `translate3d(${((glide * w.dataset.drift) % tiles[n] + tiles[n]) % tiles[n] - tiles[n]}px,${bob}px,0)`;
@@ -163,11 +222,13 @@ function initCampaigns(root) {
       p.style.setProperty("--more", ((1 - on) * (1 - on)).toFixed(3));
     });
   };
-  const queue = () => { queued ||= requestAnimationFrame(move); };
+  const queue = () => { if (line) return; queued ||= requestAnimationFrame(move); };
   root.addEventListener("scroll", queue, { passive: true });
   const fit = () => { measure(); queue(); };
   addEventListener("resize", fit);
-  measure(); move(performance.now());
+  measure(); if (!line) move(performance.now());
   document.fonts?.ready.then(fit); // once the real lettering is in, the gap can change
-  return () => { root.removeEventListener("scroll", queue); removeEventListener("resize", fit); cancelAnimationFrame(queued); };
+  const grown = line && new ResizeObserver(() => { cancelAnimationFrame(queued); queued = requestAnimationFrame(measure); });
+  grown?.observe(page);
+  return () => { grown?.disconnect(); runs.forEach((a) => a.cancel()); root.removeEventListener("scroll", queue); removeEventListener("resize", fit); cancelAnimationFrame(queued); };
 }
