@@ -10,7 +10,7 @@
    ============================================================= */
 const campaignNext = (next) => `<div class="case-next">
         <button type="button" data-close aria-label="Back to the home page">Back<span class="next-amp">&amp;</span>Home</button>
-        <a href="#${next.id}" data-go="${next.id}">Next: ${esc(next.client)} →</a>
+        <a href="#${next.id}" data-go="${next.id}" aria-label="Next: ${esc(next.client)}">${esc(next.short || next.client)} →</a>
       </div>`;
 const awardsLine = (p) => p.awards.map((a) => `<span>${esc(a)}</span>`).join(" ");
 
@@ -304,7 +304,7 @@ function abcMarkup(p, { vars, count, next }) {
       ${p.film ? `<div class="ky-wide">${mediaEmbed(p.film)}</div>` : ""}
       <div class="ky-dial">
         <div class="ky-band" data-sideways tabindex="0" role="group" aria-label="All the locals, in order of frequency. Use the left and right arrow keys">
-          ${LOCALS.map(([n, f, t]) => `<button class="ky-local" type="button" tabindex="-1" data-f="${f}" data-t="${t}" aria-label="${f}, ${t}"><img src="assets/abc/dial-${n.padStart(2, "0")}.webp" alt="" draggable="false" decoding="async" /></button>`).join("")}
+          ${LOCALS.map(([n, f, t]) => `<button class="ky-local" type="button" tabindex="-1" data-f="${f}" data-t="${t}" aria-label="${f}, ${t}"><img src="assets/abc/dial-${n.padStart(2, "0")}-2.webp" alt="" loading="lazy" draggable="false" decoding="async" /></button>`).join("")}
         </div>
         <i class="ky-ticks" aria-hidden="true"></i>
         <p class="ky-now" aria-live="polite"><b></b><span></span></p>
@@ -313,7 +313,7 @@ function abcMarkup(p, { vars, count, next }) {
       <div class="ky-plates">${plates.items.map((m) => pic(m, 1600, 2000)).join("")}</div>
       ${pic(bullocks, 2400, 1200, "ky-bleed")}
       <div class="ky-drawn">${silverton.items.filter((m) => m.src.includes("drawn")).map((m) => pic(m, 1720, 1007)).join("")}</div>
-      <div class="ky-loose">${LOOSE.map(([k, t, w]) => pic({ src: `assets/abc/print-${k}-2.webp`, title: `The ${t} badge, printed` }, w, 820, `is-${k}`)).join("")}</div>
+      <div class="ky-loose">${LOOSE.map(([k, t, w]) => pic({ src: `assets/abc/print-${k}-3.webp`, title: `The ${t} badge, printed` }, w, 820, `is-${k}`)).join("")}</div>
       ${campaignNext(next)}
     </section>`;
 }

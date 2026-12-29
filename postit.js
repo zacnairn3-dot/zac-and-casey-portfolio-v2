@@ -20,7 +20,7 @@ function postitPage(p) {
         <div><dt>Awards</dt>${p.awards.map((a) => `<dd>${esc(a)}</dd>`).join("")}</div></dl>`),
     note("orange", "film", `<div class="note-film">${mediaVideoFile(film)}</div>`),
     ...screens.map((s, i) => note(art[i], "art", `<img src="${s.src}" alt="${esc(s.title)}" decoding="async" draggable="false" />${line(s.words)}`)),
-    note("blush", "line", `<a href="#${next.id}" data-go="${next.id}">Next: ${esc(next.client)} →</a>`) // closes as quietly as it opened
+    note("blush", "line", `<a href="#${next.id}" data-go="${next.id}" aria-label="Next: ${esc(next.client)}">${esc(next.short || next.client)} →</a>`) // closes as quietly as it opened
   ];
   return `
     <section class="case panel stage-panel pad-page" data-project="${p.id}" data-layout="pad" style="--bg:${reduceMotion ? PAD.yellow : PAD.teal};--fg:#111;--accent:#111;--tone:${tones[p.id]};--sheet:${reduceMotion ? PAD.yellow : PAD.teal};--notes:${notes.length}" data-pad>

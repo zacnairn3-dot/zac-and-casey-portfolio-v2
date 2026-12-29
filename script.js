@@ -695,16 +695,19 @@ const PIXEL_STEPS = [5, 10, 20, 40, 80, 0]; // 0 = full resolution
 function drawPixelated(ctx, img, cw, ch, blocks) {
   const iw = img.naturalWidth, ih = img.naturalHeight;
   if (!iw || !ih) return;
-  const r = Math.max(cw / iw, ch / ih), sw = cw / r, sh = ch / r;
-  const sx = (iw - sw) / 2, sy = (ih - sh) / 2;
+  // lay the whole picture over the canvas exactly as the page shows it (cover or contain, same position).
+  // Never cut a piece out of the file: with several sizes per picture the browser's idea of its size isn't the file's
+  const cs = getComputedStyle(img), r = (cs.objectFit === "contain" ? Math.min : Math.max)(cw / iw, ch / ih);
+  const [px, py] = cs.objectPosition.split(" ").map((v) => v.endsWith("%") ? parseFloat(v) / 100 : 0.5);
+  const dw = iw * r, dh = ih * r, dx = (cw - dw) * px, dy = (ch - dh) * py;
   ctx.clearRect(0, 0, cw, ch);
-  if (!blocks) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch); return; }
-  const bw = Math.max(2, Math.round(blocks)), bh = Math.max(2, Math.round(blocks * ch / cw));
+  if (!blocks) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(img, dx, dy, dw, dh); return; }
+  const bw = Math.max(2, Math.round(blocks)), bh = Math.max(2, Math.round(blocks * ch / cw)), kx = bw / cw, ky = bh / ch;
   const tmp = drawPixelated.tmp || (drawPixelated.tmp = document.createElement("canvas"));
   tmp.width = bw; tmp.height = bh;
   const t = tmp.getContext("2d");
-  t.imageSmoothingEnabled = true;
-  t.drawImage(img, sx, sy, sw, sh, 0, 0, bw, bh);
+  t.imageSmoothingEnabled = true; t.imageSmoothingQuality = "high";
+  t.drawImage(img, dx * kx, dy * ky, dw * kx, dh * ky);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(tmp, 0, 0, bw, bh, 0, 0, cw, ch);
 }
@@ -747,12 +750,13 @@ function pixelIn(img) {
   const box = img.parentElement;
   if (!box) return;
   const go = () => {
-    const r = box.getBoundingClientRect();
-    const w = Math.round(r.width), h = Math.round(r.height);
+    const w = img.offsetWidth, h = img.offsetHeight; // the picture's own size, before any tilt or movement
     if (!w || !h || !box.isConnected) return;
     const veil = document.createElement("canvas");
     veil.className = "pixel-veil";
     veil.width = w; veil.height = h;
+    const cs = getComputedStyle(img); // sit exactly on the picture, at its angle
+    Object.assign(veil.style, { inset: "auto", left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${w}px`, height: `${h}px`, transform: cs.transform, rotate: cs.rotate, scale: cs.scale, translate: cs.translate, transformOrigin: cs.transformOrigin, borderRadius: cs.borderRadius });
     box.appendChild(veil);
     resolveCanvas(veil, img, 90 + Math.random() * 70, () => {
       veil.classList.add("is-done");
@@ -922,7 +926,7 @@ function caseMarkup(p) {
       <div class="case-media">${renderMedia(p, s)}</div>
       <div class="case-next">
         <button type="button" data-close aria-label="Back to the home page">Back<span class="next-amp">&amp;</span>Home</button>
-        <a href="#${next.id}" data-go="${next.id}">Next: ${esc(next.client)} →</a>
+        <a href="#${next.id}" data-go="${next.id}" aria-label="Next: ${esc(next.client)}">${esc(next.short || next.client)} →</a>
       </div>
     </section>`;
 }
