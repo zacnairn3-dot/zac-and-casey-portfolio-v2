@@ -1000,6 +1000,15 @@ function releaseStage() {
   stage.querySelectorAll("iframe").forEach((f) => f.remove());
 }
 
+// nothing is shown in a stand-in font: true once every font the page needs is here, or a promise of it (never more than 1.5s)
+function fontsReady() {
+  if (!document.fonts) return true;
+  stage.offsetHeight; // laying the page out is what makes the browser ask for its fonts
+  if (document.fonts.status === "loaded") return true;
+  return Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+}
+let straightIn = false; // arriving on a link to a project
+
 const setHud = (text) => { if (hudLabel) hudLabel.textContent = text; };
 
 function openProject(id) {
@@ -1018,20 +1027,23 @@ function openProject(id) {
   const panel = stage.querySelector(".stage-panel");
   const [above, below = above] = [].concat(skins[id]?.backing || panel.style.getPropertyValue("--bg") || getComputedStyle(panel).backgroundColor);
   stageBack.style.setProperty("--above", above);
-  stageBack.style.setProperty("--below", below);
+  stageBack.style.setProperty("--below", above); // one flat colour while it opens
+  stageBack.dataset.ends = `${above}|${below}`;
   stageBack.dataset.page = id;
   stage.scrollTop = 0;
   home?.classList.add("is-opening");
   home?.querySelectorAll(".word").forEach((w) => w.classList.toggle("is-chosen", w.dataset.id === id));
+  document.body.classList.remove("stage-closing");
   const show = () => {
     if (token !== openToken || openId !== id) return;
+    stage.classList.remove("is-waiting");
     stage.inert = false;
     stage.classList.add("is-open");
     stageBack.classList.add("is-open");
     stage.setAttribute("aria-hidden", "false");
     document.body.classList.add("stage-open");
     // same for the page behind it, once the fade has finished (the home page needs it black until then)
-    setTimeout(() => { if (token === openToken && openId === id) document.body.style.backgroundColor = above; }, 560);
+    setTimeout(() => { if (token === openToken && openId === id) { document.body.style.backgroundColor = above; stageBack.style.setProperty("--below", below); document.documentElement.classList.remove("straight-in"); } }, 600);
     // no page scrolls sideways, so a sideways swipe never drags the page off its background
     const level = (e) => { if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); };
     stage.addEventListener("wheel", level, { passive: false });
@@ -1041,8 +1053,11 @@ function openProject(id) {
     stage.focus({ preventScroll: true });
     setHomeInert(true);
   };
-  if (reduceMotion || wasOpen) show();
-  else setTimeout(show, 460); // let the sentence break apart first
+  const ready = fontsReady();
+  if (ready !== true && wasOpen) stage.classList.add("is-waiting");
+  const pause = reduceMotion || wasOpen || straightIn ? 0 : 460; // let the sentence break apart first
+  if (ready === true && !pause) show();
+  else Promise.all([ready, new Promise((r) => setTimeout(r, pause))]).then(show);
 }
 
 function closeProject() {
@@ -1050,8 +1065,13 @@ function closeProject() {
   openId = null;
   homeReturning = true;
   const token = ++openToken;
-  stage.classList.remove("is-open");
+  const [above, below] = (stageBack.dataset.ends || "|").split("|"), end = stage.scrollTop > (stage.scrollHeight - stage.clientHeight) / 2 ? below : above;
+  if (end) ["--above", "--below"].forEach((k) => stageBack.style.setProperty(k, end)); // fades out as one flat colour
+  stage.classList.remove("is-open", "is-waiting");
   stageBack.classList.remove("is-open");
+  document.documentElement.classList.remove("straight-in");
+  document.body.classList.add("stage-closing");
+  setTimeout(() => { if (token === openToken) document.body.classList.remove("stage-closing"); }, reduceMotion ? 0 : 420);
   document.body.classList.remove("stage-open", "is-awards");
   document.body.style.removeProperty("background-color");
   setHomeInert(false);
@@ -1244,14 +1264,20 @@ function brandFontReady() {
 if (!document.fonts || ![...document.fonts].some((f) => f.family.replace(/["']/g, "") === "Bricolage Grotesque" && f.status === "loaded")) {
   document.documentElement.classList.add("fonts-pending");
   brandFontReady().then(() => { fitSentence(); document.documentElement.classList.remove("fonts-pending"); });
-}
+} else document.documentElement.classList.remove("fonts-pending");
 
 initReveal();
 initOpenClose();
 initToTop();
 initFaviconCycle();
 wireDogBarks();
+straightIn = !!location.hash.slice(1);
 sync(); // a link straight to #project opens it
+document.documentElement.classList.toggle("straight-in", straightIn && !!openId);
+straightIn = false;
+// fetch the projects' own fonts quietly once the home page is up, so they are there before anyone opens one
+const fetchFonts = () => brandFontReady().then(() => document.fonts?.forEach((f) => { if (/^U\+0{1,4}-/i.test(f.unicodeRange)) f.load().catch(() => {}); }));
+if (document.readyState === "complete") fetchFonts(); else window.addEventListener("load", fetchFonts, { once: true });
 
 // entrance on load
 requestAnimationFrame(() => home?.classList.add("is-in"));
