@@ -43,7 +43,7 @@ const projects = [
     awards: [], // when the case study is ready, add  film: { type: "video", ... }  here. It goes in under the first line
     media: [
       { type: "image", title: "Pint glasses lined up on a bar, each with its own local radio badge", src: "assets/lite/abc-kyl-board-lockup-2-3840.webp" },
-      { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-1600.webp" },
+      { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-1920-2.webp" },
       { type: "imageGrid", third: true, items: [
         { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v2.jpg" },
         { title: "97.3 FM Wollongong", src: "assets/abc-kyl-plate-973fm-v2.jpg" },
@@ -1036,6 +1036,7 @@ function openProject(id) {
   let above, below;
   const build = () => {
     releaseStage();
+    setFlow(touchy.matches && id !== "post-it");
     stage.innerHTML = lighten(id === "awards" ? awardsMarkup() : caseMarkup(p));
     document.body.classList.toggle("is-awards", id === "awards");
     // a still sheet behind the page, matching its top edge above and its bottom edge below, so bouncing past either end never shows a bar of another colour
@@ -1118,6 +1119,7 @@ function closeProject() {
   const token = ++openToken;
   const [above, below] = (stageBack.dataset.ends || "|").split("|"), end = stage.scrollTop > (stage.scrollHeight - stage.clientHeight) / 2 ? below : above;
   if (end) ["--above", "--below"].forEach((k) => stageBack.style.setProperty(k, end)); // fades out as one flat colour
+  pinStage();
   stage.classList.remove("is-open", "is-waiting");
   stageBack.classList.remove("is-open");
   document.documentElement.classList.remove("straight-in");
@@ -1149,6 +1151,30 @@ function closeProject() {
       fitSentence();
     });
   }, reduceMotion ? 0 : 800);
+}
+
+/* phones and tablets: an open project is the page itself, not a box that scrolls on top of the page. A phone browser slides its bars with
+   the page, and it drags a box up and down while it does, which shows a strip of whatever is behind. Post-it keeps the box: it turns its own notes.
+   Everything that reads or moves the stage's scroll carries on as before; it is passed to the page here */
+const touchy = matchMedia("(hover: none) and (pointer: coarse)"), rootEl = document.documentElement;
+const flowing = () => rootEl.classList.contains("flows");
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (stage) {
+  const own = (k) => Object.getOwnPropertyDescriptor(Element.prototype, k), pass = (k, get, set) => Object.defineProperty(stage, k, { configurable: true, get() { return flowing() ? get() : own(k).get.call(stage); }, set(v) { if (flowing()) set?.(v); else own(k).set?.call(stage, v); } });
+  pass("scrollTop", () => window.scrollY, (v) => window.scrollTo({ top: v, behavior: "instant" }));
+  pass("scrollHeight", () => rootEl.scrollHeight);
+  pass("clientHeight", () => rootEl.clientHeight);
+  stage.scrollTo = (...a) => flowing() ? window.scrollTo(...a) : Element.prototype.scrollTo.apply(stage, a);
+  stage.getBoundingClientRect = () => flowing() ? new DOMRect(0, 0, rootEl.clientWidth, rootEl.clientHeight) : Element.prototype.getBoundingClientRect.call(stage);
+  window.addEventListener("scroll", () => { if (flowing()) stage.dispatchEvent(new Event("scroll")); }, { passive: true });
+}
+function setFlow(on) { stage.classList.remove("is-pinned"); rootEl.classList.toggle("flows", on); if (!on) window.scrollTo({ top: 0, behavior: "instant" }); }
+// closing: hold the project where it is while it fades, and put the page back to its top underneath
+function pinStage() {
+  if (!flowing()) return;
+  stage.style.setProperty("--held", `${-window.scrollY}px`);
+  setFlow(false);
+  stage.classList.add("is-pinned");
 }
 
 /* the URL hash is the source of truth, so links and the back button just work */
