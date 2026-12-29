@@ -138,7 +138,7 @@ const projects = [
     watch: "https://vimeo.com/1258237216",
     awards: ["AWARD ’22 Bronze", "AWARD ’22 2× Finalist", "Immortal ANZ Finalist", "MAD STARS Finalist", "Bestads Interactive"],
     media: [
-      { type: "video", title: "Post-it — case study", src: "assets/postit-film-v11.mp4", poster: "assets/vimeo-1258237216.jpg" },
+      { type: "video", title: "Post-it — case study", src: "assets/postit-film-v12.mp4", poster: "assets/vimeo-1258237216.jpg" },
       { type: "screens", items: [
         { slot: "wide", title: "Pink takeover ad around a news page", src: "assets/postit-display-v11.webp", words: { w: 1800, h: 1012, x: 900, y: 346, size: 25 } },
         { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v11.webp" },
