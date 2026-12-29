@@ -104,6 +104,16 @@ function mailHeap() {
   return `<div class="oc-heap">${HEAP.map((s, n) => mail(ASK, "", s, n % 5, "ml--back")).join("")}${MAIL.map(([ask, own, ...s], n) => mail(ask, own, s, n % 3, "ml--top", s[2] === 39)).join("")}</div>`;
 }
 
+// the crowd of fingers at the end. [from the left %, width, how high its tip stands, lean, on phones: from the left %]
+const FINGERS = [
+  [[2, 21, 84, -3], [13.5, 22, 92, 2, 12], [25.5, 20, 80, -1.5], [36.5, 22, 94, 2.5, 36], [63, 21, 90, -2, 66], [75, 22, 82, 1.5], [87, 22, 95, -2.5, 90], [98.5, 20, 82, 3]],
+  [[-1, 19, 66, 3, 2], [8, 18, 58, -2.5], [19.5, 20, 69, 1.5, 24], [31, 18, 60, -2], [50, 30, 97, 0, 50], [69, 18, 62, 2.5], [81, 20, 70, -1.5, 78], [92.5, 18, 59, 2], [103, 19, 67, -3, 101]]
+];
+const crowd = () => {
+  const row = (list, n) => list.map(([x, w, tip, lean, px], i) => `<img class="oc-one${px === undefined ? " oc-one--wide" : ""}" data-late="${((i * 5 + n * 3) % 7) / 7}" src="assets/wwf/finger.webp" alt="" width="620" height="1686" loading="lazy" decoding="async" style="--x:${x};--px:${px ?? x};--w:${w};--tip:${tip};--lean:${lean}deg;--flip:${i % 2 ? -1 : 1}" />`).join("");
+  return `<div class="oc-crowd" role="img" aria-label="A crowd of fish fingers stuck in the sand">${row(FINGERS[0], 0)}<i class="oc-sand oc-sand--back"></i>${row(FINGERS[1], 1)}<i class="oc-sand oc-sand--front"></i></div>`;
+};
+
 function wwfMarkup(p, { vars, count, next }) {
   const film = p.media.find((m) => m.type === "embed");
   const pics = Object.fromEntries(p.media.flatMap((m) => m.type === "imageGrid" ? m.items : m.type === "image" ? [m] : []).map((m) => [m.src.match(/seq-(\d+)/)[1], m]));
@@ -143,7 +153,6 @@ function wwfMarkup(p, { vars, count, next }) {
         ${wave(5, -0.02)}
         <div class="oc-film">${mediaEmbed(film)}</div>
         <div class="oc-drift">
-          <div class="oc-mast" aria-hidden="true"><div class="oc-held"><img src="assets/wwf/finger.webp" alt="" width="620" height="1686" decoding="async" />${wave(3, 0.03)}</div></div>
           ${big("beehive-g", 2500, 1601, 1400, 1890, pics["01"].title)}
           ${framed("02")}${framed("03")}
           ${mailHeap()}
@@ -151,7 +160,10 @@ function wwfMarkup(p, { vars, count, next }) {
           ${framed("04")}${framed("06")}${framed("05")}
           ${big("our-j", 2500, 1550, 1375, 1550, "Our Government is acting fishy, on a wall beside Parliament")}
         </div>
-        ${campaignNext(next)}
+        <div class="oc-shore">
+          ${crowd()}
+          ${campaignNext(next)}
+        </div>
       </div>
     </section>`;
 }
@@ -180,7 +192,7 @@ function noUglyMarkup(p, { vars, count, next }) {
       ${dish("scraping", 1002, 1100, "Hands scraping bacteria across a petri dish with a blue stick", "ng-hands")}
       <div class="ng-two">
         ${dish("taped-red-clean", 1600, 2234, "Three red dishes on a light table, marked out with black tape")}
-        ${pic(press, "ng-press", 2622)}
+        ${dish("press-paper-1", 1920, 2742, esc(press.title), "ng-press")}
       </div>
       ${dish("street-three-12", 3000, 2000, "Three No Ugly Gut posters in black frames on a sunny New Zealand street", "ng-wide")}
       <picture><source media="(max-width: 700px)" srcset="assets/nougly/taped-blue.webp" width="2000" height="3000" />${dish("taped-blue-wide", 2880, 1920, "Three blue dishes on a light table, marked out with black tape", "ng-table")}</picture>
@@ -206,13 +218,14 @@ function initCampaigns(root) {
   // WWF: the finger rises, the waves slide past each other, and each picture lifts and straightens. Only ever moves with the scroll.
   const rise = root.querySelector(".oc-rise");
   if (!rise) return () => {};
-  const page = rise.parentElement, waves = [...page.querySelectorAll("[data-drift]")], pics = [...page.querySelectorAll(".oc-pic, .oc-big img, .oc-heap")], get = (k) => rise.querySelector(k);
+  const page = rise.parentElement, waves = [...page.querySelectorAll("[data-drift]")], pics = [...page.querySelectorAll(".oc-pic, .oc-big img, .oc-heap")], get = (k) => rise.querySelector(k), crew = [...page.querySelectorAll(".oc-one")], mob = page.querySelector(".oc-crowd");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   page.querySelectorAll("img").forEach((i) => i.decode?.().catch(() => {})); // get the pictures ready before they're needed
   const scene = get(".oc-scene"), sheet = get(".oc-sheet"), sky = get(".oc-sky"), words = get(".oc-head"), afloat = [["boat", 2.4, 0, 2.5], ["tuna", 1.8, 1.9, 1.5], ["tentacle", 2, 3.4, 0]].map(([k, ...how]) => [get(`.oc-${k}`), ...how]);
   const line = !still && window.ScrollTimeline ? new ScrollTimeline({ source: root, axis: "block" }) : null, runs = [];
   let full = 1, far = 0, start = 0, hold = 1, tiles = [], queued = 0, last = 0, glide = root.scrollTop, sway = glide;
   // the words, the finger, the fish and the tentacle are one sheet, held on a sea that stays put. Everything is measured once, so scrolling only slides it
+  const sunk = (e, t) => { const p = Math.max(0, Math.min(1, (t - e.dataset.late * 0.35) / 0.65)); return ((1 - p) ** 2 * 72).toFixed(2); }; // each finger comes up in its own time
   const measure = () => {
     runs.splice(0).forEach((a) => a.cancel());
     const box = words.getBoundingClientRect(), end = (get(".oc-awards").getBoundingClientRect().bottom - box.top) / Math.max(1, box.height) * words.offsetHeight; // where the awards finish
@@ -237,6 +250,8 @@ function initCampaigns(root) {
       track(w, heaves ? beats : [], (y) => ({ transform: `translate3d(${(from + slide * y / end).toFixed(2)}px,${heaves ? (swell(y, n * 1.1) * full * 0.003).toFixed(2) : 0}px,0)` }));
     });
     afloat.forEach(([e, turn, late, bob]) => track(e, beats, (y) => ({ transform: `translate3d(0,${(swell(y, late) * bob).toFixed(2)}%,0) rotate(${(swell(y, late + 1.2) * turn).toFixed(2)}deg)` })));
+    const sea = mob.getBoundingClientRect(), from = sea.top - top - h * 0.86, run = Math.max(1, Math.min(end, sea.bottom - top - h * 0.96) - from); // the crowd is all the way up just before the page ends
+    crew.forEach((e) => track(e, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => from + run * k / 8), (y) => ({ translate: `0 ${sunk(e, (y - from) / run)}%` })));
     pics.map((p) => [p, p.getBoundingClientRect()]).forEach(([p, r]) => {
       const from = r.top - top - h, run = Math.max(1, Math.min(r.height * 1.1, h)), more = (y) => (1 - Math.max(0, Math.min(1, (y - from) / run))) ** 2, stops = [0, 1, 2, 3, 4, 5, 6].map((k) => from + run * k / 6);
       if (p.matches(".oc-heap")) p.querySelectorAll(".ml").forEach((m) => { const n = +getComputedStyle(m).getPropertyValue("--n") + 1; track(m, stops, (y) => ({ translate: `0 ${(more(y) * n * full * 0.05).toFixed(2)}px` })); });
@@ -261,6 +276,8 @@ function initCampaigns(root) {
     afloat.forEach(([e, turn, late, bob]) => { e.style.transform = `translate3d(0,${(swell(late) * bob).toFixed(2)}%,0) rotate(${(swell(late + 1.2) * turn).toFixed(2)}deg)`; });
     if (glide !== y || Math.abs(y - sway) > 0.4) queue();
     if (still) return;
+    const sea = mob.getBoundingClientRect(), up = (h * 0.86 - sea.top) / Math.max(1, sea.height - h * 0.1);
+    crew.forEach((e) => { e.style.translate = `0 ${sunk(e, up)}%`; });
     pics.forEach((p) => {
       const r = p.getBoundingClientRect(), on = Math.max(0, Math.min(1, (h - r.top) / Math.min(r.height * 1.1, h)));
       p.style.setProperty("--more", ((1 - on) * (1 - on)).toFixed(3));

@@ -714,7 +714,7 @@ function initAudio(root = document) {
 const skins = {
   "abc-know-your-local": { bg: "#ffffff", fg: "#6b4226", accent: "#c8102e", layout: "notes", wght: 800, wdth: 100, tcase: "none", nameSize: "11cqw" },
   "hard-rated":   { bg: "#ffce00", fg: "#111111", accent: "#111111", backing: "#ffce00", layout: "chase",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "9.4cqw", pull: "No.1", pullAt: 1, pullLabel: "selling RTD, three weeks after launch." },
-  "wwf":          { bg: "#e4ded4", fg: "#231f20", accent: "#1f6072", backing: ["#e4ded4", "#4ea2d3"], layout: "ocean",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "10.5cqw" },
+  "wwf":          { bg: "#e4ded4", fg: "#231f20", accent: "#1f6072", backing: ["#e4ded4", "#ddbd86"], layout: "ocean",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "10.5cqw" },
   "x-long-white": { bg: "#ffffff", fg: "#8e3cc7", accent: "#5a1f86", layout: "win95",      wght: 800, wdth: 75,  tcase: "uppercase", nameSize: "9.4cqw", backing: "#3f7fd0" }, // its own Windows 95 desktop: win95.js + win95.css
   "realestate":   { bg: "#ffffff", fg: "#1f6fb8", accent: "#0c2f55", layout: "drive",      wght: 700, wdth: 100, tcase: "none", nameSize: "9cqw" },
   "black-heart":  { bg: "#e9d8b4", fg: "#1c1412", accent: "#1c1412", backing: "#e9d8b4", layout: "stamps",    wght: 400, wdth: 100, tcase: "none",      nameSize: "12.5cqw" },

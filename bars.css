@@ -7,7 +7,7 @@
 
 /* ---- plain words ---- */
 [data-project="abc-know-your-local"], [data-project="realestate"] { --amp: var(--fg); }
-.ng { --amp: #e2333f; } .oc { --amp: #e9811a; } .oc .case-next { --amp: #f6a24a; } .bh { --amp: #a3581c; } .bl { --amp: #a9e6f6; } .pad { --amp: #168079; }
+.ng { --amp: #e2333f; } .oc { --amp: #e9811a; } .oc .case-next { --amp: #b04a06; } .bh { --amp: #a3581c; } .bl { --amp: #a9e6f6; } .pad { --amp: #168079; }
 [data-project="abc-know-your-local"] { --bar: 700 15px/20px "Noto Serif Display", Georgia, serif; --bar-next: 600 clamp(21px, 2.4vw, 38px)/1.1 "Noto Serif Display", Georgia, serif; --bar-ls: 0.005em; } /* the Know Your Local lettering */
 [data-project="realestate"] { --bar: 700 16px/20px "Urbanist", var(--font); --bar-next: 700 clamp(21px, 2.4vw, 38px)/1.1 "Urbanist", var(--font); --bar-ls: 0; } /* the billboard type */
 .ng { --bar: 700 20px/20px "Mohave", var(--font); --bar-next: 700 clamp(26px, 3vw, 46px)/1.1 "Mohave", var(--font); --bar-ls: 0.015em; } /* the poster headline: tall, narrow caps */
@@ -31,7 +31,7 @@
 
 :is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) .case-mark { font: var(--bar); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); text-transform: none; }
 .bl .case-top { color: #fff; }
-.stage-panel.oc .case-next button { color: #fff; }
+.stage-panel.oc .case-next button { color: #231f20; }
 :is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) .case-top { align-items: baseline; }
 [data-project="abc-know-your-local"] :is(.case-pill, .case-next button), [data-project="realestate"] :is(.case-pill, .case-next button) { color: #0b0b0b; } /* same black as Zac&Casey, so the "&" can stand out */
 
@@ -99,3 +99,13 @@
 .stage-panel:is(.hr, .w95, [data-layout="awards"], [data-layout="memo"]) :is(.case-mark, .case-pill, .case-next button, .case-next a):is(:hover, :focus-visible),
 body:not(.stage-open) :is(.corner-pill, .hud-mark):is(:hover, :focus-visible) { transform: none; text-decoration: none; opacity: 0.78; }
 .corner-pill:focus-visible, .hud-mark:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---- Hard Rated: the bar and foot are drawn in the campaign's own lettering (hrWord in hardrated.js) ---- */
+.hr-word { display: block; height: var(--h, 14px); width: calc(var(--h, 14px) * var(--ar)); fill: currentColor; overflow: visible; }
+.stage-panel.hr .case-mark { display: block; --h: 16px; }
+.stage-panel.hr .case-count { --h: 13px; }
+.stage-panel.hr :is(.case-pill, .case-next button) { --h: 14px; }
+.stage-panel.hr :is(.case-pill, .case-next button) .hr-amp { fill: var(--bg); }
+.stage-panel.hr .case-next a { --h: clamp(20px, 2.35vw, 38px); display: block; }
+.stage-panel.hr .video:not(.is-loaded):not(.is-starting) .video-play span::after { content: url("assets/hardrated/play-film.svg"); line-height: 0; }
+.stage-panel.hr .video.is-starting.is-waiting .video-play span::after { content: url("assets/hardrated/play-loading.svg"); line-height: 0; }
