@@ -90,7 +90,7 @@
 /* ---- one bar for the whole site: every wordmark, count and button sits on the same line, and every button is 34px tall ---- */
 .stage-panel:is(.hr, .w95) .case-top { top: 12px; }
 .hud-mark, .stage-panel[data-layout="awards"] .case-mark { font-size: 17px; line-height: 24px; }
-.corner-pill, .stage-panel[data-layout="awards"] .case-pill { padding: 8.5px 14px; font-size: 13.2px; line-height: 17px; box-shadow: none; }
+.corner-pill, .stage-panel[data-layout="awards"] .case-pill { padding: 8.5px 15px; font: 800 14.5px/17px var(--font); letter-spacing: -0.01em; box-shadow: none; } /* the same lettering as the wordmark */
 .corner-pill, .stage-panel[data-layout="awards"] .case-top { top: 12px; } .stage-panel[data-layout="awards"] .case-top { align-items: center; } .stage-panel[data-layout="awards"] .case-bar-end { margin-top: 0; }
 @media (max-width: 560px) { .stage-panel:is(.hr, .w95, [data-layout="awards"]) .case-top, .corner-pill { top: 10px; } }
 

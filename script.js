@@ -42,7 +42,7 @@ const projects = [
     image: "assets/abc-kyl-board-lockup.jpg", thumb: "assets/abc-kyl-board-badges.jpg",
     awards: [],
     media: [
-      { type: "image", title: "On the glass", src: "assets/abc-kyl-flick.gif" },
+      { type: "image", title: "On the glass", src: "assets/abc-kyl-flick.webp" },
       { type: "image", title: "Every local, its own badge", src: "assets/abc-kyl-board-badges.jpg" },
       { type: "imageGrid", third: true, items: [
         { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v2.jpg" },
@@ -51,7 +51,7 @@ const projects = [
       ] },
       { type: "image", title: "684 AM Taylors Arm", src: "assets/abc-kyl-plate-684am-v2.jpg" },
       { type: "imageGrid", items: [
-        { title: "Silverton 999 AM — illustration process (reconstructed timelapse)", src: "assets/silverton_illustration.gif", optional: true },
+        { title: "Silverton 999 AM — illustration process (reconstructed timelapse)", src: "assets/silverton-drawing.webp" },
         { title: "Silverton 999 AM badge with the finished car illustration", src: "assets/silverton-badge.png?v=2" }
       ] },
       { type: "image", title: "Know your local", src: "assets/abc-kyl-board-lockup.jpg" }
@@ -184,7 +184,7 @@ const projects = [
   {
     id: "bulla", year: 2024, client: "Bulla Family Dairy", title: "Chief Cottage Cheese Officer", titleLines: ["Chief Cottage", "Cheese Officer"],
     line: "We created a lovable, cringeworthy cottage-cheese influencer for Australia’s most beloved dairy company. She blew up on the TikToks, landed on The Gruen Transfer, and even earned real media for selling too much cottage cheese.",
-    role: "Character / Social / Earned", result: "Sold too much cottage cheese.",
+    role: "Character / Social / Earned", result: "Sold too much cottage cheese.", news: "https://www.abc.net.au/news/2025-04-23/tiktok-videos-cottage-cheese-sales-boom/105200556",
     image: "assets/bulla-1.jpg", thumb: "assets/bulla-seq-01.png",
     watch: "https://vimeo.com/951795401",
     awards: ["B&T ’24 Best Digital — Winner", "B&T ’24 Bravery Finalist", "B&T ’24 Social Finalist", "AWARD ’25 Finalist"],
@@ -232,39 +232,7 @@ const pad2 = (n) => String(n).padStart(2, "0");
 const esc = (s = "") => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /* ---------- render: media ---------- */
-// Reassemble the original GIF from binary chunks; cache the object URL for this page.
-let silvertonGifPromise;
-function loadSilvertonGif() {
-  if (!silvertonGifPromise) {
-    silvertonGifPromise = Promise.all([1, 2, 3, 4, 5, 6, 7, 8].map(part => {
-      const name = `assets/silverton-drawing-${part}.bin`;
-      return fetch(name).then(r => {
-        if (!r.ok) throw new Error("Silverton animation unavailable");
-        return r.arrayBuffer();
-      });
-    })).then(parts => {
-      const gif = new Blob(parts, {type: "image/gif"});
-      if (gif.size !== 2116576) throw new Error("Silverton animation incomplete");
-      return URL.createObjectURL(gif);
-    }).catch(error => {
-      silvertonGifPromise = undefined;
-      throw error;
-    });
-  }
-  return silvertonGifPromise;
-}
 function mediaImage(item, cls) {
-  if (item.src === "assets/silverton_illustration.gif") {
-    loadSilvertonGif().then(url => {
-      document.querySelectorAll("img[data-silverton-gif]").forEach(img => {
-        img.onload = () => img.closest("figure").style.removeProperty("display");
-        img.src = url;
-      });
-    }).catch(error => console.warn(error));
-    return `<figure class="media-unit ${cls}" style="display:none">
-      <div class="media-frame"><img data-silverton-gif alt="${esc(item.title || "")}" decoding="async" /></div>
-    </figure>`;
-  }
   const optional = item.optional === true;
   return `<figure class="media-unit ${cls}"${optional ? ' style="display:none"' : ""}>
       <div class="media-frame"><img src="${item.src}" alt="${esc(item.title || "")}" loading="${optional ? "eager" : "lazy"}" decoding="async"${optional ? ' onload="this.closest(\'figure\').style.removeProperty(\'display\')"' : ""} /></div>
@@ -382,26 +350,22 @@ function renderMedia(project, skin = {}) {
 }
 
 /* ---------- render: awards (opens in the stage, like a project) ---------- */
-function awardTally() {
-  const t = { gold: 0, silver: 0, bronze: 0, best: 0, short: 0 };
-  awardsData.forEach((a) => a.items.forEach(([x]) => {
-    const n = parseInt(x.match(/^(\d+)×/)?.[1] || "1", 10);
-    const s = x.toLowerCase();
-    if (/gold/.test(s)) t.gold += n;
-    else if (/silver/.test(s)) t.silver += n;
-    else if (/bronze/.test(s)) t.bronze += n;
-    else if (/winner|^best|work of the week/.test(s)) t.best += n;
-    else t.short += n;
+/* one flat block of colour per metal. The total leads, then who gave it and what for */
+const AWARD_METALS = [["Gold", /gold/], ["Silver", /silver/], ["Bronze", /bronze/], ["Best of", /winner|^best|work of the week/], ["Shortlisted", /./]];
+function awardMetals() {
+  const all = awardsData.flatMap((a) => a.items.map(([x, d]) => {
+    const n = parseInt(x.match(/^(\d+)×/)?.[1] || "1", 10), title = x.replace(/^\d+× /, "");
+    const parts = d.split(" — "), year = /^\d{4}$/.test(parts[0]) ? parts.shift() : "";
+    return { org: a.org, n, title, year, parts, metal: AWARD_METALS.findIndex(([, is]) => is.test(title.toLowerCase())) };
   }));
-  const cells = [["Gold", t.gold], ["Silver", t.silver], ["Bronze", t.bronze], ["Best of", t.best], ["Shortlisted", t.short]];
-  return `<ul class="award-tally" aria-label="Award totals">${cells.map(([k, v]) => `<li data-reveal><b>${v}</b><span>${k}</span></li>`).join("")}</ul>`;
-}
-function awardCards() {
-  return awardsData.map((a) => `
-    <article class="award-card ${a.wide ? "award-card--wide" : ""}" data-reveal>
-      <h3>${esc(a.org)}</h3>
-      <ul>${a.items.map(([t, d]) => `<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join("")}</ul>
-    </article>`).join("");
+  return AWARD_METALS.map(([name], i) => {
+    const rows = all.filter((r) => r.metal === i);
+    const plain = /^(silver|bronze|winner|finalist|shortlist)$/i; // the block already says it
+    return `<section class="aw aw--${name.split(" ")[0].toLowerCase()}">
+      <h3><b>${rows.reduce((s, r) => s + r.n, 0)}</b> <span>${name}</span></h3>
+      <ul>${[...new Set(rows.map((r) => r.org))].map((org) => `<li><strong>${esc(org)}</strong>${rows.filter((r) => r.org === org).map((r) => `<p><span>${esc([plain.test(r.title) ? "" : r.title, ...r.parts].filter(Boolean).join(", "))}${r.n > 1 ? `&nbsp;<b>×${r.n}</b>` : ""}</span><time>${r.year}</time></p>`).join("")}</li>`).join("")}</ul>
+    </section>`;
+  }).join("");
 }
 
 /* =============================================================
@@ -966,14 +930,12 @@ function caseMarkup(p) {
 
 function awardsMarkup() {
   return `
-    <section class="case panel stage-panel" data-project="awards" data-layout="awards" style="--bg:#2b2b2b;--fg:#f1f0ec;--accent:#ffffff">
+    <section class="case panel stage-panel" data-project="awards" data-layout="awards" style="--bg:#f2b21b;--fg:#111;--accent:#111">
       <div class="case-head">
         ${caseBar("")}
-        <h2 class="sr-only">Shiny Nonsense</h2>
+        <h2>A reassuring amount of metal for two people who mostly argue.</h2>
       </div>
-      ${awardTally()}
-      <div class="case-head"><p class="panel-sub award-sub">A reassuring amount of metal for two people who mostly argue.</p></div>
-      <div class="award-board">${awardCards()}</div>
+      ${awardMetals()}
       <div class="case-next"><button type="button" data-close aria-label="Back to the home page">Back<span class="next-amp">&amp;</span>Home</button></div>
     </section>`;
 }
@@ -1009,23 +971,21 @@ function fontsReady() {
 }
 let straightIn = false; // arriving on a link to a project
 
-/* between projects: the colour of the project's "&" on the home page, one small mark in black, and a tiny "by Zac&Casey" set to its width (loading.css).
+/* between projects: the colour of the project's "&" on the home page, one small mark in black (loading.css).
    Post-it's is one lime note on the teal of its write-up, so the note fades and the write-up is already there */
 const lockup = (src, w, h) => `<img src="${src}" width="${w}" height="${h}" alt="" />`;
 const loadingArt = Object.fromEntries(Object.entries({
-  // [width, the mark]. The widths differ so that every mark covers about the same area
-  "abc-know-your-local": [292, lockup("assets/loading/know-your-local-5.webp", 1232, 370)],
-  "x-long-white": [146, lockup("assets/loading/long-white-2.webp", 660, 1055)],
-  "hard-rated": [250, lockup("assets/loading/hard-rated-1.webp", 1246, 724)],
-  "wwf": [270, lockup("assets/loading/wwf-5.webp", 1300, 750)],
-  "no-ugly": [226, lockup("assets/loading/no-ugly-lockup-1.webp", 1000, 990)],
-  "post-it": [212, lockup("assets/loading/post-it-note-2.webp", 900, 909)],
-  "realestate": [232, lockup("assets/loading/rental-block-2.webp", 1000, 929)],
-  "black-heart": [246, lockup("assets/loading/black-heart-3.webp", 1240, 977)],
-  "bulla": [154, lockup("assets/loading/bulla-tag-3.webp", 900, 1788)]
-}).map(([id, [size, mark]]) => {
-  return [id, () => `<div class="loading-mark" data-mark="${id}" style="--w:${size}">${mark}<div class="loading-note"><span>by Zac&amp;Casey</span><span>${projects.find((x) => x.id === id).year}</span></div></div>`];
-}));
+  // [width, the mark]. The widths differ so that every mark covers about the same area. "by Zac&Casey" is part of each stamp
+  "abc-know-your-local": [292, lockup("assets/loading/know-your-local-7.webp", 1051, 333)],
+  "x-long-white": [150, lockup("assets/loading/long-white-4.webp", 628, 1094)],
+  "hard-rated": [246, lockup("assets/loading/hard-rated-3.webp", 878, 556)],
+  "wwf": [270, lockup("assets/loading/wwf-7.webp", 972, 561)],
+  "no-ugly": [222, lockup("assets/loading/no-ugly-lockup-3.webp", 814, 879)],
+  "post-it": [212, lockup("assets/loading/post-it-note-4.webp", 763, 771)],
+  "realestate": [232, lockup("assets/loading/rental-block-4.webp", 835, 815)],
+  "black-heart": [246, lockup("assets/loading/black-heart-5.webp", 886, 770)],
+  "bulla": [162, lockup("assets/loading/bulla-tag-5.webp", 688, 1367)]
+}).map(([id, [size, mark]]) => [id, () => `<div class="loading-mark" data-mark="${id}" style="--w:${size}">${mark}</div>`]));
 const loading = document.createElement("div");
 loading.className = "loading";
 loading.setAttribute("aria-hidden", "true");
@@ -1033,6 +993,8 @@ document.body.append(loading);
 const pauseFor = (ms) => new Promise((r) => setTimeout(r, ms));
 const LOADING_HOLD = 1700; // how long the lockup is held, at the least
 const pictureReady = (el) => (el.offsetHeight, Promise.race([Promise.all([document.fonts?.ready, ...[...el.querySelectorAll("img")].map((i) => i.decode().catch(() => {}))]), pauseFor(1500)]));
+// the pictures on the first screen, so a page never opens half empty (never more than 4s: on a very slow connection the rest arrives in view)
+const firstPictures = () => Promise.race([Promise.all([...stage.querySelectorAll("img")].filter((i) => { const b = i.getBoundingClientRect(); return b.width && b.top < innerHeight && b.bottom > 0; }).map((i) => i.decode().catch(() => {}))), pauseFor(4000)]);
 function dropLoading() { loading.classList.add("is-clear"); loading.classList.remove("is-up", "is-instant"); }
 
 const setHud = (text) => { if (hudLabel) hudLabel.textContent = text; };
@@ -1050,11 +1012,11 @@ function openProject(id) {
   let above, below;
   const build = () => {
     releaseStage();
-    stage.innerHTML = id === "awards" ? awardsMarkup() : caseMarkup(p);
+    stage.innerHTML = lighten(id === "awards" ? awardsMarkup() : caseMarkup(p));
     document.body.classList.toggle("is-awards", id === "awards");
     // a still sheet behind the page, matching its top edge above and its bottom edge below, so bouncing past either end never shows a bar of another colour
     const panel = stage.querySelector(".stage-panel");
-    [above, below = above] = [].concat(skins[id]?.backing || panel.style.getPropertyValue("--bg") || getComputedStyle(panel).backgroundColor);
+    [above, below = above] = [].concat((id === "awards" ? ["#f2b21b", "#1d1d1d"] : skins[id]?.backing) || panel.style.getPropertyValue("--bg") || getComputedStyle(panel).backgroundColor);
     stageBack.style.setProperty("--above", above);
     stageBack.style.setProperty("--below", above); // one flat colour while it opens
     stageBack.dataset.ends = `${above}|${below}`;
@@ -1101,7 +1063,7 @@ function openProject(id) {
       if (!current()) return;
       build(); // swapped while it is fully covered
       show();
-      await Promise.all([fontsReady(), pauseFor(LOADING_HOLD)]);
+      await Promise.all([fontsReady(), firstPictures(), pauseFor(LOADING_HOLD)]);
       if (!current()) return;
       loading.classList.remove("is-instant");
       loading.classList.add("is-clear");

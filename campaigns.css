@@ -285,17 +285,17 @@
 
 /* ---------- Realestate.co.nz: the ads on white, words in their blue ---------- */
 .re { --gap: clamp(8px, 1.4vw, 28px); padding: 0; overflow: clip; color: var(--fg); background: var(--bg); font-family: "Urbanist", var(--font); }
-.re-head { display: flex; justify-content: space-between; align-items: flex-end; gap: clamp(28px, 5vw, 96px); padding: clamp(108px, 10vw, 176px) var(--pad) clamp(44px, 3.6vw, 60px); }
-.re-head h2 { margin: 0 0 0 -0.04em; font: 700 clamp(38px, 5.4vw, 100px)/0.98 "Urbanist", var(--font); letter-spacing: -0.015em; white-space: nowrap; }
-.re-head p { margin: 0 0 0.3em; max-width: 21em; font-size: clamp(17px, 1.45vw, 26px); font-weight: 500; line-height: 1.3; text-wrap: pretty; }
-.re-head b { font-weight: 700; }
+.re-head { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); /* the words sit on the same two columns as the posters */ padding: clamp(108px, 10vw, 176px) var(--pad) clamp(44px, 3.6vw, 60px); }
+.re-head h2 { margin: 0 0 0 -0.04em; font: 700 clamp(38px, 5.8vw, 92px)/0.96 "Urbanist", var(--font); letter-spacing: -0.015em; white-space: nowrap; }
+.re-side { display: flex; flex-direction: column; justify-content: space-between; gap: 1.2em; padding: 0.35em 0 0.3em; }
+.re-head p { margin: 0; max-width: 23em; font-size: clamp(17px, 1.45vw, 26px); font-weight: 500; line-height: 1.3; text-wrap: balance; }
+.re-head .re-award { color: var(--accent); }
 .re-ads { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding: 0 var(--pad); }
 .re-ads img { display: block; grid-column: 1 / -1; width: 100%; height: auto; }
 .re-ads .re-up { grid-column: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 49% 50%; }
-.re-award { margin: clamp(20px, 2vw, 36px) var(--pad) 0; font-size: clamp(17px, 1.45vw, 26px); font-weight: 500; line-height: 1.3; }
 .re .case-next { max-width: none; margin: 0; padding: clamp(36px, 4.6vw, 84px) var(--pad) clamp(24px, 2.6vw, 44px); border: 0; }
 @media (max-width: 760px) {
-  .re-head { display: block; padding-top: 92px; } .re-head h2 { font-size: clamp(36px, 11vw, 76px); } .re-head p { margin-top: 1em; }
+  .re-head { display: block; padding-top: 92px; } .re-side { padding: 0; } .re-head h2 { font-size: clamp(36px, 11vw, 76px); } .re-side { margin-top: 1.4em; }
 }
 @media (max-width: 700px) { .re-ads { padding: 0; } .re-ads .re-up { grid-column: 1 / -1; } }
 @media (max-height: 520px) and (min-aspect-ratio: 11/10) { .re-head { padding-top: 72px; padding-bottom: 22px; } }

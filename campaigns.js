@@ -57,7 +57,7 @@ function bullaMarkup(p, { vars, count, next }) {
         </div>
         <div class="bl-side">
           ${card("Analytics", stats(views) + stats(results), "bl-analytics")}
-          ${card("Experience", `<div class="bl-row">${logo}<p><b>${esc(p.title)}</b>${esc(p.client)}<small>${p.year}</small></p></div><p class="bl-did">${esc(p.result)}</p>`)}
+          ${card("Experience", `<div class="bl-row">${logo}<p><b>${esc(p.title)}</b>${esc(p.client)}<small>${p.year}</small></p></div><p class="bl-did"><a class="bl-link" href="${p.news}" target="_blank" rel="noopener" aria-label="${esc(p.result)} Read the ABC News story">${esc(p.result.replace(/\.$/, ""))} <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" /></svg></a></p>`)}
           ${card("Recommendations", `<ul class="bl-recs">${comments.map(([t, n]) => `<li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" /><path d="M24 25a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-15.5 17.300C9.500 34 15.5 29 24 29s14.5 5 15.5 13.300A24 24 0 0 1 24 48a24 24 0 0 1-15.5-5.700Z" /></svg><p>${esc(t)}<small aria-label="${n} likes"><i aria-hidden="true">\u2665</i> ${n}</small></p></li>`).join("")}</ul>`)}
           ${card("Honours & awards".replace("&", "&amp;"), `<ul class="bl-honours">${honours.map(([t, r, o, y]) => `<li><b>${t}</b>${r}, ${esc(o)}<small>${y}</small></li>`).join("")}</ul>`)}
         </div>
@@ -152,7 +152,7 @@ function mailHeap() {
       <div class="ml-paper">
         <p class="ml-hey">Hey Shane Jones,</p>
         <p class="ml-says">${ask ? `<span>${ask}</span> ` : ""}${own}</p>
-        <div class="ml-frame">${top ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/wwf/mail-finger-still.webp" /><img class="ml-gif" src="assets/wwf/mail-finger.webp" alt="A fish finger rising out of the sea" width="500" height="359" loading="lazy" decoding="async" /></picture>` : `<img class="ml-gif" src="assets/wwf/mail-finger-still.webp" alt="" width="500" height="359" decoding="async" />`}<img src="assets/wwf/mail-frame.webp" alt="" width="578" height="449" decoding="async" /></div>
+        <div class="ml-frame">${top ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/wwf/mail-finger-still.webp" /><img class="ml-gif" src="assets/wwf/mail-finger-2.webp" alt="A fish finger rising out of the sea" width="500" height="359" loading="lazy" decoding="async" /></picture>` : `<img class="ml-gif" src="assets/wwf/mail-finger-still.webp" alt="" width="500" height="359" decoding="async" />`}<img src="assets/wwf/mail-frame.webp" alt="" width="578" height="449" decoding="async" /></div>
         <img class="ml-panda" src="assets/wwf/panda.svg" alt="" width="64" height="90" decoding="async" />
       </div>
       <div class="ml-send"><b>Send</b></div>
@@ -267,10 +267,12 @@ function realestateMarkup(p, { vars, count, next }) {
       ${caseBar(count)}
       <header class="re-head">
         <h2>Your next rental <br>starts here</h2>
-        <p>${noWidow(p.line).replace("next rental", "next <b>rental</b>").replace(" — ", "&nbsp;— ")}</p>
+        <div class="re-side">
+          <p>${noWidow(p.line).replace(" — ", "&nbsp;— ")}</p>
+          <p class="re-award">${awardsLine(p)}</p>
+        </div>
       </header>
       <div class="re-ads">${pic(flatmates)}${pic(south)}${pic(surprise)}${pic(door, "re-up")}${pic(friend, "re-up")}</div>
-      <p class="re-award">${awardsLine(p)}</p>
       ${campaignNext(next)}
     </section>`;
 }
