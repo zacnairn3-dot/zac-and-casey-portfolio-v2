@@ -153,7 +153,7 @@ function win95Markup(p, { vars, count, next }) {
           <div class="w95-body">
             <img src="${W95}icon-gary.png" alt="" width="60" height="60" />
             <p>What do you want to do?</p>
-            <div class="w95-row"><button type="button" class="w95-btn" data-close>Back&amp;Home</button><a class="w95-btn" href="#${next.id}" data-go="${next.id}">Next: ${esc(next.client)}</a></div>
+            <div class="w95-row"><button type="button" class="w95-btn" data-close aria-label="Back to the home page"><span>Back<span class="next-amp">&amp;</span>Home</span></button><a class="w95-btn" href="#${next.id}" data-go="${next.id}">Next: ${esc(next.client)}</a></div>
           </div>
         </section>
       </div>
