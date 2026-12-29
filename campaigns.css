@@ -1,8 +1,65 @@
-/* Project pages, one idea each. Built in campaigns.js */
-.bh, .oc, .ng { --air: clamp(48px, 6vw, 112px); padding: 0; overflow: clip; }
-.bh .case-pill, .oc .case-pill, .ng .case-pill { box-shadow: none; }
-.oc .video, .ng .video { border-radius: 0; box-shadow: none !important; }
-.bh .case-next, .oc .case-next, .ng .case-next { max-width: none; margin: 0; padding: clamp(24px, 2.6vw, 44px) var(--pad); border: 0; align-items: center; }
+/* Four project pages, one idea each. Built in campaigns.js */
+.bl, .bh, .oc, .ng { --air: clamp(48px, 6vw, 112px); padding: 0; overflow: clip; }
+.bl .case-pill, .bh .case-pill, .oc .case-pill, .ng .case-pill { box-shadow: none; }
+.bl .video, .oc .video, .ng .video { border-radius: 0; box-shadow: none !important; }
+.bl .case-next, .bh .case-next, .oc .case-next, .ng .case-next { max-width: none; margin: 0; padding: clamp(24px, 2.6vw, 44px) var(--pad); border: 0; align-items: center; }
+
+/* ---------- Bulla: Margaret's work profile ---------- */
+/* Bulla: a work profile. Everything is sized in em from one clamp, so the whole page scales together */
+.bl { --navy: #004a7f; --blue: #1597bf; --line: #0000001a; --soft: #00000099; --g: 0.6em; font: 400 clamp(14.5px, calc(1.3vw / var(--wide, 1)), 23px)/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #000000e6; letter-spacing: 0; }
+.bl :is(p, h2, h3, ul, dl, dd) { margin: 0; padding: 0; font-family: inherit; letter-spacing: 0; }
+.bl ul { list-style: none; } .bl small { display: block; font-size: 0.86em; color: var(--soft); }
+.bl .case-mark { color: var(--navy); }
+.bl-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.44fr); align-items: start; gap: 1.5em; padding: 68px var(--pad) 2em; }
+.bl-main, .bl-side { display: grid; gap: var(--g); min-width: 0; }
+.bl-card { min-width: 0; padding: 1.5em; background: #fff; border-radius: 0.55em; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+.bl-card h3 { margin-bottom: 0.7em; font-size: 1.28em; font-weight: 600; line-height: 1.25; }
+.bl-card b { display: block; font-weight: 600; color: #000000e6; }
+
+.bl-top { position: relative; padding: 0 1.5em 1.7em; }
+.bl-banner { height: 12.6em; margin: 0 -1.5em; background: var(--blue) url("assets/bulla/banner-2.webp") 100% 50% / cover; }
+.bl-face { display: block; width: 9.8em; height: auto; margin: -7.2em 0 0; border: 0.27em solid #fff; border-radius: 50%; }
+.bl-who { display: flex; justify-content: space-between; gap: 2em; margin-top: 0.9em; }
+.bl-name { font-size: 1.72em; font-weight: 600; line-height: 1.2; }
+.bl h2 { font-size: 1.16em; font-weight: 400; line-height: 1.4; text-transform: none; color: inherit; } .bl h2 span { white-space: nowrap; }
+.bl .bl-place { margin-top: 0.55em; font-size: 0.93em; color: var(--soft); } .bl-place b { display: inline; margin-left: 0.5em; color: var(--navy); }
+.bl-link { display: inline-block; margin-top: 0.45em; font-size: 0.93em; font-weight: 600; color: var(--navy); text-decoration: none; } .bl-link:hover { text-decoration: underline; }
+.bl-link svg { width: 0.95em; height: 0.95em; vertical-align: -0.1em; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.bl-tile { flex: none; width: 3.2em; height: auto; }
+.bl-at { display: flex; align-items: center; gap: 0.7em; align-self: flex-start; font-size: 0.95em; font-weight: 600; white-space: nowrap; }
+.bl-follow { position: relative; display: inline-block; margin-top: 1.1em; border-radius: 2em; background: var(--navy); color: #fff; font-weight: 600; cursor: pointer; }
+.bl-follow input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .bl-follow span { display: block; padding: 0.42em 1.3em; } .bl-follow span:last-child { display: none; }
+.bl-follow:has(:checked) { background: #fff; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); } .bl-follow:has(:checked) span { display: none; } .bl-follow:has(:checked) span:last-child { display: block; }
+.bl-follow:has(:focus-visible) { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+.bl-about { max-width: 46em; text-wrap: pretty; }
+.bl-featured .video, .bl-post .video { margin: 0; max-width: none; width: 100%; }
+.bl-featured .video { border-radius: 0.4em; overflow: hidden; }
+.bl .bl-posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8em; margin: 0; }
+.bl-post { display: flex; flex-direction: column; min-width: 0; border-radius: 0.55em; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+.bl-by { display: flex; align-items: center; gap: 0.6em; padding: 0.8em 0.8em 0; } .bl-by p { min-width: 0; font-size: 0.8em; line-height: 1.3; color: var(--soft); } .bl-by b { font-size: 1.15em; }
+.bl-mini { flex: none; width: 2.7em; height: auto; border-radius: 50%; }
+.bl .bl-says { flex: 1; padding: 0.7em 0.9em 0.9em; font-size: 0.93em; line-height: 1.4; text-wrap: pretty; }
+
+.bl-stats + .bl-stats { margin-top: 1.1em; padding-top: 1.1em; border-top: 1px solid var(--line); }
+.bl-stats div + div { margin-top: 0.8em; } .bl-stats dt { font-size: 1.75em; font-weight: 600; line-height: 1.15; color: var(--navy); } .bl-stats dd { font-size: 0.93em; color: var(--soft); }
+.bl-row { display: flex; gap: 0.8em; } .bl-row .bl-tile { align-self: flex-start; } .bl-row p { line-height: 1.4; }
+.bl .bl-did { margin-top: 0.8em; }
+.bl-recs li { display: flex; gap: 0.8em; } .bl-recs svg { flex: none; width: 2.9em; height: 2.9em; } .bl-recs circle { fill: #dfe7ec; } .bl-recs path { fill: #8fa7b5; } .bl-recs p { padding-top: 0.1em; text-wrap: balance; }
+.bl-recs small { margin-top: 0.1em; } .bl-recs i { font-style: normal; color: #d7263d; }
+:is(.bl-recs, .bl-honours) li + li { margin-top: 0.9em; padding-top: 0.9em; border-top: 1px solid var(--line); }
+
+@media (max-width: 860px) {
+  .bl { font-size: 16px; }
+  .bl-page { grid-template-columns: minmax(0, 1fr); gap: var(--g); padding-inline: 0; }
+  .bl-card { border-radius: 0; padding: 1.3em var(--pad); } .bl-top { padding: 0 var(--pad) 1.5em; }
+  .bl-banner { height: max(8em, 26vw); margin-inline: calc(var(--pad) * -1); } .bl-face { width: 8.4em; margin-top: -5.4em; }
+  .bl-who { display: block; } .bl .bl-at { margin-top: 1em; }
+  /* one post at a time, the next one peeking in: swipe sideways */
+  .bl .bl-posts { display: flex; margin-inline: calc(var(--pad) * -1); padding: 1px var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .bl-posts::-webkit-scrollbar { display: none; }
+  .bl-post { flex: 0 0 min(78%, 340px); scroll-snap-align: start; }
+}
 
 /* ---------- Black Heart Rum: four songs, sketched in pen straight onto the page ---------- */
 /* --s: one song's width. --rg: the gap between songs. Reading order: lockup, line, songs, then the awards, kept quiet */
@@ -79,7 +136,7 @@
 .oc-sheet > img { position: absolute; height: auto; }
 .oc-tuna, .oc-tentacle { will-change: transform; }
 .oc-boat { transform-origin: 50% 88%; } .oc-tentacle { transform-origin: 35% 46%; } .oc-tuna { transform-origin: 0 60%; }
-.oc-hold { height: calc(var(--full) * 0.52); }
+.oc-hold { height: calc(var(--full) * 0.98); }
 .oc-scene { --fw: min(calc(var(--full) * 0.272), 27vw); --fh: calc(var(--fw) * 2.7194); --base: calc(var(--full) * 0.872); position: sticky; top: 0; height: var(--full); clip-path: inset(-60% 0 0); }
 .oc-scene > img { position: absolute; height: auto; will-change: transform; }
 .oc-finger { left: 50%; top: calc(var(--base) - var(--fh)); width: var(--fw); margin-left: calc(var(--fw) / -2); }
@@ -113,12 +170,12 @@
 .oc-sand--back { bottom: calc(var(--t) * 0.02); background-image: url("assets/wwf/sand-back-2.webp"); -webkit-mask: linear-gradient(#000 57%, transparent 80%); mask: linear-gradient(#000 57%, transparent 80%); }
 .oc-sand--front { bottom: calc(var(--t) * -0.13); background-image: url("assets/wwf/sand-front-3.webp"); -webkit-mask: linear-gradient(#000 44%, transparent 68%); mask: linear-gradient(#000 44%, transparent 68%); }
 .oc-drift .oc-pic { width: var(--w); max-width: none; margin: var(--up) 0 0 var(--x); }
-.oc-pic--02 { --w: 34%; --x: 61%; --up: -3.5%; --tilt: 1.4deg; }
-.oc-pic--03 { --w: 51%; --x: -4%; --up: -7%; --tilt: -0.9deg; }
-.oc-pic--stink { --w: 67%; --x: 36%; --up: 7%; --tilt: 0.5deg; }
-.oc-pic--04 { --w: 52%; --x: 5%; --up: -8%; --tilt: -1.6deg; }
-.oc-pic--06 { --w: 31%; --x: 65%; --up: -15%; --tilt: 1deg; }
-.oc-pic--05 { --w: 60%; --x: 9%; --up: 7%; --tilt: -0.7deg; z-index: 1; }
+.oc-pic--02 { --w: 37%; --x: 58.5%; --up: 10%; --tilt: 1.2deg; } /* hung beside the next one, both clear of the edges */
+.oc-pic--03 { --w: 50%; --x: 4.5%; --up: -25%; --tilt: -0.9deg; }
+.oc-pic--stink { --w: 64%; --x: 32%; --up: 7%; --tilt: 0.5deg; }
+.oc-pic--04 { --w: 52%; --x: 4.5%; --up: -8%; --tilt: -1.6deg; }
+.oc-pic--06 { --w: 34%; --x: 61%; --up: -28%; --tilt: 1deg; }
+.oc-pic--05 { --w: 60%; --x: 20%; --up: 11%; --tilt: -0.7deg; z-index: 1; }
 .oc-big--our-j { margin-top: -0.6%; } /* the frame above stays clear of the poster */
 /* the pile of emails: the window from the case study film, sized off its own width so it looks the same at any size */
 .oc-heap { height: calc(var(--vw) * 0.91); margin-top: calc(var(--vw) * 0.03); }
@@ -156,8 +213,8 @@
   .oc-film { width: 100%; }
   .oc-awards { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 0.8em 36px; }
   .oc-water { --step: 34px; } .oc-water::before { background-size: 1300px auto; }
-  .oc-pic--02 { --w: 74%; --x: 22%; --up: -5%; } .oc-pic--03 { --w: 88%; --x: -5%; --up: 9%; }
-  .oc-pic--stink { --w: 108%; --x: -4%; --up: 30%; } .oc-pic--04 { --w: 90%; --x: 14%; --up: -9%; }
+  .oc-pic--02 { --w: 72%; --x: 24%; --up: 9%; } .oc-pic--03 { --w: 88%; --x: 4%; --up: 9%; }
+  .oc-pic--stink { --w: 108%; --x: -4%; --up: 30%; } .oc-pic--04 { --w: 88%; --x: 8%; --up: 9%; }
   .oc-pic--06 { --w: 66%; --x: 5%; --up: 9%; } .oc-pic--05 { --w: 96%; --x: 2%; --up: 30%; } .oc-big--our-j { margin-top: 0; }
   .oc-shore { --t: 104vw; } .oc-one { left: calc(var(--px) * 1%); } .oc-one--wide { display: none; }
   .oc-heap { height: calc(var(--vw) * 3.94); margin-top: 8%; } .ml { left: calc(var(--px) * 1%); top: calc(var(--vw) * var(--py) / 100); width: calc(var(--pw) * 1%); --u: calc(var(--vw) * var(--pw) / 10000); }
@@ -175,9 +232,9 @@
 @media (prefers-reduced-motion: reduce) { .oc-hold { display: none; } .oc-pic { rotate: var(--tilt); translate: none; } .ml { translate: none; } }
 
 /* the play button takes each page's own colours */
-.oc { --play: #f08a1c; --on-play: #231f20; } .ng { --play: #e2333f; --on-play: #fff; }
-:is(.oc, .ng) .video:not(.is-loaded) .video-play span, :is(.oc, .ng) .video:not(.is-loaded):hover .video-play span { background: var(--play); color: var(--on-play); border-color: transparent; box-shadow: none; text-shadow: none; animation: none; }
-:is(.oc, .ng) .video:not(.is-loaded) .video-play span::before, :is(.oc, .ng) .video:not(.is-loaded) .video-play span::after { color: var(--on-play); }
+.bl { --play: #004a7f; --on-play: #fff; } .oc { --play: #f08a1c; --on-play: #231f20; } .ng { --play: #e2333f; --on-play: #fff; }
+:is(.bl, .oc, .ng) .video:not(.is-loaded) .video-play span, :is(.bl, .oc, .ng) .video:not(.is-loaded):hover .video-play span { background: var(--play); color: var(--on-play); border-color: transparent; box-shadow: none; text-shadow: none; animation: none; }
+:is(.bl, .oc, .ng) .video:not(.is-loaded) .video-play span::before, :is(.bl, .oc, .ng) .video:not(.is-loaded) .video-play span::after { color: var(--on-play); }
 
 /* ---------- No Ugly Gut: a clean white bench, and the dishes are the only colour ---------- */
 .ng { --full: calc(100svh / var(--wide, 1)); --gap: clamp(8px, 1.4vw, 28px); color: #17120f; background: #fff; }
@@ -224,3 +281,21 @@
 /* past the top and bottom of the page: the same paper and water, not a flat colour */
 .stage-back[data-page="wwf"]::before, .stage-back[data-page="wwf"]::after { content: ""; position: absolute; inset: 0 0 50%; background: url("assets/wwf/sky.webp") 50% 0 / 1000px auto; }
 .stage-back[data-page="wwf"]::after { inset: 50% 0 0; background: url("assets/wwf/sea-water.webp") 50% 100% / 2000px auto; }
+.stage-back[data-page="black-heart"] { background: #e9d8b4 url("assets/blackheart/parchment-7.webp") 50% 0 / 360px; }
+
+/* ---------- Realestate.co.nz: the ads on white, words in their blue ---------- */
+.re { --gap: clamp(8px, 1.4vw, 28px); padding: 0; overflow: clip; color: var(--fg); background: var(--bg); font-family: "Urbanist", var(--font); }
+.re-head { display: flex; justify-content: space-between; align-items: flex-end; gap: clamp(28px, 5vw, 96px); padding: clamp(108px, 10vw, 176px) var(--pad) clamp(44px, 3.6vw, 60px); }
+.re-head h2 { margin: 0 0 0 -0.04em; font: 700 clamp(38px, 5.4vw, 100px)/0.98 "Urbanist", var(--font); letter-spacing: -0.015em; white-space: nowrap; }
+.re-head p { margin: 0 0 0.3em; max-width: 21em; font-size: clamp(17px, 1.45vw, 26px); font-weight: 500; line-height: 1.3; text-wrap: pretty; }
+.re-head b { font-weight: 700; }
+.re-ads { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding: 0 var(--pad); }
+.re-ads img { display: block; grid-column: 1 / -1; width: 100%; height: auto; }
+.re-ads .re-up { grid-column: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 49% 50%; }
+.re-award { margin: clamp(20px, 2vw, 36px) var(--pad) 0; font-size: clamp(17px, 1.45vw, 26px); font-weight: 500; line-height: 1.3; }
+.re .case-next { max-width: none; margin: 0; padding: clamp(36px, 4.6vw, 84px) var(--pad) clamp(24px, 2.6vw, 44px); border: 0; }
+@media (max-width: 760px) {
+  .re-head { display: block; padding-top: 92px; } .re-head h2 { font-size: clamp(36px, 11vw, 76px); } .re-head p { margin-top: 1em; }
+}
+@media (max-width: 700px) { .re-ads { padding: 0; } .re-ads .re-up { grid-column: 1 / -1; } }
+@media (max-height: 520px) and (min-aspect-ratio: 11/10) { .re-head { padding-top: 72px; padding-bottom: 22px; } }

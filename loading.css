@@ -12,22 +12,19 @@
 body:has(.loading.is-up:not(.is-clear)) .stage-panel * { animation-play-state: paused !important; }
 .loading.is-clear > * { opacity: 0; }
 .loading.is-clear:not(.is-up) > * { transition: none; }
-.loading-mark { --u: clamp(1px, 0.55px + 0.042vw, 2.2px); width: calc(var(--w) * var(--u)); --ink: #111; color: var(--ink); }
+.loading-mark { --u: min(clamp(1px, 0.55px + 0.042vw, 2.2px), 0.3vw, 0.34vh); width: calc(var(--w) * var(--u)); --ink: #111; color: var(--ink); }
 .loading-mark img, .loading-mark svg { display: block; width: 100%; height: auto; }
-.loading-mark p { margin: 0; font: 700 calc(21.5 * var(--u))/1.04 "Urbanist", var(--font); letter-spacing: -0.01em; white-space: nowrap; }
 /* by whom and when, out to the two edges of the mark */
 .loading-note { display: flex; justify-content: space-between; margin-top: calc(13 * var(--u)); font: 600 calc(9.5 * var(--u))/1 var(--font); letter-spacing: 0; white-space: nowrap; }
-/* X by Long White: the headline in one ink, the overlaps cut out in the background colour */
-.loading-mark .w95-type--wide { display: none; }
-.loading-mark .w95-type--tall { display: block; margin: 0; }
-.loading-mark .w95-word .sh { display: none; }
-.loading-mark .w95-word .tx { fill: var(--ink); stroke: var(--flood); stroke-width: 26; animation: none; }
-.loading-mark .w95-by { fill: var(--ink); }
 /* No Ugly Gut: the real stacked logo, stamped over a worn ink print of the dish that opens the page */
 .loading-mark { position: relative; }
-.loading-mark img:not(.loading-germ), .loading-note { position: relative; }
-.loading-mark .loading-germ { position: absolute; left: 50%; top: 50%; width: 318%; max-width: none; translate: -50% -50%; opacity: 0.4; }
-.loading-germ ~ .loading-note { position: absolute; left: 0; right: 0; top: calc(50% + 1.68 * var(--w) * var(--u)); margin: 0; } /* clear of the dish, so it stays readable */
-@media (max-height: 520px) { .loading-mark:has(.loading-germ) { --u: min(0.72px, 0.19vh); } } /* phones on their side */
-/* Post-it: one square note, the line in the film's lettering */
-.loading-mark .loading-line { display: grid; place-items: center; aspect-ratio: 1; background: #e5e340; font: 500 calc(18.5 * var(--u))/1.2 "Figtree", var(--font); letter-spacing: -0.005em; }
+/* the credit is set in each project's own lettering */
+[data-mark="abc-know-your-local"] .loading-note { font: 700 calc(13 * var(--u))/1 "Noto Serif Display", Georgia, serif; }
+[data-mark="x-long-white"] .loading-note { font: 700 calc(9.5 * var(--u))/1 Tahoma, Verdana, sans-serif; }
+[data-mark="wwf"] .loading-note, [data-mark="black-heart"] .loading-note { font: 400 calc(12 * var(--u))/1 "IM Fell English", Georgia, serif; }
+[data-mark="no-ugly"] .loading-note { font: 700 calc(12.5 * var(--u))/1 "Mohave", var(--font); letter-spacing: 0.015em; }
+[data-mark="bulla"] .loading-note { font: 600 calc(9.5 * var(--u))/1 "Poppins", var(--font); }
+[data-mark="post-it"] .loading-note { font: 500 calc(10.5 * var(--u))/1 "Figtree", var(--font); }
+[data-mark="realestate"] .loading-note { font: 700 calc(10.5 * var(--u))/1 "Urbanist", var(--font); }
+/* Know Your Local: the credit sits in the space beside Local */
+[data-mark="abc-know-your-local"] .loading-note { position: absolute; left: 59.5%; right: 0; bottom: 0; height: 43%; margin: 0; flex-direction: column; justify-content: space-between; }

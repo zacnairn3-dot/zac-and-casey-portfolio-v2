@@ -4,7 +4,7 @@
   const root = document.documentElement, stage = document.querySelector(".stage");
   // extra wide, short screens (from 2.1:1, fully by 2.35:1): shrink the page until its tallest image fits the height, and centre it.
   // Heights are each project's tallest image when the column is 1680 wide. No Ugly Gut and the awards keep the full width on purpose.
-  const TALLEST = { "abc-know-your-local": 945, "post-it": 945, "black-heart": 945, "bulla": 1183, "hard-rated": 1188, "realestate": 1188, "x-long-white": 1340 };
+  const TALLEST = { "black-heart": 945, "bulla": 945, "abc-know-your-local": 945, "post-it": 945, "hard-rated": 1188, "realestate": 1188, "x-long-white": 1340 };
   const FULL = ["no-ugly", "wwf", "awards"];
   const set = () => {
     const w = (stage && stage.clientWidth) || innerWidth, h = innerHeight;
@@ -220,11 +220,11 @@ const tones = {
   "hard-rated": "#ffce00",   // campaign yellow, same as the project page
   "wwf": "#e9811a",          // the fish finger's orange, same as the project page
   "x-long-white": "#b51eb8", // the sale's purple, same as the project page
-  "realestate": "#1f6fb8",   // signpost blue
+  "realestate": "#1877da",   // the blue of the ads
   "black-heart": "#e9d8b4",  // parchment, same as the project page
   "no-ugly": "#e2333f",      // the red of the headline
   "post-it": "#e5e340",      // campaign lime, from the film and the first note
-  "bulla": "#2f8fb5"         // dairy teal
+  "bulla": "#1597bf"         // Bulla blue, same as the project page
 };
 
 const TOTAL = String(projects.length).padStart(2, "0");
@@ -716,11 +716,11 @@ const skins = {
   "hard-rated":   { bg: "#ffce00", fg: "#111111", accent: "#111111", backing: "#ffce00", layout: "chase",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "9.4cqw", pull: "No.1", pullAt: 1, pullLabel: "selling RTD, three weeks after launch." },
   "wwf":          { bg: "#e4ded4", fg: "#231f20", accent: "#1f6072", backing: ["#e4ded4", "#ddbd86"], layout: "ocean",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "10.5cqw" },
   "x-long-white": { bg: "#ffffff", fg: "#8e3cc7", accent: "#5a1f86", layout: "win95",      wght: 800, wdth: 75,  tcase: "uppercase", nameSize: "9.4cqw", backing: "#3f7fd0" }, // its own Windows 95 desktop: win95.js + win95.css
-  "realestate":   { bg: "#ffffff", fg: "#1f6fb8", accent: "#0c2f55", layout: "drive",      wght: 700, wdth: 100, tcase: "none", nameSize: "9cqw" },
+  "realestate":   { bg: "#ffffff", fg: "#1469c9", accent: "#0a1c86", layout: "sixth",      wght: 700, wdth: 100, tcase: "none", nameSize: "9cqw" },
   "black-heart":  { bg: "#e9d8b4", fg: "#1c1412", accent: "#1c1412", backing: "#e9d8b4", layout: "stamps",    wght: 400, wdth: 100, tcase: "none",      nameSize: "12.5cqw" },
   "no-ugly":      { bg: "#ffffff", fg: "#17120f", accent: "#e2333f", layout: "dishes",     wght: 800, wdth: 75,  tcase: "none",      nameSize: "11.5cqw" },
   "post-it":      { bg: "#ffffff", fg: "#168079", accent: "#168079", layout: "notes",      wght: 700, wdth: 100, tcase: "none",      nameSize: "9.6cqw" },
-  "bulla":        { bg: "#ffffff", fg: "#0d3b4f", accent: "#2f8fb5", layout: "memo",       wght: 700, wdth: 100, tcase: "none",      nameSize: "9.2cqw" }
+  "bulla":        { bg: "#f4f2ee", fg: "#004a7f", accent: "#1597bf", backing: "#f4f2ee", layout: "profile",    wght: 700, wdth: 100, tcase: "none",      nameSize: "9.2cqw" }
 };
 
 /* original order, as written in the projects list above */
@@ -938,7 +938,7 @@ function caseMarkup(p) {
   const next = order[(pos + 1) % order.length];
   const vars = `--bg:${s.bg};--fg:${s.fg};--accent:${s.accent};--t-wght:${s.wght};--t-wdth:${s.wdth}%;--t-case:${s.tcase};${s.tfont ? `--t-font:'${s.tfont}',cursive;` : ""}${s.tls ? `--t-ls:${s.tls};` : ""}--name-size:${s.nameSize};--tone:${tones[p.id]}`;
   if (s.layout === "chase") return hardRatedMarkup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next }); // the helicopter chase: hardrated.js
-  const own = { stamps: blackHeartMarkup, ocean: wwfMarkup, dishes: noUglyMarkup }[s.layout]; // campaigns.js
+  const own = { profile: bullaMarkup, stamps: blackHeartMarkup, ocean: wwfMarkup, dishes: noUglyMarkup, sixth: realestateMarkup }[s.layout]; // campaigns.js
   if (own) return own(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next });
   if (s.layout === "win95") return win95Markup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next });
   return `
@@ -1013,18 +1013,18 @@ let straightIn = false; // arriving on a link to a project
    Post-it's is one lime note on the teal of its write-up, so the note fades and the write-up is already there */
 const lockup = (src, w, h) => `<img src="${src}" width="${w}" height="${h}" alt="" />`;
 const loadingArt = Object.fromEntries(Object.entries({
-  // [size, the mark]
-  "abc-know-your-local": [230, lockup("assets/loading/know-your-local-2.webp", 975, 81)],
-  "x-long-white": [126, W95_HEADLINE],
-  "hard-rated": [170, lockup("assets/loading/hard-rated-1.webp", 1246, 724)],
-  "wwf": [190, lockup("assets/wwf/finger-lettering.svg", 848, 308)],
-  "no-ugly": [112, `<img class="loading-germ" src="assets/loading/no-ugly-dish-2.webp" alt="" width="1000" height="1000" />` + lockup("assets/loading/no-ugly-logo-3.webp", 600, 1040)],
-  "post-it": [250, `<p class="loading-line">A little space to think</p>`],
-  "realestate": [172, `<p>Your Next Rental<br>Starts Here</p>`],
-  "black-heart": [126, lockup("assets/loading/black-heart-2.webp", 671, 965)],
-  "bulla": [134, lockup("assets/bulla/logo.webp", 472, 392)]
+  // [width, the mark]. The widths differ so that every mark covers about the same area
+  "abc-know-your-local": [292, lockup("assets/loading/know-your-local-5.webp", 1232, 370)],
+  "x-long-white": [146, lockup("assets/loading/long-white-2.webp", 660, 1055)],
+  "hard-rated": [250, lockup("assets/loading/hard-rated-1.webp", 1246, 724)],
+  "wwf": [270, lockup("assets/loading/wwf-5.webp", 1300, 750)],
+  "no-ugly": [226, lockup("assets/loading/no-ugly-lockup-1.webp", 1000, 990)],
+  "post-it": [212, lockup("assets/loading/post-it-note-2.webp", 900, 909)],
+  "realestate": [232, lockup("assets/loading/rental-block-2.webp", 1000, 929)],
+  "black-heart": [246, lockup("assets/loading/black-heart-3.webp", 1240, 977)],
+  "bulla": [154, lockup("assets/loading/bulla-tag-3.webp", 900, 1788)]
 }).map(([id, [size, mark]]) => {
-  return [id, () => `<div class="loading-mark" style="--w:${size}">${mark}<div class="loading-note"><span>by Zac&amp;Casey</span><span>${projects.find((x) => x.id === id).year}</span></div></div>`];
+  return [id, () => `<div class="loading-mark" data-mark="${id}" style="--w:${size}">${mark}<div class="loading-note"><span>by Zac&amp;Casey</span><span>${projects.find((x) => x.id === id).year}</span></div></div>`];
 }));
 const loading = document.createElement("div");
 loading.className = "loading";
@@ -1077,7 +1077,7 @@ function openProject(id) {
     // same for the page behind it, once the fade has finished (the home page needs it black until then)
     setTimeout(() => { if (token === openToken && openId === id) { document.body.style.backgroundColor = above; stageBack.style.setProperty("--below", below); document.documentElement.classList.remove("straight-in"); } }, 600);
     // no page scrolls sideways, so a sideways swipe never drags the page off its background
-    const level = (e) => { if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); };
+    const level = (e) => { if (!e.target.closest?.("[data-sideways]") && !e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); };
     stage.addEventListener("wheel", level, { passive: false });
     stageCleanup = [() => stage.removeEventListener("wheel", level), initVideos(stage), initReveal(stage), initPixelTiles(stage), initWin95(stage), initHardRated(stage), initCampaigns(stage)];
     initAudio(stage);

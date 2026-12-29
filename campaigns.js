@@ -1,7 +1,10 @@
 /* =============================================================
-   Project pages built around one idea (styles in campaigns.css):
+   Four project pages, one idea each (styles in campaigns.css):
+   bullaMarkup       Margaret's work profile
+   blackHeartMarkup  four audio players stamped on parchment
    wwfMarkup         the pictures rise out of a torn paper ocean
    noUglyMarkup      the work, and the bacteria enormous
+   realestateMarkup  the ads on white
    initCampaigns() sets the moving parts going and returns its own clean-up.
    ============================================================= */
 const campaignNext = (next) => `<div class="case-next">
@@ -9,6 +12,59 @@ const campaignNext = (next) => `<div class="case-next">
         <a href="#${next.id}" data-go="${next.id}">Next: ${esc(next.client)} →</a>
       </div>`;
 const awardsLine = (p) => p.awards.map((a) => `<span>${esc(a)}</span>`).join(" ");
+
+/* ---------- Bulla: Margaret's work profile, laid out like the real thing: white cards on warm grey ---------- */
+function bullaMarkup(p, { vars, count, next }) {
+  const film = p.media.find((m) => m.type === "embed" && !m.autoplay);
+  const posts = p.media.filter((m) => m.autoplay);
+  // everything here is from the campaign: the words on screen in each film, then the award board's comments and results
+  const says = ["Hi Australia!", "POV: You leave retirement to start your dream job", "Everything I eat in a day\u2026"];
+  const comments = [["SLAY MAMA", 141], ["YAS QUEEN", 14], ["I go through 3\u00a0500g tubs a week", 5]];
+  const views = [["37M+", "views across only 10 videos"], ["85K+", "likes"], ["4.8M", "reach"]];
+  const results = [["+28%", "sales uplift"], ["+230%", "ad recall, above category"], ["+9", "points intention to buy"]];
+  const honours = [["Best Digital Campaign", "Winner", "B&T Awards", 2024], ["Award for Bravery", "Finalist", "B&T Awards", 2024], ["Best Use of Social", "Finalist", "B&T Awards", 2024], ["Community", "Finalist", "AWARD Awards", 2025]];
+  const face = (cls) => `<img class="${cls}" src="assets/bulla/margaret.webp" alt="" width="720" height="720" />`;
+  const logo = `<img class="bl-tile" src="assets/bulla/logo.webp" alt="" width="472" height="392" />`;
+  const job = p.titleLines.map((t) => `<span>${esc(t)}</span>`).join(" ");
+  const card = (title, body, cls = "") => `<section class="bl-card ${cls}">${title ? `<h3>${title}</h3>` : ""}${body}</section>`;
+  const stats = (rows) => `<dl class="bl-stats">${rows.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join("")}</dl>`;
+  return `
+    <section class="case panel stage-panel bl" data-project="${p.id}" data-layout="profile" style="${vars}">
+      ${caseBar(count)}
+      <div class="bl-page">
+        <div class="bl-main">
+          <header class="bl-card bl-top">
+            <div class="bl-banner"></div>
+            <img class="bl-face" src="assets/bulla/margaret.webp" alt="Margaret, smiling, in red glasses" width="720" height="720" />
+            <div class="bl-who">
+              <div>
+                <p class="bl-name">Margaret</p>
+                <h2>${job}</h2>
+                <p class="bl-place">Australia <b>37M+ views</b></p>
+                <a class="bl-link" href="${p.watch}" target="_blank" rel="noopener">Watch her on The Gruen Transfer <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" /></svg></a>
+              </div>
+              <p class="bl-at">${logo}${esc(p.client)}</p>
+            </div>
+            <label class="bl-follow"><input type="checkbox" /><span>Follow</span><span>Following</span></label>
+          </header>
+          ${card("About", `<p class="bl-about">${noWidow(p.line)}</p>`)}
+          ${card("Featured", mediaEmbed(film), "bl-featured")}
+          ${card("Posts", `<div class="reel bl-posts" data-sideways>${posts.map((m, i) => `<article class="bl-post">
+              <div class="bl-by">${face("bl-mini")}<p><b>Margaret</b>${esc(p.title)}</p></div>
+              <p class="bl-says">${says[i]}</p>
+              ${mediaEmbed(m)}
+            </article>`).join("")}</div>`, "bl-activity")}
+        </div>
+        <div class="bl-side">
+          ${card("Analytics", stats(views) + stats(results), "bl-analytics")}
+          ${card("Experience", `<div class="bl-row">${logo}<p><b>${esc(p.title)}</b>${esc(p.client)}<small>${p.year}</small></p></div><p class="bl-did">${esc(p.result)}</p>`)}
+          ${card("Recommendations", `<ul class="bl-recs">${comments.map(([t, n]) => `<li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" /><path d="M24 25a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-15.5 17.300C9.500 34 15.5 29 24 29s14.5 5 15.5 13.300A24 24 0 0 1 24 48a24 24 0 0 1-15.5-5.700Z" /></svg><p>${esc(t)}<small aria-label="${n} likes"><i aria-hidden="true">\u2665</i> ${n}</small></p></li>`).join("")}</ul>`)}
+          ${card("Honours & awards".replace("&", "&amp;"), `<ul class="bl-honours">${honours.map(([t, r, o, y]) => `<li><b>${t}</b>${r}, ${esc(o)}<small>${y}</small></li>`).join("")}</ul>`)}
+        </div>
+      </div>
+      ${campaignNext(next)}
+    </section>`;
+}
 
 /* ---------- Black Heart: four songs, each one a pen sketch with its player ---------- */
 function blackHeartMarkup(p, { vars, count, next }) {
@@ -201,6 +257,24 @@ function noUglyMarkup(p, { vars, count, next }) {
     </section>`;
 }
 
+/* ---------- Realestate.co.nz: the ads on white, words in their blue ---------- */
+function realestateMarkup(p, { vars, count, next }) {
+  const [flatmates, south, surprise, door, friend] = p.media;
+  const alt = { Outdoor: "Flatmates billboard, with a pillow", "South facing": "South facing billboard, with a dead pot plant", Surprise: "Surprise billboard, with a positive pregnancy test", "Next door": "Next door street poster, with a party flat\u2019s Wi-fi", "New friend": "New friend bus stop poster, with a pug" };
+  const pic = (m, cls = "") => `<img class="${cls}" src="${m.src}" alt="${esc(alt[m.title] || m.title)}" width="1800" height="1273" loading="lazy" decoding="async" />`;
+  return `
+    <section class="case panel stage-panel re" data-project="${p.id}" data-layout="sixth" style="${vars}">
+      ${caseBar(count)}
+      <header class="re-head">
+        <h2>Your next rental <br>starts here</h2>
+        <p>${noWidow(p.line).replace("next rental", "next <b>rental</b>").replace(" — ", "&nbsp;— ")}</p>
+      </header>
+      <div class="re-ads">${pic(flatmates)}${pic(south)}${pic(surprise)}${pic(door, "re-up")}${pic(friend, "re-up")}</div>
+      <p class="re-award">${awardsLine(p)}</p>
+      ${campaignNext(next)}
+    </section>`;
+}
+
 /* ---------- moving parts ---------- */
 const SKY = 100 / 2.6; // the sky is 2.6 scenes tall
 function initCampaigns(root) {
@@ -241,7 +315,7 @@ function initCampaigns(root) {
   const tie = () => {
     const h = root.clientHeight, end = Math.max(1, root.scrollHeight - h), top = root.getBoundingClientRect().top - root.scrollTop;
     const track = (e, stops, pose) => runs.push(e.animate([...new Set([0, ...stops, end].map((y) => Math.max(0, Math.min(end, y))))].sort((a, b) => a - b).map((y) => ({ offset: y / end, ...pose(y) })), { timeline: line, fill: "both" }));
-    const at = (y) => Math.max(0, Math.min(1, (y - start) / hold)), swell = (y, late) => Math.sin(y / full * 5.5 - late);
+    const at = (y) => Math.max(0, Math.min(1, (y - start) / hold)), swell = (y, late) => Math.sin(y / full * 3.4 - late);
     const beats = Array.from({ length: 24 }, (_, n) => n * full * 0.095); // enough points to draw the swell, for as long as the scene is in view
     track(sheet, [start, start + hold], (y) => ({ transform: `translate3d(0,${(far * (1 - at(y)) / full * 100).toFixed(3)}%,0)` }));
     track(sky, [start, start + hold], (y) => ({ transform: `translate3d(0,${(-far * at(y) / full * SKY).toFixed(3)}%,0)` }));
@@ -265,7 +339,7 @@ function initCampaigns(root) {
     glide += (y - glide) * (1 - Math.exp(-dt / 130)); // evens out the steps of a mouse wheel
     sway += (y - sway) * (1 - Math.exp(-dt / 360)); // the water takes a moment longer to settle
     if (Math.abs(y - glide) < 0.2) glide = y;
-    const on = Math.max(0, Math.min(1, (glide - start) / hold)), swell = (late) => still ? 0 : Math.sin(sway / full * 5.5 - late); // on: 0 when the sea takes hold, 1 when it lets go
+    const on = Math.max(0, Math.min(1, (glide - start) / hold)), swell = (late) => still ? 0 : Math.sin(sway / full * 3.4 - late); // on: 0 when the sea takes hold, 1 when it lets go
     sheet.style.transform = `translate3d(0,${(far * (1 - on) / full * 100).toFixed(3)}%,0)`; // shares of their own height, which every browser agrees on when the page is enlarged
     sky.style.transform = `translate3d(0,${(-far * on / full * SKY).toFixed(3)}%,0)`;
     waves.forEach((w, n) => {
