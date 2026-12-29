@@ -102,14 +102,16 @@
 .oc-big { display: block; }
 .oc-big img { display: block; width: 100%; height: auto; translate: 0 calc(var(--more, 0) * var(--full) * 0.04); }
 .oc-pic { display: block; min-width: 0; height: auto; rotate: calc(var(--tilt) * (1 + var(--more, 0) * 1.2)); translate: 0 calc(var(--more, 0) * var(--full) * 0.045); }
-/* one finger stays put in the middle while the work drifts past it: big, small, overlapping, off the edge. It sits under everything, so it never covers an ad */
-.oc-drift { --fw: min(calc(var(--full) * 0.28), 44vw); display: flow-root; }
-/* its foot always sits just below the bottom of the screen, so it stands up out of the water */
-.oc-mast { position: absolute; left: 0; right: 0; top: calc(var(--full) * 0.12); bottom: calc(var(--full) * 0.15); } /* starts behind the first ad and stops behind the last */
-.oc-held { position: sticky; top: 0; height: var(--full); overflow: clip; }
-.oc-held img { position: absolute; left: 50%; top: calc(var(--full) * 1.03 - var(--fw) * 2.7194); width: var(--fw); height: auto; margin-left: calc(var(--fw) / -2); }
-.oc-held .oc-wave { --crest: 0.94; }
-.oc-drift > :not(.oc-mast) { position: relative; }
+.oc-drift { display: flow-root; }
+.oc-drift > * { position: relative; }
+/* the end: the sea meets a torn paper beach, with a crowd of fingers stuck in it. One row behind the back dune, one behind the front. --t: how tall the scene is */
+.oc-shore { --t: min(43vw, calc(var(--full) * 0.74)); position: relative; margin-top: calc(var(--step) * -0.4); }
+.oc-shore::before { content: ""; position: absolute; inset: calc(var(--t) * 0.87) 0 0; background: url("assets/wwf/sand-floor-2.webp") 0 0 / calc(var(--t) * 1.3263) auto; }
+.oc-crowd { position: relative; height: var(--t); overflow: clip; }
+.oc-one { position: absolute; left: calc(var(--x) * 1%); bottom: 0; width: calc(var(--t) * var(--w) / 100); height: auto; margin: 0 0 calc(var(--t) * (var(--tip) - var(--w) * 2.7194) / 100) calc(var(--t) * var(--w) / -200); rotate: var(--lean); scale: var(--flip) 1; will-change: translate; }
+.oc-sand { position: absolute; left: 0; right: 0; height: calc(var(--t) * 0.42); background: 0 0 / auto 100% repeat-x; }
+.oc-sand--back { bottom: calc(var(--t) * 0.02); background-image: url("assets/wwf/sand-back-2.webp"); -webkit-mask: linear-gradient(#000 57%, transparent 80%); mask: linear-gradient(#000 57%, transparent 80%); }
+.oc-sand--front { bottom: calc(var(--t) * -0.13); background-image: url("assets/wwf/sand-front-3.webp"); -webkit-mask: linear-gradient(#000 44%, transparent 68%); mask: linear-gradient(#000 44%, transparent 68%); }
 .oc-drift .oc-pic { width: var(--w); max-width: none; margin: var(--up) 0 0 var(--x); }
 .oc-pic--02 { --w: 34%; --x: 61%; --up: -3.5%; --tilt: 1.4deg; }
 .oc-pic--03 { --w: 51%; --x: -4%; --up: -7%; --tilt: -0.9deg; }
@@ -137,8 +139,8 @@
 .ml-frame .ml-gif { position: absolute; left: 11.25%; top: 13.81%; width: 77.51%; height: 71.49%; object-fit: cover; }
 .ml-panda { display: block; width: auto; height: calc(var(--u) * 9); margin: calc(var(--u) * 3.4) auto 0; }
 .ml-send { padding: calc(var(--u) * 2.4) calc(var(--u) * 2.2); } .ml-send b { display: inline-block; padding: calc(var(--u) * 1.5) calc(var(--u) * 5); border-radius: calc(var(--u) * 9); background: #2f56c5; color: #fff; }
-.oc .case-next { margin-top: calc(var(--step) * -0.25); }
-.oc .case-next button, .oc .case-next a { color: #fff; } .oc .case-next .next-amp { color: #f6a24a !important; }
+.oc .case-next { position: relative; }
+.oc .case-next button, .oc .case-next a { color: #231f20; } .oc .case-next .next-amp { color: #b04a06 !important; }
 
 /* taller than wide: laid out like the poster, words above the finger */
 @media (max-aspect-ratio: 11/10) {
@@ -157,6 +159,7 @@
   .oc-pic--02 { --w: 74%; --x: 22%; --up: -5%; } .oc-pic--03 { --w: 88%; --x: -5%; --up: 9%; }
   .oc-pic--stink { --w: 108%; --x: -4%; --up: 30%; } .oc-pic--04 { --w: 90%; --x: 14%; --up: -9%; }
   .oc-pic--06 { --w: 66%; --x: 5%; --up: 9%; } .oc-pic--05 { --w: 96%; --x: 2%; --up: 30%; } .oc-big--our-j { margin-top: 0; }
+  .oc-shore { --t: 104vw; } .oc-one { left: calc(var(--px) * 1%); } .oc-one--wide { display: none; }
   .oc-heap { height: calc(var(--vw) * 3.94); margin-top: 8%; } .ml { left: calc(var(--px) * 1%); top: calc(var(--vw) * var(--py) / 100); width: calc(var(--pw) * 1%); --u: calc(var(--vw) * var(--pw) / 10000); }
   .ml-win .ml-says { font-size: calc(var(--u) * 5.2); } .ml[data-wide] { display: none; }
 }
