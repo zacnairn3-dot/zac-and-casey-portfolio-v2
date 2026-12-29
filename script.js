@@ -51,7 +51,7 @@ const projects = [
       ] },
       { type: "image", title: "684 AM Taylors Arm", src: "assets/abc-kyl-plate-684am-v2.jpg" },
       { type: "imageGrid", items: [
-        { title: "The Silverton car being drawn, from loose pencil to finished ink", src: "assets/abc/silverton-drawn-2.webp" },
+        { title: "The Silverton car being drawn, from loose pencil to finished ink", src: "assets/abc/silverton-drawn-3.webp" },
         { title: "Silverton 999 AM badge with the finished car illustration", src: "assets/silverton-badge.png?v=2" }
       ] }
     ]

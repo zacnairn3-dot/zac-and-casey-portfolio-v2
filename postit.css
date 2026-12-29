@@ -43,7 +43,6 @@
 @media (max-height: 560px) { .note--art img, .note--art svg { top: 44px; height: calc(100% - 44px); } } /* sideways phones: clear of the top bar */
 
 .note--line a { padding: 12px; }
-.note--line a:hover, .note--line a:focus-visible { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1.5px; outline: none; }
 
 /* reduced motion: no folding, the notes stack */
 .pad-page.is-flat { height: auto; }
