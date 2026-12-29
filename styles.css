@@ -170,13 +170,13 @@ sup { font-size: 0.5em; vertical-align: super; }
 
 @keyframes hero-hue {
   0%    { --hero-accent: #b3741a; }
-  12.5% { --hero-accent: #1c7d57; }
-  25%   { --hero-accent: #8e3cc7; }
+  12.5% { --hero-accent: #d9720f; }
+  25%   { --hero-accent: #b51eb8; }
   37.5% { --hero-accent: #1f6fb8; }
-  50%   { --hero-accent: #8c2747; }
-  62.5% { --hero-accent: #c8463a; }
+  50%   { --hero-accent: #a3581c; }
+  62.5% { --hero-accent: #e2333f; }
   75%   { --hero-accent: #c8930c; }
-  87.5% { --hero-accent: #2f8fb5; }
+  87.5% { --hero-accent: #1587ab; }
   100%  { --hero-accent: #b3741a; }
 }
 
@@ -456,10 +456,6 @@ sup { font-size: 0.5em; vertical-align: super; }
 .hero-dog--lola { left: clamp(10px, 3vw, 60px); bottom: clamp(10px, 4vh, 50px); }
 .hero-dog--neal { right: clamp(14px, 8vw, 160px); top: clamp(130px, 20vh, 230px); }
 
-/* hover preview */
-.peek { position: fixed; top: 0; left: 0; z-index: 600; width: clamp(200px, 20vw, 320px); aspect-ratio: 4 / 3; pointer-events: none; opacity: 0; transition: opacity 0.2s; border: 1px solid rgba(255,255,255,0.7); box-shadow: 0 24px 60px rgba(0,0,0,0.5); background: #000; }
-.peek.is-visible { opacity: 1; }
-.peek canvas { display: block; width: 100%; height: 100%; }
 
 /* ---- Open project (the stage) ---- */
 .stage { position: fixed; inset: 0; z-index: 700; overflow: hidden auto; overscroll-behavior: none contain; visibility: hidden; opacity: 0; transition: opacity 0.5s var(--ease), visibility 0s linear 0.5s; background: none; }
@@ -548,7 +544,7 @@ body.stage-open { overflow: hidden; }
   .shiny-title .shiny-word { animation: none !important; }
   .hero-dog--lola, .hero-dog--neal, .hero-dog-mouth, .hero-dog img, .hero-plate { animation: none !important; }
   html { animation: none !important; }
-  .peek, .stage, .word, .amp, .pixel-veil { transition: none !important; }
+  .stage, .word, .amp, .pixel-veil { transition: none !important; }
   .home.is-opening .word:not(.is-chosen) .w, .home.is-opening .amp { transform: none !important; }
   [data-layout] .case-media > *, [data-layout] .screens > *, [data-layout] .reel > * { transform: none !important; }
 }
@@ -798,7 +794,6 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
   --plate-w: clamp(170px, 15vw, 285px); --dog-w: clamp(66px, 7vw, 116px);
 }
 .home-inner { max-width: none; }
-.peek { width: calc(clamp(200px, 20vw, 320px) * var(--wide-home, 1)); }
 /* Neal is black on black with more empty space around him, so he runs a little bigger than Lola on tablets and phones */
 .home .hero-dog--neal { --dog-w: var(--neal-w); }
 .home { --dog-w: clamp(72px, 7vw, 116px); --neal-w: clamp(84px, 7vw, 116px); }

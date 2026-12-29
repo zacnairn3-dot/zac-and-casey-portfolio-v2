@@ -117,7 +117,7 @@
 .oc-pic--04 { --w: 52%; --x: 5%; --up: -8%; --tilt: -1.6deg; }
 .oc-pic--06 { --w: 31%; --x: 65%; --up: -15%; --tilt: 1deg; }
 .oc-pic--05 { --w: 60%; --x: 9%; --up: 7%; --tilt: -0.7deg; z-index: 1; }
-.oc-big--our-i { margin-top: -5%; }
+.oc-big--our-j { margin-top: -0.6%; } /* the frame above stays clear of the poster */
 /* the pile of emails: the window from the case study film, sized off its own width so it looks the same at any size */
 .oc-heap { height: calc(var(--vw) * 0.91); margin-top: calc(var(--vw) * 0.03); }
 .ml { --u: calc(var(--vw) * var(--w) / 10000); position: absolute; left: calc(var(--x) * 1%); top: calc(var(--vw) * var(--y) / 100); width: calc(var(--w) * 1%); rotate: var(--r); translate: 0 calc(var(--more, 0) * (var(--n) + 1) * var(--full) * 0.05); }
@@ -156,7 +156,7 @@
   .oc-water { --step: 34px; } .oc-water::before { background-size: 1300px auto; }
   .oc-pic--02 { --w: 74%; --x: 22%; --up: -5%; } .oc-pic--03 { --w: 88%; --x: -5%; --up: 9%; }
   .oc-pic--stink { --w: 108%; --x: -4%; --up: 30%; } .oc-pic--04 { --w: 90%; --x: 14%; --up: -9%; }
-  .oc-pic--06 { --w: 66%; --x: 5%; --up: 9%; } .oc-pic--05 { --w: 96%; --x: 2%; --up: 30%; } .oc-big--our-i { margin-top: -7%; }
+  .oc-pic--06 { --w: 66%; --x: 5%; --up: 9%; } .oc-pic--05 { --w: 96%; --x: 2%; --up: 30%; } .oc-big--our-j { margin-top: 0; }
   .oc-heap { height: calc(var(--vw) * 3.94); margin-top: 8%; } .ml { left: calc(var(--px) * 1%); top: calc(var(--vw) * var(--py) / 100); width: calc(var(--pw) * 1%); --u: calc(var(--vw) * var(--pw) / 10000); }
   .ml-win .ml-says { font-size: calc(var(--u) * 5.2); } .ml[data-wide] { display: none; }
 }

@@ -149,7 +149,7 @@ function wwfMarkup(p, { vars, count, next }) {
           ${mailHeap()}
           <img class="oc-pic oc-pic--stink" src="assets/wwf/loose-stink.webp" alt="Kick up a stink, on a building in central Wellington" width="2300" height="1617" decoding="async" />
           ${framed("04")}${framed("06")}${framed("05")}
-          ${big("our-i", 2500, 1550, 1375, 1550, "Our Government is acting fishy, on a wall beside Parliament")}
+          ${big("our-j", 2500, 1550, 1375, 1550, "Our Government is acting fishy, on a wall beside Parliament")}
         </div>
         ${campaignNext(next)}
       </div>
