@@ -59,7 +59,7 @@ function bullaMarkup(p, { vars, count, next }) {
           </header>
           ${card("About", `<p class="bl-about">${noWidow(p.line)}</p>`)}
           ${card("Featured", mediaEmbed(film), "bl-featured")}
-          ${card("Posts", `<div class="reel bl-posts" data-sideways>${posts.map((m, i) => post(says[i], mediaEmbed(m))).join("")}${more.map(([id, pic, t]) => post(t, `<div class="bl-tok"><img src="assets/bulla/post-${pic}.webp" alt="" width="720" height="1280" loading="lazy" decoding="async" /><button type="button" data-tok="${id}" aria-label="Play: ${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600L19 12Z" /></svg></button></div>`)).join("")}</div>`, "bl-activity")}
+          ${card("Posts", `<div class="reel bl-posts" data-sideways>${posts.map((m, i) => post(says[i], mediaEmbed(m))).join("")}${more.map(([id, pic, t]) => post(t, mediaEmbed({ src: `https://www.tiktok.com/player/v1/${id}`, title: t, orientation: "portrait", autoplay: true, poster: `assets/bulla/post-${pic}.webp` }))).join("")}</div>`, "bl-activity")}
         </div>
         <div class="bl-side">
           ${card("Analytics", stats(views) + stats(results), "bl-analytics")}
@@ -373,13 +373,6 @@ function initCampaigns(root) {
     });
     audio.addEventListener("pause", () => words.classList.remove("is-open")); // also fires when the song ends
   });
-  // Bulla: press play and TikTok's own player takes the still's place. One at a time, and it stops when the page closes
-  const toks = [...root.querySelectorAll("[data-tok]")], hush = () => toks.forEach((b) => b.parentElement.querySelector("iframe")?.remove());
-  toks.forEach((b) => b.addEventListener("click", () => {
-    hush();
-    b.insertAdjacentHTML("afterend", `<iframe src="https://www.tiktok.com/player/v1/${b.dataset.tok}?autoplay=1&rel=0&description=0&music_info=0" title="${b.getAttribute("aria-label").replace("Play: ", "")}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`);
-  }));
-  if (toks.length) return hush;
   // WWF: the finger rises, the waves slide past each other, and each picture lifts and straightens. Only ever moves with the scroll.
   const rise = root.querySelector(".oc-rise");
   if (!rise) return () => {};
