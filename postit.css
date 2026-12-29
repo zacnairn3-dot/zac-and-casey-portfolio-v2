@@ -8,6 +8,7 @@
   padding: 0; height: calc(var(--h) * var(--notes)); font-family: "Figtree", var(--font); font-weight: 500; color: #111;
 }
 .pad { position: sticky; top: 0; height: var(--h); overflow: hidden; isolation: isolate; touch-action: pinch-zoom; }
+.stage.is-pinned .pad { position: relative; top: calc(-1 * var(--held, 0px)); } /* closing on a phone: the note you are on stays put while it fades */
 .note { position: absolute; inset: 0; background: var(--sheet); display: grid; padding: clamp(56px, 11svh, 104px) var(--pad); }
 .note.is-under { visibility: hidden; }
 .pad-flap { position: absolute; inset: 0; pointer-events: none; clip-path: polygon(0 0); }

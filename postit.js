@@ -40,7 +40,7 @@ function startPad(page, stage) {
   let W = 0, H = 0, step = 1, now = -1, timer = 0, raf = 0, grow = 0, grown = 0, growing = 0, moving = false, target = 0;
 
   notes.forEach((n, i) => { n.style.zIndex = notes.length - i; });
-  const ends = () => { stage.style.backgroundImage = still.matches ? "" : `linear-gradient(${notes[0].dataset.colour} 50%, ${notes[last].dataset.colour} 50%)`; };
+  const ends = () => { stage.style.backgroundImage = still.matches || flowing() ? "" : `linear-gradient(${notes[0].dataset.colour} 50%, ${notes[last].dataset.colour} 50%)`; };
 
   /* a flat 45 degree fold from the bottom right corner. d is how far it has travelled */
   function fold(note, d) {
@@ -54,6 +54,9 @@ function startPad(page, stage) {
     note.style.clipPath = d > 0 ? poly(inside) : "none";
     flap.style.clipPath = d > 0 ? poly(cut.map(([x, y]) => [k - y, k - x])) : "polygon(0 0)"; // the lifted piece, mirrored over the fold
   }
+  // phones: the project is the page itself, so its height is whatever the browser's bars leave right now
+  const tall = () => flowing() ? innerHeight : stage.clientHeight;
+  const resolve = (n) => n?.querySelectorAll(".is-unresolved:not([data-on])").forEach((m) => { m.dataset.on = ""; pixelIn(m); });
   const place = () => Math.max(0, Math.min(last, stage.scrollTop / step));
   function draw() {
     if (still.matches || !W) return;
@@ -72,6 +75,13 @@ function startPad(page, stage) {
     }
     const sheet = notes[Math.min(last, f > 0.8 ? i + 1 : i)].dataset.colour;
     page.style.setProperty("--sheet", sheet);
+    if (f > 0.12) resolve(notes[i + 1]);
+    if (i || f) resolve(notes[i]);
+    if (flowing()) { // whatever a sliding bar uncovers is the note's own colour
+      page.style.setProperty("--bg", sheet);
+      ["--above", "--below"].forEach((k) => stageBack.style.setProperty(k, sheet));
+      stageBack.dataset.ends = `${sheet}|${sheet}`;
+    }
     pad.style.setProperty("--amp", sheet === PAD.teal ? PAD.yellow : "#168079"); // the "&" is teal, so on the teal note it turns lime
     // the corner starts lifted; each new note's corner lifts as it lands
     const lifted = i === last ? 0 : rest * grown;
@@ -182,11 +192,11 @@ function startPad(page, stage) {
   corner.addEventListener("pointerleave", () => lift(1));
 
   const measure = () => {
-    if (!page.isConnected || !pad.offsetWidth) return;
+    if (!page.isConnected || !pad.offsetWidth || stage.matches(".is-pinned")) return; // pinned: closing, so it holds still
     const keep = now < 0 ? 0 : Math.round(place()), wide = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--wide")) || 1;
     page.classList.toggle("is-flat", still.matches);
-    page.style.setProperty("--h", `${stage.clientHeight / wide}px`);
-    W = pad.offsetWidth; H = still.matches ? stage.clientHeight / wide : pad.offsetHeight; step = stage.clientHeight;
+    page.style.setProperty("--h", `${tall() / wide}px`);
+    W = pad.offsetWidth; H = still.matches ? tall() / wide : pad.offsetHeight; step = tall();
     ends();
     if (still.matches) { notes.forEach((n) => { n.style.clipPath = "none"; n.classList.remove("is-under"); }); return; }
     halt();
@@ -197,9 +207,10 @@ function startPad(page, stage) {
   setTimeout(() => { if (page.isConnected) lift(1); }, loading.classList.contains("is-up") ? LOADING_HOLD + 800 : 900); // once the page can be seen
   const watch = new ResizeObserver(measure);
   watch.observe(stage);
+  window.addEventListener("resize", measure);
   still.addEventListener?.("change", measure);
   return () => {
-    watch.disconnect(); still.removeEventListener?.("change", measure); clearTimeout(timer);
+    watch.disconnect(); window.removeEventListener("resize", measure); still.removeEventListener?.("change", measure); clearTimeout(timer);
     [raf, growing].forEach(cancelAnimationFrame);
     live.forEach(([n, f]) => stage.removeEventListener(n, f));
     stage.style.backgroundImage = "";
