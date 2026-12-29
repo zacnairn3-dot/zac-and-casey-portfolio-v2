@@ -439,7 +439,7 @@ sup { font-size: 0.5em; vertical-align: super; }
 .sentence:has(.word:hover) .word:not(:hover), .sentence:has(.word:focus-visible) .word:not(:focus-visible) { opacity: 0.36; }
 .js .sentence li { animation: word-in 0.9s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
 /* until the brand font has loaded (see brandFontReady in script.js): keep the list hidden, and start its entrance only once it shows */
-.fonts-pending .sentence, .fonts-pending .home-contact { visibility: hidden; }
+.fonts-pending :is(.sentence, .home-contact, .hud, .corner-pill) { visibility: hidden; }
 .fonts-pending .sentence li { animation: none !important; }
 @keyframes word-in { from { opacity: 0; transform: translateY(0.25em); } to { opacity: 1; transform: none; } }
 
@@ -458,9 +458,14 @@ sup { font-size: 0.5em; vertical-align: super; }
 
 
 /* ---- Open project (the stage) ---- */
-.stage { position: fixed; inset: 0; z-index: 700; overflow: hidden auto; overscroll-behavior: none contain; visibility: hidden; opacity: 0; transition: opacity 0.5s var(--ease), visibility 0s linear 0.5s; background: none; }
-.stage-back { position: fixed; inset: 0; z-index: 699; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.5s var(--ease), visibility 0s linear 0.5s; background: linear-gradient(var(--above, #0b0b0b) 50%, var(--below, #0b0b0b) 50%); }
-.stage.is-open, .stage-back.is-open { visibility: visible; opacity: 1; transition-delay: 0s; }
+.stage { position: fixed; inset: 0; z-index: 700; overflow: hidden auto; overscroll-behavior: none contain; visibility: hidden; opacity: 0; transition: opacity 0.2s linear, visibility 0s linear 0.2s; background: none; }
+.stage-back { position: fixed; inset: 0; z-index: 699; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.3s linear 0.2s, visibility 0s linear 0.5s; background: linear-gradient(var(--above, #0b0b0b) 50%, var(--below, #0b0b0b) 50%); }
+/* one after the other, so two sets of words never show at once: the plain colour covers the home page, then the project comes up on it. Closing runs the other way */
+.stage.is-open { visibility: visible; opacity: 1; transition: opacity 0.3s linear 0.24s, visibility 0s; }
+.stage-back.is-open { visibility: visible; opacity: 1; transition: opacity 0.24s linear, visibility 0s; }
+.stage.is-waiting .stage-panel { visibility: hidden; } /* the project's own font is still on its way */
+body.stage-closing :is(.hud, .corner-pill) { opacity: 0; transition: none; }
+.straight-in :is(.home, .hud, .corner-pill) { visibility: hidden; } /* a link straight to a project never flashes the home page first */
 body.stage-open { overflow: hidden; }
 
 .stage-panel {
@@ -544,7 +549,7 @@ body.stage-open { overflow: hidden; }
   .shiny-title .shiny-word { animation: none !important; }
   .hero-dog--lola, .hero-dog--neal, .hero-dog-mouth, .hero-dog img, .hero-plate { animation: none !important; }
   html { animation: none !important; }
-  .stage, .word, .amp, .pixel-veil { transition: none !important; }
+  .stage, .stage-back, .word, .amp, .pixel-veil { transition: none !important; }
   .home.is-opening .word:not(.is-chosen) .w, .home.is-opening .amp { transform: none !important; }
   [data-layout] .case-media > *, [data-layout] .screens > *, [data-layout] .reel > * { transform: none !important; }
 }
