@@ -342,7 +342,6 @@ sup { font-size: 0.5em; vertical-align: super; }
 .sound-on .video-sound span { background: #fff; color: #111; }
 .video-sound:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
 @media (max-width: 560px) {
-  .award-tally li { flex-basis: 50%; }
 }
 
 /* reel of portrait videos */
@@ -382,17 +381,6 @@ sup { font-size: 0.5em; vertical-align: super; }
   background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--fg);
   animation: shimmer 5s linear infinite;
 }
-.award-tally { list-style: none; max-width: var(--maxw); margin: clamp(32px, 5vh, 72px) auto 0; display: flex; flex-wrap: wrap; border-block: 1px solid var(--rule); }
-.award-tally li { flex: 1 1 0; min-width: 150px; padding: clamp(18px, 2.6vw, 40px) clamp(10px, 1.4vw, 24px) clamp(18px, 2.6vw, 40px) 0; display: grid; gap: 10px; align-content: end; }
-.award-tally b { font-weight: 800; font-size: clamp(64px, 10vw, 168px); line-height: 0.8; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
-.award-tally span { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-dim); }
-.award-board { max-width: var(--maxw); margin: clamp(40px, 6vh, 90px) auto 0; column-count: 3; column-gap: clamp(12px, 1.4vw, 20px); }
-.award-card { break-inside: avoid; -webkit-column-break-inside: avoid; margin: 0 0 clamp(12px, 1.4vw, 20px); border: 1px solid var(--rule); padding: clamp(16px, 1.6vw, 26px); display: flex; flex-direction: column; gap: 14px; background: rgba(255,255,255,0.04); }
-.award-card h3 { font-size: clamp(22px, 2.3vw, 36px); line-height: 0.95; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; }
-.award-card ul { list-style: none; display: grid; gap: 12px; }
-.award-card li { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid var(--rule); }
-.award-card li strong { font-weight: 700; }
-.award-card li span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.03em; color: var(--fg-dim); line-height: 1.4; }
 
 /* =============================================================
    CONTACT
@@ -556,12 +544,10 @@ body.stage-open { overflow: hidden; }
 
 @media (max-width: 900px) {
   .screens { grid-template-columns: 1fr; }
-  .award-tally li { flex-basis: 33%; }
   [data-layout="ballad"] .track { grid-template-columns: 1fr; }
   [data-layout="billboard"] .case-media > .media-unit--portrait, [data-layout="billboard"] .case-media > .media-unit--portrait ~ .media-unit, [data-layout="billboard"] .case-pull--quote { grid-column: 1 / -1; grid-row: auto; }
     [data-layout="memo"] .reel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .video--portrait { grid-column: span 6; }
-  .award-board { column-count: 2; }
   .tracks { grid-template-columns: 1fr; }
   .track { grid-template-columns: 1fr; }
   .track-lyrics { columns: 1; }
@@ -572,7 +558,6 @@ body.stage-open { overflow: hidden; }
 }
 @media (max-width: 560px) {
   .hud-label { display: none; }
-  .award-board { column-count: 1; }
   .video--portrait { grid-column: span 12; }
   .hero-dog img { filter: drop-shadow(0 3px 8px rgba(0,0,0,0.3)); }
   .hero-dog--neal { top: auto; bottom: clamp(70px, 12vh, 120px); }
@@ -687,15 +672,6 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 .case-next .next-amp { color: #0b0b0b; } /* bottom BACK&HOME: same dark "&" as the pill */
 [data-project="black-heart"] .case-pill span, [data-project="bulla"] .case-pill span,
 [data-project="black-heart"] .case-next .next-amp, [data-project="bulla"] .case-next .next-amp { color: var(--tone); }
-[data-layout="awards"] .case-next .next-amp { color: var(--hero-accent); } /* on dark, the "&" cycles like the wordmark's */
-/* Shiny Nonsense sits on dark, like home: light wordmark, and the "&" and pill cycle through the palette */
-[data-layout="awards"] .case-mark { color: var(--fg); }
-[data-layout="awards"] .case-mark .case-amp { color: var(--hero-accent); }
-[data-layout="awards"] .case-pill { background: var(--hero-accent); color: #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
-/* no page heading: the medal count leads, where a project title would start */
-[data-layout="awards"] .award-tally { margin-top: clamp(8px, 1.4vh, 18px); border-top: 0; }
-[data-layout="awards"] .award-tally li { padding-top: 0; }
-.award-sub { margin-top: clamp(16px, 2vw, 28px); }
 .stage-panel .case-name { margin-top: clamp(8px, 1.4vh, 18px); } /* first line sits where the home list starts */
 @media (max-width: 560px) {
   .case-top { top: 14px; }
@@ -747,7 +723,7 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 @media (max-width: 560px) { .home-contact .contact-links { font-size: 11px; } }
 
 /* wide screens: keep project and awards content on the left page margin, in line with the top bar (Black Heart stays centred on purpose) */
-.panel-head, .case-head, .case-media, .case-next, .award-tally, .award-board { margin-left: 0; margin-right: auto; }
+.panel-head, .case-head, .case-media, .case-next { margin-left: 0; margin-right: auto; }
 [data-layout="ballad"] .case-head, [data-layout="ballad"] .case-media, [data-layout="ballad"] .case-next { margin-left: auto; }
 
 /* Measure the settled layout without restarting any entrance or floating animation. */
@@ -803,3 +779,28 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 .home .hero-dog--neal { --dog-w: var(--neal-w); }
 .home { --dog-w: clamp(72px, 7vw, 116px); --neal-w: clamp(84px, 7vw, 116px); }
 @media (max-width: 560px) { .home { --plate-w: 130px; --dog-w: 58px; --neal-w: 68px; --plate-bottom: calc(16px + var(--contact-h, 80px) + 10px); } }
+
+/* ---------- Awards: one flat block of colour per metal ---------- */
+[data-layout="awards"] { padding: 0; overflow: clip; background: #1d1d1d; }
+[data-layout="awards"] .case-head { max-width: none; margin: 0 0 -1px; padding: 0 var(--pad) 1px; background: var(--bg); }
+[data-layout="awards"] .case-head h2 { max-width: 17em; margin: 0; padding-top: clamp(92px, 9vw, 168px); font: 700 clamp(28px, 3.7vw, 74px)/1.02 var(--font); letter-spacing: -0.035em; text-wrap: balance; color: #111; }
+.aw { --ink: #111; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(20px, 3vw, 60px); padding: clamp(34px, 4.4vw, 88px) var(--pad); background: var(--metal); color: var(--ink); }
+.aw--gold { --metal: #f2b21b; } .aw--silver { --metal: #c9ced2; } .aw--bronze { --metal: #c87a45; } .aw--best { --metal: #f6f5f1; } .aw--shortlisted { --metal: #1d1d1d; --ink: #f6f5f1; }
+.aw h3 { position: sticky; top: clamp(60px, 5vw, 84px); align-self: start; margin: 0; font-family: var(--font); font-weight: 800; letter-spacing: -0.03em; text-transform: none; }
+.aw h3 b { display: block; margin-left: -0.022em; font-size: clamp(120px, 21vw, 420px); font-weight: 800; line-height: 0.76; letter-spacing: -0.045em; font-variant-numeric: lining-nums; }
+.aw h3 span { display: block; margin-top: 0.55em; font-size: clamp(24px, 2.5vw, 50px); line-height: 1; }
+.aw ul { list-style: none; margin: 0; padding: 0; }
+.aw li { padding: clamp(16px, 1.5vw, 30px) 0; border-top: 1.5px solid color-mix(in srgb, var(--ink) 24%, transparent); }
+.aw li:first-child { border-top: 0; padding-top: 0; } .aw li:last-child { padding-bottom: 0; }
+.aw strong { display: block; margin-bottom: 0.28em; font-weight: 800; font-size: clamp(24px, 2.5vw, 50px); line-height: 1; letter-spacing: -0.03em; }
+.aw p { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.2em; margin: 0; padding: 0.16em 0; font: 500 clamp(16px, 1.32vw, 26px)/1.35 var(--font); letter-spacing: -0.005em; color: inherit; } .aw p b { font-weight: 800; white-space: nowrap; }
+.aw time { font-variant-numeric: tabular-nums; }
+[data-layout="awards"] .case-next { max-width: none; margin: 0; padding: clamp(10px, 1.4vw, 28px) var(--pad) clamp(34px, 4vw, 70px); border: 0; background: #1d1d1d; color: #f6f5f1; }
+[data-layout="awards"] .case-mark { color: #111; } [data-layout="awards"] .case-mark .case-amp { color: #9c4a0c; }
+[data-layout="awards"] .case-pill { background: #111; color: #f2b21b; } [data-layout="awards"] .case-pill span { color: #fff; }
+[data-layout="awards"] .case-next button { font: 800 clamp(18px, 1.5vw, 30px)/1 var(--font); letter-spacing: -0.01em; color: #f6f5f1; } [data-layout="awards"] .case-next .next-amp { color: #f2b21b; }
+@media (max-width: 760px) {
+  .aw { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 40px 34px; }
+  .aw h3 { position: static; } .aw h3 b { font-size: clamp(130px, 43vw, 300px); }
+  .aw--gold { padding-top: 46px; }
+}

@@ -119,7 +119,7 @@ function win95Markup(p, { vars, count, next }) {
           ${w95Loose("is-front", pic("seq-03", "Billboard 3.bmp", "2500 / 1666"), [43, -9, 57], [12, -8, 88])}
           ${w95Loose("", w95Window({ title: "Gary dancing.avi", body: w95Player(get("1132863466")) }), [6, 5, 78], [0, 7, 100])}
           ${w95Walk}
-          ${w95Loose("w95-laptop", `<img src="${get("seq-04").src}" alt="The Sugar Liquidation Sale website on an old laptop" width="1920" height="1250" loading="lazy" draggable="false" />`, [1, -5, 98], [-18, -4, 136])}
+          ${w95Loose("w95-laptop", `<picture><source type="image/avif" srcset="assets/xlong-seq-04.avif" /><img src="${get("seq-04").src}" alt="The Sugar Liquidation Sale website on an old laptop" width="1920" height="1250" loading="lazy" draggable="false" /></picture>`, [1, -5, 98], [-18, -4, 136])}
           ${w95Loose("is-front", w95Window({ title: "Sugar pour.avi", body: w95Player(get("1195854720")) }), [13, -9, 87], [0, -13, 100])}
           ${w95Loose("is-front", w95Pulse("unx", 1000, 573), [-1, -9, 38], [-2, -6, 66])}
           ${w95Merch()}
