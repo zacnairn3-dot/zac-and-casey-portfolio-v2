@@ -1009,6 +1009,31 @@ function fontsReady() {
 }
 let straightIn = false; // arriving on a link to a project
 
+/* between projects: the colour of the project's "&" on the home page, one small mark in black, and a tiny "by Zac&Casey" set to its width (loading.css).
+   Post-it has none: its first note already is a flat colour with one line on it */
+const lockup = (src, w, h) => `<img src="${src}" width="${w}" height="${h}" alt="" />`;
+const loadingArt = Object.fromEntries(Object.entries({
+  // [size, the mark]
+  "abc-know-your-local": [230, lockup("assets/loading/know-your-local-2.webp", 975, 81)],
+  "x-long-white": [126, W95_HEADLINE],
+  "hard-rated": [170, lockup("assets/loading/hard-rated-1.webp", 1246, 724)],
+  "wwf": [190, lockup("assets/wwf/finger-lettering.svg", 848, 308)],
+  "no-ugly": [112, `<img class="loading-germ" src="assets/loading/no-ugly-dish-2.webp" alt="" width="1000" height="1000" />` + lockup("assets/loading/no-ugly-logo-3.webp", 600, 1040)],
+  "realestate": [172, `<p>Your Next Rental<br>Starts Here</p>`],
+  "black-heart": [126, lockup("assets/loading/black-heart-2.webp", 671, 965)],
+  "bulla": [134, lockup("assets/bulla/logo.webp", 472, 392)]
+}).map(([id, [size, mark]]) => {
+  return [id, () => `<div class="loading-mark" style="--w:${size}">${mark}<div class="loading-note"><span>by Zac&amp;Casey</span><span>${projects.find((x) => x.id === id).year}</span></div></div>`];
+}));
+const loading = document.createElement("div");
+loading.className = "loading";
+loading.setAttribute("aria-hidden", "true");
+document.body.append(loading);
+const pauseFor = (ms) => new Promise((r) => setTimeout(r, ms));
+const LOADING_HOLD = 850; // how long the lockup is held, at the least
+const pictureReady = (el) => Promise.race([Promise.all([...el.querySelectorAll("img")].map((i) => i.decode().catch(() => {}))), pauseFor(1500)]);
+function dropLoading() { loading.classList.add("is-clear"); loading.classList.remove("is-up", "is-instant"); }
+
 const setHud = (text) => { if (hudLabel) hudLabel.textContent = text; };
 
 function openProject(id) {
@@ -1017,20 +1042,26 @@ function openProject(id) {
   if (!p || !stage || openId === id) return;
   const wasOpen = !!openId;
   if (!wasOpen && !homeTrigger) homeTrigger = document.activeElement;
-  releaseStage();
   openId = id;
   homeReturning = false;
   const token = ++openToken;
-  stage.innerHTML = id === "awards" ? awardsMarkup() : caseMarkup(p);
-  document.body.classList.toggle("is-awards", id === "awards");
-  // a still sheet behind the page, matching its top edge above and its bottom edge below, so bouncing past either end never shows a bar of another colour
-  const panel = stage.querySelector(".stage-panel");
-  const [above, below = above] = [].concat(skins[id]?.backing || panel.style.getPropertyValue("--bg") || getComputedStyle(panel).backgroundColor);
-  stageBack.style.setProperty("--above", above);
-  stageBack.style.setProperty("--below", above); // one flat colour while it opens
-  stageBack.dataset.ends = `${above}|${below}`;
-  stageBack.dataset.page = id;
-  stage.scrollTop = 0;
+  const current = () => token === openToken && openId === id;
+  let above, below;
+  const build = () => {
+    releaseStage();
+    stage.innerHTML = id === "awards" ? awardsMarkup() : caseMarkup(p);
+    document.body.classList.toggle("is-awards", id === "awards");
+    // a still sheet behind the page, matching its top edge above and its bottom edge below, so bouncing past either end never shows a bar of another colour
+    const panel = stage.querySelector(".stage-panel");
+    [above, below = above] = [].concat(skins[id]?.backing || panel.style.getPropertyValue("--bg") || getComputedStyle(panel).backgroundColor);
+    stageBack.style.setProperty("--above", above);
+    stageBack.style.setProperty("--below", above); // one flat colour while it opens
+    stageBack.dataset.ends = `${above}|${below}`;
+    stageBack.dataset.page = id;
+    stage.scrollTop = 0;
+  };
+  const withLoading = !!loadingArt[id] && !reduceMotion;
+  if (!withLoading) { dropLoading(); build(); }
   home?.classList.add("is-opening");
   home?.querySelectorAll(".word").forEach((w) => w.classList.toggle("is-chosen", w.dataset.id === id));
   document.body.classList.remove("stage-closing");
@@ -1053,6 +1084,30 @@ function openProject(id) {
     stage.focus({ preventScroll: true });
     setHomeInert(true);
   };
+  if (withLoading) {
+    (async () => {
+      if (!wasOpen && !straightIn) await pauseFor(180); // the sentence starts to break apart, then the colour comes over it
+      if (!current()) return;
+      loading.innerHTML = loadingArt[id]();
+      loading.style.setProperty("--flood", tones[id]);
+      loading.classList.remove("is-clear");
+      loading.classList.toggle("is-instant", straightIn);
+      const art = pictureReady(loading);
+      if (straightIn) loading.offsetHeight;
+      loading.classList.add("is-up");
+      await Promise.all([pauseFor(240), art]);
+      if (!current()) return;
+      build(); // swapped while it is fully covered
+      show();
+      await Promise.all([fontsReady(), pauseFor(LOADING_HOLD)]);
+      if (!current()) return;
+      loading.classList.remove("is-instant");
+      loading.classList.add("is-clear");
+      await pauseFor(130);
+      if (current()) dropLoading();
+    })();
+    return;
+  }
   const ready = fontsReady();
   if (ready !== true && wasOpen) stage.classList.add("is-waiting");
   const pause = reduceMotion || wasOpen || straightIn ? 0 : 460; // let the sentence break apart first
@@ -1070,6 +1125,7 @@ function closeProject() {
   stage.classList.remove("is-open", "is-waiting");
   stageBack.classList.remove("is-open");
   document.documentElement.classList.remove("straight-in");
+  dropLoading();
   document.body.classList.add("stage-closing");
   setTimeout(() => { if (token === openToken) document.body.classList.remove("stage-closing"); }, reduceMotion ? 0 : 420);
   document.body.classList.remove("stage-open", "is-awards");
@@ -1276,7 +1332,10 @@ sync(); // a link straight to #project opens it
 document.documentElement.classList.toggle("straight-in", straightIn && !!openId);
 straightIn = false;
 // fetch the projects' own fonts quietly once the home page is up, so they are there before anyone opens one
-const fetchFonts = () => brandFontReady().then(() => document.fonts?.forEach((f) => { if (/^U\+0{1,4}-/i.test(f.unicodeRange)) f.load().catch(() => {}); }));
+const fetchFonts = () => brandFontReady().then(() => document.fonts?.forEach((f) => { if (/^U\+0{1,4}-/i.test(f.unicodeRange)) f.load().catch(() => {}); })).then(() => {
+  const box = document.createElement("div"); // and the lockups for the loading screens
+  if (!reduceMotion) box.innerHTML = Object.values(loadingArt).map((art) => art()).join("");
+});
 if (document.readyState === "complete") fetchFonts(); else window.addEventListener("load", fetchFonts, { once: true });
 
 // entrance on load
