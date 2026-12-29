@@ -1,0 +1,28 @@
+/* =============================================================
+   LOADING — between projects. The screen floods with the project's "&" colour from the home page
+   and its own lockup sits small in the middle. Nothing else. loadingScreen() in script.js runs it.
+   ============================================================= */
+.loading { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: var(--flood, #0b0b0b); visibility: hidden; opacity: 0; transition: opacity 0.3s linear, visibility 0s linear 0.3s; cursor: default; }
+.loading.is-up { visibility: visible; opacity: 1; transition: opacity 0.22s linear, visibility 0s; }
+.loading.is-instant { transition: none; }
+/* the mark goes first, then the colour, so it never sits over the project's own type */
+.loading > * { transition: opacity 0.12s linear; }
+.loading.is-clear > * { opacity: 0; }
+.loading.is-clear:not(.is-up) > * { transition: none; }
+.loading-mark { --u: clamp(1px, 0.55px + 0.042vw, 2.2px); width: calc(var(--w) * var(--u)); --ink: #111; color: var(--ink); }
+.loading-mark img, .loading-mark svg { display: block; width: 100%; height: auto; }
+.loading-mark p { margin: 0; font: 700 calc(21.5 * var(--u))/1.04 "Urbanist", var(--font); letter-spacing: -0.01em; white-space: nowrap; }
+/* by whom and when, out to the two edges of the mark */
+.loading-note { display: flex; justify-content: space-between; margin-top: calc(13 * var(--u)); font: 600 calc(9.5 * var(--u))/1 var(--font); letter-spacing: 0; white-space: nowrap; }
+/* X by Long White: the headline in one ink, the overlaps cut out in the background colour */
+.loading-mark .w95-type--wide { display: none; }
+.loading-mark .w95-type--tall { display: block; margin: 0; }
+.loading-mark .w95-word .sh { display: none; }
+.loading-mark .w95-word .tx { fill: var(--ink); stroke: var(--flood); stroke-width: 26; animation: none; }
+.loading-mark .w95-by { fill: var(--ink); }
+/* No Ugly Gut: the real stacked logo, stamped over a worn ink print of the dish that opens the page */
+.loading-mark { position: relative; }
+.loading-mark img:not(.loading-germ), .loading-note { position: relative; }
+.loading-mark .loading-germ { position: absolute; left: 50%; top: 50%; width: 318%; max-width: none; translate: -50% -50%; opacity: 0.4; }
+.loading-germ ~ .loading-note { position: absolute; left: 0; right: 0; top: calc(50% + 1.68 * var(--w) * var(--u)); margin: 0; } /* clear of the dish, so it stays readable */
+@media (max-height: 520px) { .loading-mark:has(.loading-germ) { --u: min(0.72px, 0.19vh); } } /* phones on their side */

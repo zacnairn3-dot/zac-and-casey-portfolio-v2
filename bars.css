@@ -103,6 +103,7 @@ body:not(.stage-open) :is(.corner-pill, .hud-mark):is(:hover, :focus-visible) { 
 /* ---- Hard Rated: the bar and foot are drawn in the campaign's own lettering (hrWord in hardrated.js) ---- */
 .hr-word { display: block; height: var(--h, 14px); width: calc(var(--h, 14px) * var(--ar)); fill: currentColor; overflow: visible; }
 .stage-panel.hr .case-mark { display: block; --h: 18px; }
+.stage-panel.hr .case-mark .hr-amp { fill: #fff; }
 .stage-panel.hr .case-count { --h: 15.5px; }
 .stage-panel.hr :is(.case-pill, .case-next button) { --h: 17px; }
 .stage-panel.hr :is(.case-pill, .case-next button) .hr-amp { fill: var(--bg); }

@@ -200,7 +200,10 @@
 .ng-table { width: 100%; margin-top: calc(var(--air) * 0.5); }
 .ng-end { position: relative; margin-top: calc(var(--air) * 0.5); }
 .ng-end img { width: 100%; }
-.ng-end p { position: absolute; left: var(--pad); bottom: clamp(20px, 3vw, 56px); display: grid; gap: 0.2em; margin: 0; font-size: clamp(14px, 1.15vw, 21px); line-height: 1.4; }
+/* the awards: what it won, big, in the headline's lettering. The show sits small under it */
+.ng-awards { position: absolute; left: var(--pad); bottom: clamp(20px, 3vw, 56px); display: grid; gap: clamp(12px, 1.5vw, 28px); margin: 0; padding: 0; list-style: none; }
+.ng-awards b { display: block; font: 700 clamp(30px, 4vw, 74px)/0.92 "Mohave", var(--font); letter-spacing: 0.005em; text-transform: uppercase; color: #e2333f; }
+.ng-awards span { display: block; margin-top: 0.3em; font-size: clamp(14px, 1.15vw, 21px); line-height: 1.2; }
 
 @media (max-width: 700px) and (max-aspect-ratio: 11/10), (max-aspect-ratio: 1/1) { /* upright screens: the dish on top, the words under it */
   .ng-head { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2.4vw, 26px); padding-top: clamp(52px, 7vw, 72px); }
@@ -214,7 +217,7 @@
   .ng-two { grid-template-columns: 1fr; gap: var(--air); padding: 0; }
   .ng-two img:first-child { width: 92%; }
   .ng-hands { width: 74%; margin-right: 0; }
-  .ng-end p { position: static; padding: 26px var(--pad) 40px; }
+  .ng-awards { position: static; padding: 30px var(--pad) 40px; gap: 18px; } .ng-awards b { font-size: 40px; }
 }
 .oc .case-pill .next-amp, .oc .case-pill span { color: #f08a1c !important; } .ng .case-pill .next-amp, .ng .case-pill span { color: #ff6a70 !important; } .bh .case-pill .next-amp, .bh .case-pill span { color: #c9a15a !important; }
 .oc .case-mark .case-amp { color: #e9811a; } /* the finger's orange */
