@@ -51,7 +51,7 @@ const projects = [
       ] },
       { type: "image", title: "684 AM Taylors Arm", src: "assets/abc-kyl-plate-684am-v3.jpg" },
       { type: "imageGrid", items: [
-        { title: "The Silverton car being drawn, from loose pencil to finished ink", src: "assets/abc/silverton-drawn-3.webp" },
+        { title: "The Silverton car being drawn, from loose pencil to finished ink", src: "assets/abc/silverton-drawn-4.webp" },
         { title: "Silverton 999 AM badge with the finished car illustration", src: "assets/silverton-badge.png?v=2" }
       ] }
     ]
@@ -1011,7 +1011,7 @@ let straightIn = false; // arriving on a link to a project
 const lockup = (src, w, h) => `<img src="${src}" width="${w}" height="${h}" alt="" />`;
 const loadingArt = Object.fromEntries(Object.entries({
   // [width, the mark]. The widths differ so that every mark covers about the same area. "by Zac&Casey" is part of each stamp
-  "abc-know-your-local": [124, lockup("assets/loading/know-your-local-14.webp", 760, 1507)],
+  "abc-know-your-local": [141, lockup("assets/loading/know-your-local-16.webp", 840, 1496)],
   "x-long-white": [150, lockup("assets/loading/long-white-6.webp", 628, 1122)],
   "hard-rated": [246, lockup("assets/loading/hard-rated-5.webp", 878, 583)],
   "wwf": [270, lockup("assets/loading/wwf-10.webp", 972, 657)],
