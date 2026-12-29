@@ -380,7 +380,7 @@ function initCampaigns(root) {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   page.querySelectorAll("img").forEach((i) => i.decode?.().catch(() => {})); // get the pictures ready before they're needed
   const scene = get(".oc-scene"), sheet = get(".oc-sheet"), sky = get(".oc-sky"), words = get(".oc-head"), afloat = [["boat", 2.4, 0, 2.5], ["tuna", 1.8, 1.9, 1.5], ["tentacle", 2, 3.4, 0]].map(([k, ...how]) => [get(`.oc-${k}`), ...how]);
-  const line = !still && window.ScrollTimeline ? new ScrollTimeline({ source: root, axis: "block" }) : null, runs = [];
+  const line = !still && window.ScrollTimeline ? new ScrollTimeline({ source: document.documentElement.classList.contains("flows") ? document.scrollingElement : root, axis: "block" }) : null, runs = [];
   let full = 1, far = 0, start = 0, hold = 1, tiles = [], queued = 0, last = 0, glide = root.scrollTop, sway = glide;
   // the words, the finger, the fish and the tentacle are one sheet, held on a sea that stays put. Everything is measured once, so scrolling only slides it
   const sunk = (e, t) => { const p = Math.max(0, Math.min(1, (t - e.dataset.late * 0.35) / 0.65)); return ((1 - p) ** 2 * 72).toFixed(2); }; // each finger comes up in its own time

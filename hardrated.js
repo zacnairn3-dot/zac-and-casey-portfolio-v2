@@ -69,7 +69,7 @@ function initHardRated(root) {
   const cuts = root.querySelectorAll(".hr-title, .hr-film, .hr-result");
   if (!cuts.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   // the headline and results hold still. Only the print wear and the dust flicker, and only while they are on screen
-  const cut = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle("is-on", e.isIntersecting)), { root });
+  const cut = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle("is-on", e.isIntersecting)));
   cuts.forEach((el) => cut.observe(el));
   return () => cut.disconnect();
 }

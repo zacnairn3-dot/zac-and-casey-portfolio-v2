@@ -455,7 +455,11 @@ sup { font-size: 0.5em; vertical-align: super; }
 .stage.is-waiting .stage-panel { visibility: hidden; } /* the project's own font is still on its way */
 body.stage-closing :is(.hud, .corner-pill) { opacity: 0; transition: none; }
 .straight-in :is(.home, .hud, .corner-pill) { visibility: hidden; } /* a link straight to a project never flashes the home page first */
-body.stage-open { overflow: hidden; }
+html:not(.flows) body.stage-open { overflow: hidden; }
+/* phones and tablets: the project is the page (see setFlow in script.js) */
+.flows .stage { position: absolute; inset: 0 0 auto; min-height: 100%; overflow: visible; }
+.stage.is-pinned { inset: var(--held, 0) 0 auto; overflow: visible; }
+.flows .stage-back { inset: -120px 0 auto; height: calc(100lvh + 240px); } /* taller than the screen and a fixed size, so sliding bars never uncover or resize it */
 
 .stage-panel {
   --fg-dim: color-mix(in srgb, var(--fg) 80%, #000); /* small labels: a deeper shade so they read on the light grey */
