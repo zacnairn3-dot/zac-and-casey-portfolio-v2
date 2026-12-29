@@ -132,7 +132,7 @@
   .w95 .video-sound span { width: 34px !important; right: 8px !important; bottom: 8px !important; }
   .w95-rack { height: calc(var(--c) * 292); margin-top: 8%; }
   .w95-item { left: calc(var(--pl) * 1%); top: calc(var(--c) * var(--pt)); width: calc(var(--pwd) * 1%); }
-  .w95-sheet { height: calc(var(--c) * 210); }
+  .w95-sheet { height: calc(var(--c) * 206); }
   .w95-sheet img { left: calc(var(--pl) * 1%); top: calc(var(--c) * var(--pt)); width: calc(var(--c) * var(--wd) * 0.125); }
 }
 

@@ -41,8 +41,9 @@
 .bl-mini { flex: none; width: 2.7em; height: auto; border-radius: 50%; }
 .bl .bl-says { flex: 1; padding: 0.7em 0.9em 0.9em; font-size: 0.93em; line-height: 1.4; text-wrap: pretty; }
 
-.bl-tok { position: relative; aspect-ratio: 9 / 16; background: #000; overflow: hidden; } .bl-tok :is(img, button, iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; } .bl-tok img { object-fit: cover; }
-.bl-tok button { padding: 0; background: none; cursor: pointer; } .bl-tok svg { position: absolute; right: clamp(11px, 1vw, 18px); bottom: clamp(11px, 1vw, 18px); width: clamp(40px, 3.2vw, 52px); height: auto; padding: clamp(8px, 0.65vw, 11px); border-radius: 50%; background: rgba(0, 0, 0, 0.55); fill: #fff; transition: background-color 0.2s; } .bl-tok button:hover svg { background: rgba(0, 0, 0, 0.8); } .bl-tok button:focus-visible { outline: 3px solid var(--navy); outline-offset: -3px; }
+/* TikTok's own player, drawn small so its logo and counts stay out of the way. The speaker sits bottom left on every post, clear of them */
+.bl .video--tok iframe { top: 0; left: 0; width: 220%; height: 220%; transform: scale(0.45455); transform-origin: 0 0; }
+.bl .bl-posts .video-sound span { right: auto; left: clamp(11px, 1vw, 18px); } @media (max-width: 860px) { .bl .bl-posts .video-sound span { left: 8px; } }
 .bl-seen li { font-weight: 600; } .bl-seen li + li { margin-top: 0.45em; }
 .bl-stats + .bl-stats { margin-top: 1.1em; padding-top: 1.1em; border-top: 1px solid var(--line); }
 .bl-stats div + div { margin-top: 0.8em; } .bl-stats dt { font-size: 1.75em; font-weight: 600; line-height: 1.15; color: var(--navy); } .bl-stats dd { font-size: 0.93em; color: var(--soft); }

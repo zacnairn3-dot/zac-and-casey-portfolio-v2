@@ -256,8 +256,9 @@ function mediaEmbed(item) {
   const poster = vid ? `assets/vimeo-${vid}.jpg` : item.poster;
   if (item.autoplay) {
     // ambient autoplaying video — muted, looping (Vimeo background mode) + click for sound
-    const asrc = `${item.src}?background=1&autoplay=1&muted=1&loop=1&dnt=1`;
-    return `<div class="video ${portrait ? "video--portrait" : ""} is-loaded">
+    const tok = item.src.includes("tiktok.com");
+    const asrc = item.src + (tok ? "?autoplay=1&muted=1&loop=1&rel=0&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&description=0&music_info=0" : "?background=1&autoplay=1&muted=1&loop=1&dnt=1");
+    return `<div class="video ${portrait ? "video--portrait" : ""} ${tok ? "video--tok" : ""} is-loaded">
       <iframe src="${asrc}" title="${esc(item.title || "video")}" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe>
       ${poster ? `<img class="video-cover" src="${poster}" alt="" decoding="async" />` : ""}
       ${soundButton()}
@@ -417,6 +418,26 @@ function initFaviconCycle() {
   else start();
 }
 
+/* TikTok's player, spoken to in the same words as Vimeo's, so both kinds of film share one set of rules */
+function tiktokPlayer(iframe) {
+  let isReady = false, muted = true, tick = null, up;
+  const ready = new Promise((ok) => { up = ok; });
+  const say = (type) => ready.then(() => { iframe.contentWindow?.postMessage({ type, "x-tiktok-player": true }, "https://www.tiktok.com"); });
+  const hear = (e) => {
+    if (e.source !== iframe.contentWindow || e.origin !== "https://www.tiktok.com" || !e.data?.["x-tiktok-player"]) return;
+    const { type, value } = e.data;
+    if (type === "onPlayerReady" && !isReady) { isReady = true; up(); if (muted) say("mute"); }
+    if (type === "onMute" && value === false && muted) say("mute"); // never starts talking by itself
+    if (type === "onCurrentTime") tick?.({ seconds: value.currentTime });
+  };
+  window.addEventListener("message", hear);
+  return {
+    ready: () => ready, play: () => say("play"), pause: () => say("pause"), setVolume: () => Promise.resolve(),
+    setMuted: (m) => { muted = m; return say(m ? "mute" : "unMute"); },
+    on: (name, fn) => { if (name === "timeupdate") tick = fn; }, off: (name) => { if (name === "timeupdate") tick = null; },
+    destroy: () => { window.removeEventListener("message", hear); iframe.remove(); return Promise.resolve(); }
+  };
+}
 function initVideos(root = document) {
   const boxes = [...root.querySelectorAll(".video")];
   if (!boxes.length) return;
@@ -449,7 +470,7 @@ function initVideos(root = document) {
 
   const register = (box, iframe, sound) => {
     if (!window.Vimeo?.Player || entries.find((e) => e.box === box)) return;
-    const player = new Vimeo.Player(iframe);
+    const player = iframe.src.includes("tiktok.com") ? tiktokPlayer(iframe) : new Vimeo.Player(iframe);
     const entry = { box, player, sound, muted: true };
     entries.push(entry);
     if (sound) player.on("play", () => claimAudio(player));
