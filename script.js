@@ -975,7 +975,7 @@ let straightIn = false; // arriving on a link to a project
 const lockup = (src, w, h) => `<img src="${src}" width="${w}" height="${h}" alt="" />`;
 const loadingArt = Object.fromEntries(Object.entries({
   // [width, the mark]. The widths differ so that every mark covers about the same area. "by Zac&Casey" is part of each stamp
-  "abc-know-your-local": [124, lockup("assets/loading/know-your-local-11.webp", 760, 1507)],
+  "abc-know-your-local": [124, lockup("assets/loading/know-your-local-14.webp", 760, 1507)],
   "x-long-white": [150, lockup("assets/loading/long-white-5.webp", 628, 1094)],
   "hard-rated": [246, lockup("assets/loading/hard-rated-4.webp", 878, 556)],
   "wwf": [270, lockup("assets/loading/wwf-7.webp", 972, 561)],

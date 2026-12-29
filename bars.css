@@ -1,7 +1,7 @@
 /* =============================================================
    BARS — the top bar and the foot of every project.
    Quiet projects: plain words, set in the project's own typeface. No shape, no fill.
-   The two loud ones (Hard Rated, X by Long White) keep a button cut from their campaign.
+   The two loud ones (Hard Rated, X by Long White) are drawn in their campaign's own lettering.
    On the quiet ones Zac&Casey is set to match; its "&" keeps the project's colour.
    ============================================================= */
 
@@ -41,23 +41,19 @@
 .stage-panel.w95 .case-mark { display: block; }
 .w95-name { --h: 26px; display: block; height: var(--h); width: calc(var(--h) * var(--ar)); overflow: visible; margin: -1px 0; }
 .w95-name .sh { fill: #111; stroke: #111; stroke-width: 40; } .w95-name .tx { fill: #ffe100; stroke: #111; stroke-width: 40; paint-order: stroke; stroke-linejoin: round; } .w95-name .amp { fill: #fff; } /* outline, colour and hard shadow, as on the headline */
-.stage-panel.w95 .case-pill { padding: 5px 14px; font-size: 17px; border-radius: 0; background: var(--face); color: #000; box-shadow: var(--up); transition: none; }
-.stage-panel.w95 .case-pill span { color: var(--purple); }
-.stage-panel.w95 .case-pill:hover, .stage-panel.w95 .case-pill:focus-visible { transform: none; }
-.stage-panel.w95 .case-pill:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
-.stage-panel.w95 .case-pill:active { box-shadow: var(--down); }
+.stage-panel.w95 .case-pill { display: block; margin: -12px 0; padding: 12px 0; border-radius: 0; background: none; box-shadow: none; }
+.stage-panel.w95 .case-pill:focus-visible { outline: 2px solid #111; outline-offset: -4px; }
 
-/* Hard Rated: the wonky black panel from the logo, top and bottom */
+/* Hard Rated: plain words in the logo's lettering, top and bottom */
 .stage-panel.hr :is(.case-pill, .case-next button) {
-  display: inline-flex; align-items: center; padding: 8.5px 14px; border-radius: 0; clip-path: polygon(0 7%, 99% 0, 100% 95%, 2.5% 100%); background: #111; color: #fff;
+  display: block; margin: -12px 0; padding: 12px 0; border-radius: 0; background: none; box-shadow: none; color: #111;
   font: 700 15.5px/14px "Teko", var(--font); letter-spacing: 0.03em; text-transform: uppercase; transition: transform 0.3s var(--ease);
 }
 .stage-panel.hr :is(.case-mark, .case-count) { font: 700 18px/20px "Teko", var(--font); letter-spacing: 0.02em; }
 .stage-panel.hr .case-count { font-size: 16px; color: inherit; opacity: 0.8; }
 .stage-panel.hr .case-next a { font: 700 clamp(30px, 3.4vw, 54px)/1 "Teko", var(--font); letter-spacing: 0; text-transform: uppercase; }
 .stage-panel.hr :is(.case-pill span, .case-next .next-amp) { color: var(--bg); }
-.stage-panel.hr :is(.case-pill, .case-next button):focus-visible { outline: 2px solid var(--bg); outline-offset: -5px; }
-@media (max-width: 560px) { .stage-panel.hr .case-pill { padding: 8.5px 14px; } }
+.stage-panel.hr :is(.case-pill, .case-next button):focus-visible { outline: 2px solid #111; outline-offset: -4px; }
 
 /* ---- the two plain pages: same step down to the pictures and to the foot as everyone else ---- */
 [data-project="abc-know-your-local"] .case-media { margin-top: clamp(48px, 3.6vw, 64px); }
@@ -79,7 +75,7 @@
 
 /* ---- fonts matched letter by letter to the real ads (closest free match). Big headlines use the same one as the bar ---- */
 .stage-panel.ng :is(.case-mark, .case-count, .case-pill, .case-next button, .case-next a), .ng .ng-head h2 { text-transform: uppercase; }
-.ng .ng-head h2 { font-family: "Mohave", var(--font); font-weight: 700; font-stretch: 100%; font-size: 2.6em; letter-spacing: 0.01em; } .ng { --play-font: "Mohave", var(--font); }
+.ng .ng-head h2 { font-family: "Mohave", var(--font); font-weight: 700; font-stretch: 100%; font-size: 2.6em; letter-spacing: -0.022em; } .ng { --play-font: "Mohave", var(--font); }
 [data-project="abc-know-your-local"] .case-name { font-family: "Noto Serif Display", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
 [data-project="abc-know-your-local"] .case-name--mixed { line-height: 1; }
 /* Teko's and Mohave's own "&" is an odd shape: borrow a plain one of the same weight */
@@ -88,13 +84,15 @@
 .stage-panel.ng .case-count { font: 700 18px/24px "Antonio", var(--font); letter-spacing: 0.02em; } /* Mohave has slashed zeros */
 
 /* ---- one bar for the whole site: every wordmark, count and button sits on the same line, and every button is 34px tall ---- */
-.stage-panel:is(.hr, .w95) .case-top { top: 12px; }
+.stage-panel.hr .case-top { top: 19px; } .stage-panel.w95 .case-top { top: 16px; }
 .hud-mark, .stage-panel[data-layout="awards"] .case-mark { font-size: 17px; line-height: 24px; }
-.corner-pill, .stage-panel[data-layout="awards"] .case-pill { padding: 8.5px 15px; font: 800 14.5px/17px var(--font); letter-spacing: -0.01em; box-shadow: none; } /* the same lettering as the wordmark */
-.corner-pill, .stage-panel[data-layout="awards"] .case-top { top: 12px; } .stage-panel[data-layout="awards"] .case-top { align-items: center; } .stage-panel[data-layout="awards"] .case-bar-end { margin-top: 0; }
-@media (max-width: 560px) { .stage-panel:is(.hr, .w95, [data-layout="awards"]) .case-top, .corner-pill { top: 10px; } }
+.corner-pill, .stage-panel[data-layout="awards"] .case-pill { display: block; margin: -10px 0; padding: 10px 0; border-radius: 0; background: none; box-shadow: none; font: 800 17px/24px var(--font); letter-spacing: -0.02em; } /* plain words, the same lettering as Zac&Casey */
+.corner-pill { color: #fff; } .corner-pill span { color: var(--hero-accent); }
+.stage-panel[data-layout="awards"] .case-pill { color: #111; } .stage-panel[data-layout="awards"] .case-pill span { color: #9c4a0c; }
+.corner-pill, .stage-panel[data-layout="awards"] .case-top { top: 16px; } .stage-panel[data-layout="awards"] .case-top { align-items: center; } .stage-panel[data-layout="awards"] .case-bar-end { margin-top: 0; }
+@media (max-width: 560px) { .stage-panel:is(.w95, [data-layout="awards"]) .case-top, .corner-pill { top: 14px; } .stage-panel.hr .case-top { top: 17px; } }
 
-/* ---- pages with a real button (home, awards, Hard Rated, X by Long White): no underline. Both sides dim a touch instead ---- */
+/* ---- home, awards, Hard Rated, X by Long White: no underline. Both sides dim a touch instead ---- */
 .corner-pill, .hud-mark { transition: opacity 0.2s; }
 .stage-panel:is(.hr, .w95, [data-layout="awards"]) :is(.case-mark, .case-pill, .case-next button, .case-next a) { transition: opacity 0.2s; }
 .stage-panel:is(.hr, .w95, [data-layout="awards"]) :is(.case-mark, .case-pill, .case-next button, .case-next a):is(:hover, :focus-visible),
@@ -106,8 +104,8 @@ body:not(.stage-open) :is(.corner-pill, .hud-mark):is(:hover, :focus-visible) { 
 .stage-panel.hr .case-mark { display: block; --h: 18px; }
 .stage-panel.hr .case-mark .hr-amp { fill: #fff; }
 .stage-panel.hr .case-count { --h: 15.5px; }
-.stage-panel.hr :is(.case-pill, .case-next button) { --h: 17px; }
-.stage-panel.hr :is(.case-pill, .case-next button) .hr-amp { fill: var(--bg); }
+.stage-panel.hr :is(.case-pill, .case-next button) { --h: 18px; }
+.stage-panel.hr :is(.case-pill, .case-next button) .hr-amp { fill: #fff; }
 .stage-panel.hr .case-next a { --h: clamp(20px, 2.35vw, 38px); display: block; }
 .stage-panel.hr .video:not(.is-loaded):not(.is-starting) .video-play span::after { content: url("assets/hardrated/play-film.svg"); line-height: 0; }
 .stage-panel.hr .video.is-starting.is-waiting .video-play span::after { content: url("assets/hardrated/play-loading.svg"); line-height: 0; }

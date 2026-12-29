@@ -103,7 +103,7 @@ function startPad(page, stage) {
   }
   const turn = (dir) => glide((moving ? target : Math.round(place())) + dir);
 
-  // wheel and trackpad: any scroll turns one note, straight away. The rest of that scroll is ignored.
+  // wheel and trackpad: a clear push turns one note. A nudge does nothing, and the rest of that scroll is ignored.
   // The next note needs a short stop, or a fresh push: the scroll dies down, then clearly builds again
   let done = 1, seen = 0, sum = 0, spent = 0, peak = 0, low = 0, rise = 0; // done: how far a turn has got. spent: the way of a scroll that has had its turn
   const onWheel = (e) => {
@@ -116,14 +116,14 @@ function startPad(page, stage) {
     if (spent) {
       if (size > peak) { peak = low = size; rise = 0; }
       low = Math.min(low, size);
-      rise = low < peak * 0.6 && size >= low * 2 + 10 ? rise + 1 : 0;
-      const back = dir !== spent && size >= 4, notch = size >= 80 && gap > 40; // notch: one click of a mouse wheel
-      if (!back && !(done > 0.7 && (gap > 110 || notch || rise >= 2))) return;
+      rise = low < peak * 0.45 && size >= low * 2.5 + 16 ? rise + 1 : 0;
+      const back = dir !== spent && size >= 10, notch = size >= 80 && gap > 90; // notch: one click of a mouse wheel
+      if (!back && !(done === 1 && (gap > 150 || notch || rise >= 3))) return;
       spent = 0; sum = 0;
     }
-    if (gap > 160 || sum * dir < 0) sum = 0;
+    if (gap > 240 || sum * dir < 0) sum = 0;
     sum += d;
-    if (Math.abs(sum) < 16) return;
+    if (Math.abs(sum) < 60) return;
     spent = dir; peak = low = size; rise = 0; sum = 0;
     turn(dir);
   };
@@ -139,21 +139,21 @@ function startPad(page, stage) {
     if (!finger) return;
     const p = e.touches[0], dx = p.clientX - finger.x, dy = p.clientY - finger.y;
     if (!finger.on) {
-      if (Math.hypot(dx, dy) < 8) return;
+      if (Math.hypot(dx, dy) < 14) return;
       if (Math.abs(dx) > Math.abs(dy)) { finger = null; return; } // sideways belongs to the film's timeline
       halt(); finger.on = true; finger.y = p.clientY; finger.from = place();
     }
     if (e.cancelable) e.preventDefault();
     finger.trail = [...finger.trail.filter(([t]) => e.timeStamp - t < 90), [e.timeStamp, p.clientY]];
-    stage.scrollTop = step * clamp(finger.from - (p.clientY - finger.y) / (step * 0.72), Math.max(0, finger.home - 1), Math.min(last, finger.home + 1));
+    stage.scrollTop = step * clamp(finger.from - (p.clientY - finger.y) / (step * 0.85), Math.max(0, finger.home - 1), Math.min(last, finger.home + 1));
   };
   const onUp = (e) => {
     if (!finger?.on) { finger = null; return; }
     const { trail, home } = finger, [t0, y0] = trail[0], [t1, y1] = trail.at(-1), by = place() - home;
     const speed = e.timeStamp - t1 > 80 || t1 === t0 ? 0 : (y0 - y1) / (t1 - t0); // pixels a millisecond, up is on
     finger = null;
-    if (Math.abs(speed) > 0.2) glide(home + (Math.sign(speed) === Math.sign(by) ? Math.sign(by) : 0));
-    else glide(home + (Math.abs(by) > 0.18 ? Math.sign(by) : 0));
+    if (Math.abs(speed) > 0.45 && Math.abs(by) > 0.06) glide(home + (Math.sign(speed) === Math.sign(by) ? Math.sign(by) : 0));
+    else glide(home + (Math.abs(by) > 0.27 ? Math.sign(by) : 0));
   };
   const onCancel = () => { if (finger?.on) glide(Math.round(place())); finger = null; };
 

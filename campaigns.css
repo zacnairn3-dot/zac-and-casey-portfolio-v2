@@ -243,13 +243,13 @@
 .ng { --full: calc(100svh / var(--wide, 1)); --gap: clamp(8px, 1.4vw, 28px); color: #17120f; background: #fff; }
 .ng .case-pill { background: #17120f; color: #fff; }
 .ng img { display: block; height: auto; }
-.ng-head { position: relative; display: grid; place-items: center; padding: clamp(40px, var(--full) * 0.05, 64px) var(--pad) 0; box-sizing: border-box; }
-.ng-hero { width: min(calc(var(--full) * 0.94), 64vw); translate: 2.5% 0; } /* the picture carries its shadow on the right, so this centres the dish itself */
-.ng-words { position: absolute; left: var(--pad); bottom: 0; width: min(17em, 24%); font-size: clamp(15px, 1.15vw, 21px); }
+.ng-head { position: relative; display: grid; place-items: center; min-height: var(--full); padding: clamp(52px, var(--full) * 0.07, 96px) var(--pad) calc(var(--full) * 0.045); box-sizing: border-box; } /* the opening fills one screen, with white all round the dish */
+.ng-hero { width: min(calc(var(--full) * 0.85), 52vw); translate: 2.5% 0; } /* the picture carries its shadow on the right, so this centres the dish itself */
+.ng-words { position: absolute; left: var(--pad); bottom: calc(var(--full) * 0.06); width: min(17em, 24%); font-size: clamp(15px, 1.15vw, 21px); }
 .ng-head h2 { margin: 0; font-size: 1.9em; font-weight: 800; font-stretch: 75%; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; color: #e2333f; }
-.ng-head p { margin: 0.7em 0 0; line-height: 1.36; text-wrap: pretty; }
+.ng-head p { margin: 0.95em 0 0; line-height: 1.42; text-wrap: pretty; }
 .ng-wide { display: block; width: calc(100% - 2 * var(--pad)); margin: var(--air) var(--pad) 0; }
-.ng-head + .ng-wide { margin-top: calc(var(--air) * 0.6); }
+.ng-head + .ng-wide { margin-top: calc(var(--air) * 0.4); }
 .ng-bleed { width: 100%; margin-top: var(--air); }
 .ng-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: var(--air) var(--pad) 0; }
 .ng-three img { width: 100%; }
@@ -261,18 +261,19 @@
 .ng-end { position: relative; margin-top: calc(var(--air) * 0.5); }
 .ng-end img { width: 100%; }
 /* the awards: what it won, big, in the headline's lettering. The show sits small under it */
-.ng-awards { position: absolute; right: var(--pad); bottom: 0; display: grid; gap: 0.95em; margin: 0; padding: 0; list-style: none; text-align: right; font-size: clamp(15px, 1.15vw, 21px); } /* sits opposite the title, on the same bottom line, and smaller so the title reads first */
-.ng-awards b { display: block; font: 700 1.5em/1 "Mohave", var(--font); letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap; }
-.ng-awards span { display: block; margin-top: 0.12em; line-height: 1.36; }
+.ng-awards { position: absolute; right: var(--pad); bottom: calc(var(--full) * 0.06); display: grid; gap: 1.35em; margin: 0; padding: 0; list-style: none; text-align: right; font-size: clamp(15px, 1.15vw, 21px); } /* sits opposite the title, on the same bottom line, and smaller so the title reads first */
+.ng-awards b { display: block; font: 700 1.5em/1 "Mohave", var(--font); letter-spacing: -0.022em; text-transform: uppercase; white-space: nowrap; }
+.ng-awards span { display: block; margin-top: 0.25em; line-height: 1.36; }
 
 @media (max-width: 700px) and (max-aspect-ratio: 11/10), (max-aspect-ratio: 1/1) { /* upright screens: the dish on top, the words under it */
-  .ng-head { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2.4vw, 26px); padding-top: clamp(52px, 7vw, 72px); }
-  .ng-hero { width: 106%; max-width: none; translate: 1.5% 0; }
+  .ng-head { display: flex; flex-direction: column; align-items: center; gap: clamp(26px, 5vw, 48px); min-height: 0; padding-top: clamp(72px, 10vw, 104px); padding-bottom: 0; }
+  .ng-head + .ng-wide { margin-top: var(--air); }
+  .ng-hero { width: 94%; translate: 2.5% 0; }
   .ng-words { position: static; align-self: flex-start; width: min(19em, 100%); font-size: clamp(15px, 2.3vw, 24px); }
-  .ng-awards { position: static; align-self: flex-start; grid-auto-flow: column; gap: 2em; margin-top: 0.7em; text-align: left; font-size: clamp(15px, 2.3vw, 24px); } .ng-awards b { font-size: 1.35em; }
+  .ng-awards { position: static; align-self: flex-start; display: flex; flex-wrap: wrap; gap: 1.1em 2em; margin-top: 0; text-align: left; font-size: clamp(15px, 2.3vw, 24px); } .ng-awards b { font-size: 1.35em; }
 }
-@media (min-aspect-ratio: 11/10) and (max-aspect-ratio: 3/2) { .ng-hero { width: min(calc(var(--full) * 0.94), 56vw); } .ng .ng-head h2 { font-size: 1.85em; } } /* squarer screens: the title keeps clear of the dish */
-@media (max-height: 520px) and (min-aspect-ratio: 11/10) { .ng-head { padding-top: 34px; } .ng-hero { width: calc(var(--full) * 0.86); translate: 12% 0; } .ng-words, .ng-awards { font-size: 13px; bottom: 6px; } } /* phones on their side */
+@media (min-aspect-ratio: 11/10) and (max-aspect-ratio: 3/2) { .ng-hero { width: min(calc(var(--full) * 0.85), 54vw); } } /* squarer screens: the title keeps clear of the dish */
+@media (max-height: 520px) and (min-aspect-ratio: 11/10) { .ng-head { padding-top: 40px; padding-bottom: 10px; } .ng-hero { width: min(calc(var(--full) * 0.8), 35vw); translate: 11% 0; } .ng-words, .ng-awards { font-size: clamp(11px, 1.55vw, 13px); bottom: 22px; } .ng-words { width: 24%; } .ng .ng-head h2 { font-size: 2.05em; } } /* phones on their side */
 @media (max-width: 700px) {
   .ng-wide { width: 100%; margin-inline: 0; }
   .ng-three { margin-inline: 0; gap: 6px; }
