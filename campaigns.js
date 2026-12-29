@@ -10,6 +10,39 @@ const campaignNext = (next) => `<div class="case-next">
       </div>`;
 const awardsLine = (p) => p.awards.map((a) => `<span>${esc(a)}</span>`).join(" ");
 
+/* ---------- Black Heart: four songs, each one a pen sketch with its player ---------- */
+function blackHeartMarkup(p, { vars, count, next }) {
+  /* the song line: one thin pull of the pen, inked over thicker as it plays */
+  const line = (d) => `<svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" /></svg>`;
+  const thin = "M2 20.5L11 21.1L20 21.6L29 22.0L38 22.3L47 22.6L56 22.8L65 22.9L74 23.0L83 23.1L92 23.0L101 22.8L110 22.6L119 22.4L128 22.2L137 22.1L146 22.1L155 22.3L164 22.6L173 22.8L182 23.0L191 23.2L200 23.2L209 23.3L218 23.3L227 23.3L236 23.3L245 23.1L254 22.9L263 22.4L272 21.9L281 21.3L290 20.8L299 20.3L308 20.0L317 19.9L326 19.8L335 19.7L344 19.7L353 19.7L362 19.8L371 19.9L380 20.0L389 20.2L398 20.3L398 17.9L389 17.8L380 17.7L371 17.5L362 17.3L353 17.1L344 16.9L335 16.9L326 17.0L317 17.2L308 17.5L299 17.7L290 18.0L281 18.2L272 18.4L263 18.6L254 18.9L245 19.2L236 19.5L227 19.7L218 19.8L209 19.8L200 19.7L191 19.5L182 19.4L173 19.3L164 19.3L155 19.4L146 19.5L137 19.5L128 19.6L119 19.6L110 19.6L101 19.6L92 19.7L83 19.8L74 19.9L65 19.9L56 19.8L47 19.6L38 19.3L29 19.0L20 18.6L11 18.4L2 18.2z";
+  const full = "M2 20.6L9 21.3L15 21.9L22 22.5L28 22.9L35 23.3L42 23.6L48 23.8L55 24.0L61 24.2L68 24.4L75 24.5L81 24.6L88 24.7L94 24.6L101 24.5L108 24.4L114 24.2L121 24.0L127 23.9L134 23.8L141 23.8L147 24.0L154 24.2L160 24.4L167 24.7L174 24.9L180 25.1L187 25.2L193 25.3L200 25.3L207 25.4L213 25.4L220 25.4L226 25.4L233 25.4L240 25.4L246 25.3L253 25.0L259 24.7L266 24.3L273 23.8L279 23.3L286 22.8L292 22.3L299 21.9L306 21.6L312 21.4L319 21.3L325 21.2L332 21.1L339 21.0L345 20.9L352 20.9L358 20.8L365 20.7L372 20.7L378 20.7L385 20.7L391 20.6L398 20.4L398 17.9L391 17.5L385 17.2L378 16.9L372 16.7L365 16.4L358 16.2L352 15.9L345 15.7L339 15.6L332 15.5L325 15.6L319 15.7L312 15.8L306 16.0L299 16.1L292 16.3L286 16.4L279 16.4L273 16.5L266 16.6L259 16.7L253 16.8L246 17.0L240 17.2L233 17.4L226 17.6L220 17.7L213 17.7L207 17.7L200 17.6L193 17.5L187 17.3L180 17.3L174 17.2L167 17.3L160 17.4L154 17.5L147 17.6L141 17.8L134 17.8L127 17.9L121 17.9L114 17.9L108 17.9L101 17.9L94 18.0L88 18.1L81 18.2L75 18.3L68 18.4L61 18.5L55 18.5L48 18.4L42 18.3L35 18.2L28 18.0L22 17.9L15 17.9L9 18.0L2 18.1z";
+  const songs = p.media.filter((m) => m.type === "audio").map((m) => ({ ...m, pic: m.src.replace(/.*black-heart-|\.mp3/g, "") }));
+  return `
+    <section class="case panel stage-panel bh" data-project="${p.id}" data-layout="stamps" style="${vars}">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bh-press" x="-2%" y="-10%" width="104%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="2" seed="8" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
+      ${caseBar(count)}
+      <header class="bh-head">
+        <h2><img src="assets/blackheart/lockup-10.webp" alt="${esc(p.title)}, Black Heart Rum" width="2412" height="1916" /></h2>
+        <p>${noWidow(p.line)}</p>
+      </header>
+      <p class="bh-awards">${awardsLine(p)}</p>
+      <div class="bh-row">
+        ${songs.map((m, n) => `<div class="bh-song" data-track data-n="${n}">
+          <img class="bh-sketch" src="assets/blackheart/rough-${m.pic}.webp" alt="" width="1000" height="1000" />
+          <h3><img src="assets/blackheart/pen-${m.pic}.webp" alt="${esc(m.title)}" width="1200" height="264" /></h3>
+          <div class="bh-player">
+            <button type="button" class="track-play" aria-label="Play">▶</button>
+            <div class="bh-bar" data-track-bar>${line(thin)}<i>${line(full)}</i></div>
+            <span class="track-time">${m.duration}</span>
+          </div>
+          <audio preload="metadata" src="${m.src}"></audio>
+        </div>`).join("")}
+        <div class="bh-words">${songs.map((m, n) => `<div data-words="${n}"><div>${[0, 4, 8].map((a) => m.lyrics.slice(a, a + 4)).filter((v) => v.length).map((v) => `<p>${v.map(esc).join("<br>")}</p>`).join("")}</div></div>`).join("")}</div>
+      </div>
+      ${campaignNext(next)}
+    </section>`;
+}
+
 /* ---------- WWF: the finger rises out of a torn paper sea, then the work comes up over the water ----------
    The words scroll away first. The sea holds still behind them until the whole finger is out. */
 /* The emails people sent. The words are theirs, from the real ones; names are left off. Each row: left, top, width, tilt, then left, top, width on phones */
@@ -159,6 +192,17 @@ function noUglyMarkup(p, { vars, count, next }) {
 /* ---------- moving parts ---------- */
 const SKY = 100 / 2.6; // the sky is 2.6 scenes tall
 function initCampaigns(root) {
+  // Black Heart: the words of the song that's on sit under the drawings, and fold away when it pauses or ends
+  const row = root.querySelector(".bh-row");
+  row?.querySelectorAll("[data-track]").forEach((track) => {
+    const words = row.querySelector(`[data-words="${track.dataset.n}"]`), audio = track.querySelector("audio");
+    audio.addEventListener("play", () => {
+      row.querySelectorAll(".is-open").forEach((w) => w.classList.remove("is-open"));
+      row.dataset.on = track.dataset.n;
+      words.classList.add("is-open");
+    });
+    audio.addEventListener("pause", () => words.classList.remove("is-open")); // also fires when the song ends
+  });
   // WWF: the finger rises, the waves slide past each other, and each picture lifts and straightens. Only ever moves with the scroll.
   const rise = root.querySelector(".oc-rise");
   if (!rise) return () => {};

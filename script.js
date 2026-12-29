@@ -4,7 +4,7 @@
   const root = document.documentElement, stage = document.querySelector(".stage");
   // extra wide, short screens (from 2.1:1, fully by 2.35:1): shrink the page until its tallest image fits the height, and centre it.
   // Heights are each project's tallest image when the column is 1680 wide. No Ugly Gut and the awards keep the full width on purpose.
-  const TALLEST = { "abc-know-your-local": 945, "post-it": 945, "black-heart": 834, "bulla": 1183, "hard-rated": 1188, "realestate": 1188, "x-long-white": 1340 };
+  const TALLEST = { "abc-know-your-local": 945, "post-it": 945, "black-heart": 945, "bulla": 1183, "hard-rated": 1188, "realestate": 1188, "x-long-white": 1340 };
   const FULL = ["no-ugly", "wwf", "awards"];
   const set = () => {
     const w = (stage && stage.clientWidth) || innerWidth, h = innerHeight;
@@ -717,7 +717,7 @@ const skins = {
   "wwf":          { bg: "#e4ded4", fg: "#231f20", accent: "#1f6072", backing: ["#e4ded4", "#4ea2d3"], layout: "ocean",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "10.5cqw" },
   "x-long-white": { bg: "#ffffff", fg: "#8e3cc7", accent: "#5a1f86", layout: "win95",      wght: 800, wdth: 75,  tcase: "uppercase", nameSize: "9.4cqw", backing: "#3f7fd0" }, // its own Windows 95 desktop: win95.js + win95.css
   "realestate":   { bg: "#ffffff", fg: "#1f6fb8", accent: "#0c2f55", layout: "drive",      wght: 700, wdth: 100, tcase: "none", nameSize: "9cqw" },
-  "black-heart":  { bg: "#ffffff", fg: "#3a0f1d", accent: "#8a2a47", layout: "ballad",     wght: 400, wdth: 100, tcase: "none",      nameSize: "12.5cqw", tfont: "Italianno", tls: "0" },
+  "black-heart":  { bg: "#e9d8b4", fg: "#1c1412", accent: "#1c1412", backing: "#e9d8b4", layout: "stamps",    wght: 400, wdth: 100, tcase: "none",      nameSize: "12.5cqw" },
   "no-ugly":      { bg: "#ffffff", fg: "#17120f", accent: "#e2333f", layout: "dishes",     wght: 800, wdth: 75,  tcase: "none",      nameSize: "11.5cqw" },
   "post-it":      { bg: "#ffffff", fg: "#168079", accent: "#168079", layout: "notes",      wght: 700, wdth: 100, tcase: "none",      nameSize: "9.6cqw" },
   "bulla":        { bg: "#ffffff", fg: "#0d3b4f", accent: "#2f8fb5", layout: "memo",       wght: 700, wdth: 100, tcase: "none",      nameSize: "9.2cqw" }
@@ -938,7 +938,7 @@ function caseMarkup(p) {
   const next = order[(pos + 1) % order.length];
   const vars = `--bg:${s.bg};--fg:${s.fg};--accent:${s.accent};--t-wght:${s.wght};--t-wdth:${s.wdth}%;--t-case:${s.tcase};${s.tfont ? `--t-font:'${s.tfont}',cursive;` : ""}${s.tls ? `--t-ls:${s.tls};` : ""}--name-size:${s.nameSize};--tone:${tones[p.id]}`;
   if (s.layout === "chase") return hardRatedMarkup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next }); // the helicopter chase: hardrated.js
-  const own = { ocean: wwfMarkup, dishes: noUglyMarkup }[s.layout]; // campaigns.js
+  const own = { stamps: blackHeartMarkup, ocean: wwfMarkup, dishes: noUglyMarkup }[s.layout]; // campaigns.js
   if (own) return own(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next });
   if (s.layout === "win95") return win95Markup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next });
   return `
