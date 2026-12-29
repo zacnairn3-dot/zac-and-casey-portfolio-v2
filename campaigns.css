@@ -1,8 +1,64 @@
 /* Project pages, one idea each. Built in campaigns.js */
-.oc, .ng { --air: clamp(48px, 6vw, 112px); padding: 0; overflow: clip; }
-.oc .case-pill, .ng .case-pill { box-shadow: none; }
+.bh, .oc, .ng { --air: clamp(48px, 6vw, 112px); padding: 0; overflow: clip; }
+.bh .case-pill, .oc .case-pill, .ng .case-pill { box-shadow: none; }
 .oc .video, .ng .video { border-radius: 0; box-shadow: none !important; }
-.oc .case-next, .ng .case-next { max-width: none; margin: 0; padding: clamp(24px, 2.6vw, 44px) var(--pad); border: 0; align-items: center; }
+.bh .case-next, .oc .case-next, .ng .case-next { max-width: none; margin: 0; padding: clamp(24px, 2.6vw, 44px) var(--pad); border: 0; align-items: center; }
+
+/* ---------- Black Heart Rum: four songs, sketched in pen straight onto the page ---------- */
+/* --s: one song's width. --rg: the gap between songs. Reading order: lockup, line, songs, then the awards, kept quiet */
+.bh { --full: calc(100svh / var(--wide, 1)); --rg: clamp(26px, 3.6vw, 72px); --row: min(100vw / var(--wide, 1) - 2 * var(--pad), 1500px, max(var(--full) * 1.6, 900px)); --s: calc((var(--row) - 3 * var(--rg)) / 4);
+  --ink: #211510; --old: "IM Fell English", "Iowan Old Style", Georgia, serif; display: flex; flex-direction: column; min-height: var(--full); color: var(--ink); background: #e9d8b4 url("assets/blackheart/parchment-7.webp") 50% 0 / 360px; }
+/* all the words are stamped like the headline: wobbly edges, ink missing where the paper dips */
+.bh :is(.case-mark, .case-count, .case-pill, .case-next button, .case-next a, .bh-head p, .bh-awards, .bh-song h3) { color: var(--ink); filter: url(#bh-press); -webkit-text-stroke: 0.3px; -webkit-mask: url("assets/blackheart/stamp-wear-2.webp") 0 0 / 300px; mask: url("assets/blackheart/stamp-wear-2.webp") 0 0 / 300px; }
+.bh :is(.bh-head p, .bh-awards, .bh-song h3) { -webkit-mask-image: url("assets/blackheart/stamp-wear-3.webp"); mask-image: url("assets/blackheart/stamp-wear-3.webp"); } /* lighter wear, so small words stay easy to read */
+.bh .bh-head p { -webkit-mask-position: 90px 150px; mask-position: 90px 150px; }
+.bh .bh-awards { -webkit-mask-position: 240px 20px; mask-position: 240px 20px; }
+.bh .bh-song[data-n="1"] h3 { -webkit-mask-position: 170px 60px; mask-position: 170px 60px; } .bh .bh-song[data-n="2"] h3 { -webkit-mask-position: 40px 190px; mask-position: 40px 190px; } .bh .bh-song[data-n="3"] h3 { -webkit-mask-position: 250px 120px; mask-position: 250px 120px; }
+.bh .case-mark { rotate: -0.7deg; } .bh .case-pill { rotate: 0.6deg; -webkit-mask-position: 130px 90px; mask-position: 130px 90px; }
+.bh .case-next button { rotate: 0.6deg; -webkit-mask-position: 60px 210px; mask-position: 60px 210px; }
+.bh .case-next a { margin: -8px 0; padding: 8px 0; rotate: -0.5deg; -webkit-mask-position: 200px 40px; mask-position: 200px 40px; }
+.bh :is(.case-mark, .case-pill, .case-next button, .case-next a):focus-visible { -webkit-mask: none; mask: none; }
+.bh-head { display: flex; flex-direction: column; align-items: center; padding: clamp(68px, 4.6vw, 100px) var(--pad) 0; text-align: center; }
+.bh-head h2 { margin: 0; width: clamp(290px, min(34vw, var(--full) * 0.5), 660px); }
+.bh-head img { display: block; width: 100%; height: auto; }
+.bh-head p { margin: clamp(38px, 3.4vw, 64px) 0 0; max-width: 25em; font: 400 clamp(20px, 1.9vw, 34px)/1.32 var(--old); text-wrap: balance; }
+.bh-awards { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35em 1.5em; margin: clamp(26px, 2.1vw, 40px) var(--pad) 0; font: 400 clamp(15px, 1.02vw, 18px)/1.4 var(--old); opacity: 0.88; }
+
+.bh-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--rg); width: var(--row); margin: 0 auto var(--air); padding: clamp(64px, 6.2vw, 118px) 0 0; }
+.bh-song { min-width: 0; }
+.bh-sketch { display: block; width: 100%; height: var(--s); object-fit: contain; object-position: 50% 100%; }
+.bh-song h3 { margin: calc(var(--s) * 0.075) calc(var(--s) * -0.03) 0; }
+.bh-song h3 img { display: block; width: 100%; height: auto; }
+.bh-player { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: calc(var(--s) * 0.045); width: 84%; margin: calc(var(--s) * 0.03) auto 0; }
+.bh .track-play { position: relative; width: max(38px, calc(var(--s) * 0.155)); height: max(38px, calc(var(--s) * 0.155)); padding: 0; border: 0; border-radius: 50%; color: inherit; background: url("assets/blackheart/ink-play.webp") 50% 50% / 113% auto no-repeat; font-size: 0; cursor: pointer; box-shadow: none; }
+.bh .is-playing .track-play { background-image: url("assets/blackheart/ink-pause.webp"); }
+.bh .track-play::after { content: ""; position: absolute; inset: -5px; } /* a finger-sized target */
+.bh .track-play:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.bh-bar { position: relative; height: 40px; cursor: pointer; }
+.bh-bar svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; fill: currentColor; }
+.bh-bar i { display: block; width: 0; height: 100%; clip-path: inset(0); } /* unpositioned, so its line spans the whole bar and is revealed as it widens */
+.bh .track-time { min-width: 1.9em; font: 400 max(14px, calc(var(--s) * 0.06))/1 var(--old); text-align: right; color: inherit; }
+
+.bh-words { grid-column: 1 / -1; font: 400 clamp(18px, 1.45vw, 26px)/1.45 var(--old); text-align: center; }
+.bh-words > div { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 0.45s ease, opacity 0.35s ease, visibility 0.45s; }
+.bh-words > div > div { overflow: hidden; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(28px, 4.4vw, 84px); }
+.bh-words > .is-open { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+.bh-words p { margin: 0; padding-top: clamp(40px, 4vw, 72px); }
+.bh .case-next { margin-top: auto; } /* sits at the bottom of the page on tall windows */
+
+@media (max-width: 820px) {
+  .bh { --lines: 48px; --rg: clamp(20px, 6vw, 48px); --row: min(100vw - 2 * var(--pad), 600px); --s: calc((var(--row) - var(--rg)) / 2); }
+  .bh-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--lines) var(--rg); }
+  .bh-song h3 { margin-inline: calc(var(--s) * -0.09); }
+  .bh-player { width: 100%; gap: 8px; }
+  /* the words open under the pair that's playing */
+  .bh-song { order: 1; } .bh-song[data-n="2"], .bh-song[data-n="3"] { order: 3; }
+  .bh-words { order: 4; margin-top: calc(var(--lines) * -1); }
+  .bh-row[data-on="0"] .bh-words, .bh-row[data-on="1"] .bh-words { order: 2; margin-block: calc(var(--lines) * -1) 0; }
+  .bh-words p { padding-top: 30px; } .bh-words p + p { padding-top: 14px; }
+}
+@media (max-width: 480px) { .bh-awards { display: grid; grid-template-columns: auto auto; justify-items: center; } }
+@media (prefers-reduced-motion: reduce) { .bh-words > div { transition: none; } }
 
 /* ---------- WWF: the finger, then the work over the water ---------- */
 .oc { overflow: clip visible; --full: calc(100svh / var(--wide, 1)); --vw: calc(100vw / var(--wide, 1)); --tide: max(96px, calc(var(--full) * 0.361)); --first: calc(var(--full) * 0.74); --serif: "IM Fell English", Georgia, serif; color: #231f20; background: #e4ded4 url("assets/wwf/sky.webp") 50% 0 / 1000px auto; }
@@ -157,7 +213,7 @@
   .ng-hands { width: 74%; margin-right: 0; }
   .ng-end p { position: static; padding: 26px var(--pad) 40px; }
 }
-.oc .case-pill .next-amp, .oc .case-pill span { color: #f08a1c !important; } .ng .case-pill .next-amp, .ng .case-pill span { color: #ff6a70 !important; }
+.oc .case-pill .next-amp, .oc .case-pill span { color: #f08a1c !important; } .ng .case-pill .next-amp, .ng .case-pill span { color: #ff6a70 !important; } .bh .case-pill .next-amp, .bh .case-pill span { color: #c9a15a !important; }
 .oc .case-mark .case-amp { color: #e9811a; } /* the finger's orange */
 /* past the top and bottom of the page: the same paper and water, not a flat colour */
 .stage-back[data-page="wwf"]::before, .stage-back[data-page="wwf"]::after { content: ""; position: absolute; inset: 0 0 50%; background: url("assets/wwf/sky.webp") 50% 0 / 1000px auto; }
