@@ -299,12 +299,12 @@ function abcMarkup(p, { vars, count, next }) {
     <section class="case panel stage-panel ky" data-project="${p.id}" data-layout="dial" style="${vars}">
       ${caseBar(count)}
       <h2 class="ky-name">${esc(p.title)}</h2>
-      <picture><source media="(max-width: 700px)" srcset="assets/abc/pints-tall-1.webp" width="1290" height="871" /><img class="ky-bleed" src="${pints.src}" alt="${esc(pints.title)}" width="1920" height="1080" /></picture>
+      <picture><source media="(max-width: 700px)" srcset="assets/abc/pints-tall-2-1290.webp 1290w, assets/abc/pints-tall-2.webp 2100w" sizes="100vw" width="1290" height="871" /><img class="ky-bleed" src="${pints.src}" alt="${esc(pints.title)}" width="1920" height="1080" /></picture>
       <div class="ky-line"><p>${noWidow(p.line)}</p></div>
       ${p.film ? `<div class="ky-wide">${mediaEmbed(p.film)}</div>` : ""}
       <div class="ky-dial">
         <div class="ky-band" data-sideways tabindex="0" role="group" aria-label="All the locals, in order of frequency. Use the left and right arrow keys">
-          ${LOCALS.map(([n, f, t]) => `<button class="ky-local" type="button" tabindex="-1" data-f="${f}" data-t="${t}" aria-label="${f}, ${t}"><img src="assets/abc/dial-${n.padStart(2, "0")}-2.webp" alt="" loading="lazy" draggable="false" decoding="async" /></button>`).join("")}
+          ${LOCALS.map(([n, f, t]) => `<button class="ky-local" type="button" tabindex="-1" data-f="${f}" data-t="${t}" aria-label="${f}, ${t}"><img data-src="assets/abc/dial-${n.padStart(2, "0")}-${n === "21" || n === "22" ? 3 : 2}.webp" alt="" draggable="false" decoding="async" /></button>`).join("")}
         </div>
         <i class="ky-ticks" aria-hidden="true"></i>
         <p class="ky-now" aria-live="polite"><b></b><span></span></p>
@@ -338,6 +338,14 @@ function initDial(root) {
   const size = () => { const keep = on < 0 ? all.findIndex((b) => b.dataset.t.startsWith("Silverton")) : on; cell = (all[all.length - 1].offsetLeft - all[0].offsetLeft) / (all.length - 1) || 1; ticks.style.setProperty("--cell", cell + "px"); go(keep, false); draw(); };
   const watch = new ResizeObserver(size);
   watch.observe(band);
+  // the badges you see first are fetched as the page opens and come up together. The rest follow, nearest first, before you reach them
+  const mid = Math.max(0, all.findIndex((b) => b.dataset.t.startsWith("Silverton"))), order = all.map((b, i) => [Math.abs(i - mid), b.firstElementChild]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  const fetchOne = (img) => { img.src = img.dataset.src; return img.decode().catch(() => {}); };
+  const show = (img) => img.classList.add("is-in");
+  const first = order.slice(0, 13), rest = order.slice(13);
+  let gone = false;
+  const ready = Promise.all(first.map(fetchOne)).then(() => first.forEach(show));
+  Promise.race([ready, new Promise((ok) => setTimeout(ok, 2500))]).then(() => { if (!gone) { first.forEach((i) => i.complete && show(i)); rest.forEach((i) => fetchOne(i).then(() => show(i))); } });
   band.addEventListener("scroll", ask, { passive: true });
   band.addEventListener("keydown", (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s) { e.preventDefault(); e.stopPropagation(); go(on + s); } });
   // a mouse can drag it. Fingers and trackpads already slide it
@@ -346,7 +354,7 @@ function initDial(root) {
   const drop = () => { if (!from) return; from = null; if (band.classList.contains("is-held")) { const i = Math.round(band.scrollLeft / cell); go(i); setTimeout(() => band.classList.remove("is-held"), 420); } };
   addEventListener("pointermove", pull); addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
   all.forEach((b, i) => b.addEventListener("click", () => { if (moved <= 4) go(i); }));
-  return () => { watch.disconnect(); cancelAnimationFrame(queued); removeEventListener("pointermove", pull); removeEventListener("pointerup", drop); removeEventListener("pointercancel", drop); };
+  return () => { gone = true; watch.disconnect(); cancelAnimationFrame(queued); removeEventListener("pointermove", pull); removeEventListener("pointerup", drop); removeEventListener("pointercancel", drop); };
 }
 
 /* ---------- moving parts ---------- */

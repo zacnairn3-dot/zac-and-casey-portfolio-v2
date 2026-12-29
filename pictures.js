@@ -3,6 +3,7 @@
 const PICTURES = {
   "abc-kyl-board-badges.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-board-badges-940.webp"],[1460,"lite/abc-kyl-board-badges-1460.webp"],[1920,"lite/abc-kyl-board-badges-1920.webp"]]],
   "abc-kyl-plate-684am-v2.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-plate-684am-v2-940.webp"],[1460,"lite/abc-kyl-plate-684am-v2-1460.webp"],[2400,"lite/abc-kyl-plate-684am-v2-2400.webp"]]],
+  "lite/abc-kyl-board-lockup-2-3840.webp": [1, 1, [[940,"lite/abc-kyl-board-lockup-2-940.webp"],[1460,"lite/abc-kyl-board-lockup-2-1460.webp"],[1920,"lite/abc-kyl-board-lockup-2-1920.webp"],[2880,"lite/abc-kyl-board-lockup-2-2880.webp"],[3840,"lite/abc-kyl-board-lockup-2-3840.webp"]]],
   "abc-kyl-board-lockup.jpg": [1, 1, [[940,"lite/abc-kyl-board-lockup-940.webp"],[1460,"lite/abc-kyl-board-lockup-1460.webp"],[1920,"lite/abc-kyl-board-lockup-1920.webp"]]],
   "abc-kyl-plate-1067fm-v2.jpg": [0.91, 0.3, [[480,"lite/abc-kyl-plate-1067fm-v2-480.webp"],[940,"lite/abc-kyl-plate-1067fm-v2-940.webp"],[1160,"lite/abc-kyl-plate-1067fm-v2-1160.webp"]]],
   "abc-kyl-plate-973fm-v2.jpg": [0.91, 0.3, [[480,"lite/abc-kyl-plate-973fm-v2-480.webp"],[940,"lite/abc-kyl-plate-973fm-v2-940.webp"],[1160,"lite/abc-kyl-plate-973fm-v2-1160.webp"]]],
