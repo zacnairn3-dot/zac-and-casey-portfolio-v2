@@ -2,11 +2,14 @@
    LOADING — between projects. The screen floods with the project's "&" colour from the home page
    and its own lockup sits small in the middle. Nothing else. loadingScreen() in script.js runs it.
    ============================================================= */
-.loading { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: var(--flood, #0b0b0b); visibility: hidden; opacity: 0; transition: opacity 0.3s linear, visibility 0s linear 0.3s; cursor: default; }
+.loading { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: var(--flood, #0b0b0b); visibility: hidden; opacity: 0; transition: opacity 0.5s linear, visibility 0s linear 0.5s; cursor: default; }
 .loading.is-up { visibility: visible; opacity: 1; transition: opacity 0.22s linear, visibility 0s; }
 .loading.is-instant { transition: none; }
 /* the mark goes first, then the colour, so it never sits over the project's own type */
-.loading > * { transition: opacity 0.12s linear; }
+.loading > * { transition: opacity 0.24s linear; }
+.loading.is-setting > * { opacity: 0; }
+/* anything that plays when a page opens waits until it can be seen */
+body:has(.loading.is-up:not(.is-clear)) .stage-panel * { animation-play-state: paused !important; }
 .loading.is-clear > * { opacity: 0; }
 .loading.is-clear:not(.is-up) > * { transition: none; }
 .loading-mark { --u: clamp(1px, 0.55px + 0.042vw, 2.2px); width: calc(var(--w) * var(--u)); --ink: #111; color: var(--ink); }
@@ -26,3 +29,5 @@
 .loading-mark .loading-germ { position: absolute; left: 50%; top: 50%; width: 318%; max-width: none; translate: -50% -50%; opacity: 0.4; }
 .loading-germ ~ .loading-note { position: absolute; left: 0; right: 0; top: calc(50% + 1.68 * var(--w) * var(--u)); margin: 0; } /* clear of the dish, so it stays readable */
 @media (max-height: 520px) { .loading-mark:has(.loading-germ) { --u: min(0.72px, 0.19vh); } } /* phones on their side */
+/* Post-it: one square note, the line in the film's lettering */
+.loading-mark .loading-line { display: grid; place-items: center; aspect-ratio: 1; background: #e5e340; font: 500 calc(18.5 * var(--u))/1.2 "Figtree", var(--font); letter-spacing: -0.005em; }
