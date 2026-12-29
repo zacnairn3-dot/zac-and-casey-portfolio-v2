@@ -459,6 +459,8 @@ html:not(.flows) body.stage-open { overflow: hidden; }
 /* phones and tablets: the project is the page (see setFlow in script.js) */
 .flows .stage { position: absolute; inset: 0 0 auto; min-height: 100%; overflow: visible; }
 .stage.is-pinned { inset: var(--held, 0) 0 auto; overflow: visible; }
+/* Chrome on iPhone lays its bottom bar over the last 68px of the page, so the footer sits above that. The page's own colour or picture carries on underneath */
+@media (max-width: 700px) { :is(.flows .stage, .stage.is-pinned) .stage-panel.stage-panel :is(.case-next, .w95-desk) { padding-bottom: 96px; } }
 .flows .stage-back { inset: -120px 0 auto; height: calc(100lvh + 240px); } /* taller than the screen and a fixed size, so sliding bars never uncover or resize it */
 
 .stage-panel {
