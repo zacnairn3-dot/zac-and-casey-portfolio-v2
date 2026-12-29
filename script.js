@@ -218,11 +218,11 @@ const awardsData = [
 const tones = {
   "abc-know-your-local": "#9a6440", // pub-timber brown
   "hard-rated": "#ffce00",   // campaign yellow, same as the project page
-  "wwf": "#1c7d57",          // forest green
-  "x-long-white": "#8e3cc7", // electric purple
+  "wwf": "#e9811a",          // the fish finger's orange, same as the project page
+  "x-long-white": "#b51eb8", // the sale's purple, same as the project page
   "realestate": "#1f6fb8",   // signpost blue
-  "black-heart": "#8c2747",  // oxblood
-  "no-ugly": "#c8463a",      // coral red
+  "black-heart": "#e9d8b4",  // parchment, same as the project page
+  "no-ugly": "#e2333f",      // the red of the headline
   "post-it": "#e5e340",      // campaign lime, from the film and the first note
   "bulla": "#2f8fb5"         // dairy teal
 };
@@ -992,7 +992,6 @@ let openToken = 0;
 let homeReturning = false;
 let stageCleanup = [];
 let homeTrigger = null;
-let hidePeek = () => {};
 const homeControls = [...document.querySelectorAll("main, .hud, .corner-pill")];
 function setHomeInert(inert) { homeControls.forEach((el) => { el.inert = inert; }); }
 function releaseStage() {
@@ -1009,7 +1008,6 @@ function openProject(id) {
   if (!p || !stage || openId === id) return;
   const wasOpen = !!openId;
   if (!wasOpen && !homeTrigger) homeTrigger = document.activeElement;
-  hidePeek();
   releaseStage();
   openId = id;
   homeReturning = false;
@@ -1100,60 +1098,6 @@ function initOpenClose() {
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && openId) go(""); });
   window.addEventListener("popstate", sync);
-}
-
-/* Post-it preview: plain sheets of the campaign colours, one sliding up over the last, like its page */
-function scrollColours(canvas) {
-  const ctx = canvas.getContext("2d"), { width: w, height: h } = canvas, token = (canvas._token = Symbol());
-  const sheets = [PAD.pink, PAD.orange, PAD.teal, PAD.yellow], HOLD = 380, MOVE = 620, start = performance.now();
-  const draw = (now) => {
-    if (canvas._token !== token) return;
-    const t = Math.max(0, now - start), i = Math.floor(t / (HOLD + MOVE)), p = Math.max(0, (t % (HOLD + MOVE)) - HOLD) / MOVE;
-    const y = Math.round(h * (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2));
-    ctx.fillStyle = sheets[i % 4]; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = sheets[(i + 1) % 4]; ctx.fillRect(0, h - y, w, y);
-    if (!reduceMotion) requestAnimationFrame(draw);
-  };
-  draw(start);
-}
-
-/* ---------- hover preview: a pixelated tile resolves beside the cursor ---------- */
-function initPeek() {
-  const peek = document.querySelector("[data-peek]");
-  const canvas = peek?.querySelector("canvas");
-  if (!peek || !canvas || !canHover) return;
-  let tx = 0, ty = 0, cx = 0, cy = 0, raf = null, visible = false;
-  const loop = () => {
-    cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
-    const w = peek.offsetWidth, h = peek.offsetHeight, edge = 8;
-    const x = Math.max(edge, Math.min(cx + 28 + w > innerWidth - edge ? cx - w - 28 : cx + 28, innerWidth - w - edge));
-    const y = Math.max(edge, Math.min(cy + 20 + h > innerHeight - edge ? cy - h - 20 : cy + 20, innerHeight - h - edge));
-    peek.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    raf = visible ? requestAnimationFrame(loop) : null;
-  };
-  const hide = () => { visible = false; canvas._want = null; canvas._token = null; peek.classList.remove("is-visible"); };
-  document.querySelectorAll(".word[data-id]").forEach((w) => {
-    const p = projects.find((x) => x.id === w.dataset.id);
-    const src = p?.thumb || p?.image;
-    w.addEventListener("mouseenter", async (ev) => {
-      if (openId) return;
-      tx = cx = ev.clientX; ty = cy = ev.clientY;
-      visible = true;
-      const token = (canvas._want = Symbol());
-      const colours = src === "colours", img = colours || await loadImg(src);
-      if (!img || canvas._want !== token || !visible) return;
-      peek.classList.add("is-visible");
-      if (!raf) loop();
-      if (colours) scrollColours(canvas);
-      else if (reduceMotion) drawPixelated(canvas.getContext("2d"), img, canvas.width, canvas.height, 0);
-      else resolveCanvas(canvas, img, 70);
-    });
-    w.addEventListener("mousemove", (ev) => { tx = ev.clientX; ty = ev.clientY; });
-    w.addEventListener("mouseleave", hide);
-  });
-  window.addEventListener("scroll", hide, { passive: true });
-  window.addEventListener("resize", hide);
-  return hide;
 }
 
 function initToTop() {
@@ -1303,7 +1247,6 @@ if (!document.fonts || ![...document.fonts].some((f) => f.family.replace(/["']/g
 }
 
 initReveal();
-hidePeek = initPeek() || hidePeek;
 initOpenClose();
 initToTop();
 initFaviconCycle();

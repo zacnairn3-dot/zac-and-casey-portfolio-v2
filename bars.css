@@ -7,34 +7,39 @@
 
 /* ---- plain words ---- */
 [data-project="abc-know-your-local"], [data-project="realestate"] { --amp: var(--fg); }
-.ng { --amp: #e2333f; } .oc { --amp: #e9811a; } .oc .case-next { --amp: #f6a24a; } .bh { --amp: #a3581c; } .pad { --amp: #168079; }
-[data-project="abc-know-your-local"], [data-project="realestate"] { --bar: 700 16px/20px var(--font); --bar-next: 700 clamp(20px, 2.3vw, 36px)/1.1 var(--font); --bar-ls: -0.015em; }
-.ng { --bar: 800 17px/20px var(--font); --bar-w: 75%; --bar-next: 800 clamp(22px, 2.6vw, 40px)/1.1 var(--font); --bar-ls: -0.01em; }
-.oc, .bh { --bar: 400 19px/20px "IM Fell English", Georgia, serif; --bar-next: 400 clamp(23px, 2.6vw, 42px)/1.1 "IM Fell English", Georgia, serif; --bar-ls: 0; }
+.ng { --amp: #e2333f; } .oc { --amp: #e9811a; } .oc .case-next { --amp: #f6a24a; } .bh { --amp: #a3581c; } .bl { --amp: #a9e6f6; } .pad { --amp: #168079; }
+[data-project="abc-know-your-local"] { --bar: 700 15px/20px "Noto Serif Display", Georgia, serif; --bar-next: 600 clamp(21px, 2.4vw, 38px)/1.1 "Noto Serif Display", Georgia, serif; --bar-ls: 0.005em; } /* the Know Your Local lettering */
+[data-project="realestate"] { --bar: 700 16px/20px "Urbanist", var(--font); --bar-next: 700 clamp(21px, 2.4vw, 38px)/1.1 "Urbanist", var(--font); --bar-ls: 0; } /* the billboard type */
+.ng { --bar: 700 20px/20px "Mohave", var(--font); --bar-next: 700 clamp(26px, 3vw, 46px)/1.1 "Mohave", var(--font); --bar-ls: 0.015em; } /* the poster headline: tall, narrow caps */
+.oc, .bh { --bar: 400 17.5px/20px "IM Fell English", Georgia, serif; --bar-next: 400 clamp(23px, 2.6vw, 42px)/1.1 "IM Fell English", Georgia, serif; --bar-ls: 0; }
+.bl { --bar: 600 14.5px/20px "Poppins", var(--font); --bar-next: 600 clamp(19px, 2.1vw, 34px)/1.15 "Poppins", var(--font); --bar-ls: -0.015em; }
 .pad { --bar: 500 16px/20px "Figtree", var(--font); --bar-ls: -0.005em; }
 
-:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .pad) :is(.case-pill, .case-next button) {
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) :is(.case-pill, .case-next button) {
   display: inline-block; margin: -12px 0; padding: 12px 0; border: 0; border-radius: 0; box-shadow: none; background: none; color: inherit;
   font: var(--bar); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); text-transform: none; white-space: nowrap; transition: none;
 }
-:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .pad) :is(.case-pill, .case-next button, .case-next a):is(:hover, :focus-visible) {
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) :is(.case-pill, .case-next button, .case-next a):is(:hover, :focus-visible) {
   transform: none; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
 }
-:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .pad) :is(.case-pill, .case-next button):focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
-:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .pad) :is(.case-pill span, .case-next .next-amp, .case-mark .case-amp) { color: var(--amp) !important; } /* the "&" is always the project's own colour, in all three places */
-:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .pad) .case-count { font: var(--bar); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); color: inherit; opacity: 0.75; }
-:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .pad) .case-bar-end { align-items: baseline; margin-top: 0; }
-:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .pad) .case-next { align-items: baseline; }
-:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh) .case-next a { font: var(--bar-next); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); text-transform: none; }
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) :is(.case-pill, .case-next button):focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) :is(.case-pill span, .case-next .next-amp, .case-mark .case-amp) { color: var(--amp) !important; } /* the "&" is always the project's own colour, in all three places */
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) .case-count { font: var(--bar); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); color: inherit; opacity: 0.75; }
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) .case-bar-end { align-items: baseline; margin-top: 0; }
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) .case-next { align-items: baseline; }
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl) .case-next a { font: var(--bar-next); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); text-transform: none; }
 
-:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .pad) .case-mark { font: var(--bar); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); text-transform: none; }
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) .case-mark { font: var(--bar); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); text-transform: none; }
+.bl .case-top { color: #fff; }
 .stage-panel.oc .case-next button { color: #fff; }
-:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .pad) .case-top { align-items: baseline; }
+:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) .case-top { align-items: baseline; }
 [data-project="abc-know-your-local"] :is(.case-pill, .case-next button), [data-project="realestate"] :is(.case-pill, .case-next button) { color: #0b0b0b; } /* same black as Zac&Casey, so the "&" can stand out */
 
 /* ---- the two loud ones ---- */
 /* X by Long White: a grey Windows button. It presses in */
-.stage-panel.w95 .case-pill { border-radius: 0; background: var(--face); color: #000; box-shadow: var(--up); transition: none; }
+.stage-panel.w95 :is(.case-mark, .case-count, .case-pill) { font: 400 15px/20px var(--ui); font-stretch: 100%; letter-spacing: 0; text-transform: none; }
+.stage-panel.w95 .case-mark { font-weight: 700; }
+.stage-panel.w95 .case-pill { padding: 4px 12px; font-size: 14px; border-radius: 0; background: var(--face); color: #000; box-shadow: var(--up); transition: none; }
 .stage-panel.w95 .case-pill span { color: var(--purple); }
 .stage-panel.w95 .case-pill:hover, .stage-panel.w95 .case-pill:focus-visible { transform: none; }
 .stage-panel.w95 .case-pill:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
@@ -42,14 +47,55 @@
 
 /* Hard Rated: the wonky black panel from the logo, top and bottom */
 .stage-panel.hr :is(.case-pill, .case-next button) {
-  display: inline-flex; align-items: center; padding: 9px 17px; border-radius: 0; clip-path: polygon(0 7%, 99% 0, 100% 95%, 2.5% 100%); background: #111; color: #fff;
-  font-family: var(--mono); font-size: 12px; line-height: 14px; letter-spacing: 0.08em; font-weight: 600; transition: transform 0.3s var(--ease);
+  display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 0; clip-path: polygon(0 7%, 99% 0, 100% 95%, 2.5% 100%); background: #111; color: #fff;
+  font: 700 15.5px/14px "Teko", var(--font); letter-spacing: 0.03em; text-transform: uppercase; transition: transform 0.3s var(--ease);
 }
+.stage-panel.hr :is(.case-mark, .case-count) { font: 700 18px/20px "Teko", var(--font); letter-spacing: 0.02em; }
+.stage-panel.hr .case-count { font-size: 16px; color: inherit; opacity: 0.8; }
+.stage-panel.hr .case-next a { font: 700 clamp(30px, 3.4vw, 54px)/1 "Teko", var(--font); letter-spacing: 0; text-transform: uppercase; }
 .stage-panel.hr :is(.case-pill span, .case-next .next-amp) { color: var(--bg); }
-.stage-panel.hr .case-next button:is(:hover, :focus-visible) { transform: translateY(-1px) scale(1.04); text-decoration: none; }
 .stage-panel.hr :is(.case-pill, .case-next button):focus-visible { outline: 2px solid var(--bg); outline-offset: -5px; }
-@media (max-width: 560px) { .stage-panel.hr .case-pill { padding: 7px 13px; font-size: 11px; } }
+@media (max-width: 560px) { .stage-panel.hr .case-pill { padding: 7px 12px; font-size: 15.5px; } }
 
 /* ---- the two plain pages: same step down to the pictures and to the foot as everyone else ---- */
 :is([data-project="abc-know-your-local"], [data-project="realestate"]) .case-media { margin-top: clamp(28px, 3.6vw, 64px); }
 :is([data-project="abc-know-your-local"], [data-project="realestate"]) .case-next { margin-top: clamp(36px, 4.6vw, 84px); }
+
+/* ---- the play button and its label: same type as the bar ---- */
+.stage-panel .video:not(.is-loaded) .video-play span { font-family: var(--play-font, var(--font)); font-stretch: var(--bar-w, 100%); }
+[data-project="abc-know-your-local"] { --play-font: "Noto Serif Display", Georgia, serif; } [data-project="realestate"] { --play-font: "Urbanist", var(--font); }
+.oc, .bh { --play-font: "IM Fell English", Georgia, serif; } .bl { --play-font: "Poppins", var(--font); } .pad, .pad-page { --play-font: "Figtree", var(--font); } .hr { --play-font: "Teko", var(--font); } .w95 { --play-font: var(--ui); }
+
+/* ---- sizes: each font above is set so Zac&Casey looks the same size on every project (about 81-85px wide), home and awards too ---- */
+.stage-panel:is(.hr, .w95) .case-top { align-items: center; } .stage-panel:is(.hr, .w95) .case-bar-end { margin-top: 0; }
+[data-project="abc-know-your-local"] .case-count, [data-project="realestate"] .case-count { color: #0b0b0b; }
+
+/* ---- one hover everywhere: a thin underline, on both sides and in the foot. Nothing moves or changes colour ---- */
+.stage-panel :is(.case-mark, .case-pill, .case-next button, .case-next a):is(:hover, :focus-visible) { transform: none; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.stage-panel .case-mark:is(:hover, :focus-visible) .case-amp { filter: none; }
+
+/* ---- fonts matched letter by letter to the real ads (closest free match). Big headlines use the same one as the bar ---- */
+.stage-panel.ng :is(.case-mark, .case-count, .case-pill, .case-next button, .case-next a), .ng .ng-head h2 { text-transform: uppercase; }
+.ng .ng-head h2 { font-family: "Mohave", var(--font); font-weight: 700; font-stretch: 100%; font-size: 2.1em; letter-spacing: 0.01em; } .ng { --play-font: "Mohave", var(--font); }
+[data-project="abc-know-your-local"] .case-name { font-family: "Noto Serif Display", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+[data-project="abc-know-your-local"] .case-name--mixed { line-height: 1; }
+[data-project="realestate"] .case-name { font-family: "Urbanist", var(--font); font-weight: 700; letter-spacing: -0.01em; }
+[data-project="realestate"] .case-name--mixed { line-height: 0.98; }
+/* Teko's and Mohave's own "&" is an odd shape: borrow a plain one of the same weight */
+.stage-panel.hr :is(.case-amp, .case-pill span, .next-amp) { font-family: "Sofia Sans Condensed", var(--font); font-weight: 900; font-size: 0.94em; }
+.stage-panel.ng :is(.case-amp, .case-pill span, .next-amp) { font-family: "Antonio", var(--font); font-weight: 700; font-size: 0.86em; }
+.stage-panel.ng .case-count { font: 700 15px/20px "Antonio", var(--font); letter-spacing: 0.02em; } /* Mohave has slashed zeros */
+
+/* ---- one bar for the whole site: every wordmark, count and button sits on the same line, and every button is 28px tall ---- */
+.stage-panel:is(.hr, .w95) .case-top { top: 12px; }
+.hud-mark, .stage-panel:is([data-layout="awards"], [data-layout="memo"]) .case-mark { font-size: 14px; line-height: 20px; }
+.corner-pill, .stage-panel:is([data-layout="awards"], [data-layout="memo"]) .case-pill { padding: 7px 12px; font-size: 11px; line-height: 14px; box-shadow: none; }
+.corner-pill, .stage-panel:is([data-layout="awards"], [data-layout="memo"]) .case-top { top: 12px; } .stage-panel:is([data-layout="awards"], [data-layout="memo"]) .case-top { align-items: center; } .stage-panel:is([data-layout="awards"], [data-layout="memo"]) .case-bar-end { margin-top: 0; }
+@media (max-width: 560px) { .stage-panel:is(.hr, .w95, [data-layout="awards"], [data-layout="memo"]) .case-top, .corner-pill { top: 10px; } }
+
+/* ---- pages with a real button (home, awards, Hard Rated, X by Long White): no underline. Both sides dim a touch instead ---- */
+.corner-pill, .hud-mark { transition: opacity 0.2s; }
+.stage-panel:is(.hr, .w95, [data-layout="awards"], [data-layout="memo"]) :is(.case-mark, .case-pill, .case-next button, .case-next a) { transition: opacity 0.2s; }
+.stage-panel:is(.hr, .w95, [data-layout="awards"], [data-layout="memo"]) :is(.case-mark, .case-pill, .case-next button, .case-next a):is(:hover, :focus-visible),
+body:not(.stage-open) :is(.corner-pill, .hud-mark):is(:hover, :focus-visible) { transform: none; text-decoration: none; opacity: 0.78; }
+.corner-pill:focus-visible, .hud-mark:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
