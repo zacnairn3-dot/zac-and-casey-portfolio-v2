@@ -276,12 +276,15 @@
 @media (min-aspect-ratio: 11/10) and (max-aspect-ratio: 3/2) { .ng-hero { width: min(calc(var(--full) * 0.85), 54vw); } } /* squarer screens: the title keeps clear of the dish */
 @media (max-height: 520px) and (min-aspect-ratio: 11/10) { .ng-head { padding-top: 40px; padding-bottom: 10px; } .ng-hero { width: min(calc(var(--full) * 0.8), 35vw); translate: 11% 0; } .ng-words, .ng-awards { font-size: clamp(11px, 1.55vw, 13px); bottom: 22px; } .ng-words { width: 24%; } .ng .ng-head h2 { font-size: 2.05em; } } /* phones on their side */
 @media (max-width: 700px) {
-  .ng-wide { width: 100%; margin-inline: 0; }
-  .ng-three { margin-inline: 0; gap: 6px; }
-  .ng-two { grid-template-columns: 1fr; gap: var(--air); padding: 0; }
-  .ng-two img:first-child { width: 92%; }
-  .ng-hands { width: 74%; margin-right: 0; }
-  
+  /* one margin all the way round: every picture sits in from the sides, as on a laptop, with an even gap between */
+  .ng { --air: 34px; }
+  .ng-head + .ng-wide { margin-top: 44px; }
+  .ng-three { gap: 8px; }
+  .ng-bleed, .ng-table { width: calc(100% - 2 * var(--pad)); margin: var(--air) var(--pad) 0; }
+  .ng-end { margin-top: var(--air); } .ng-two img:first-child { width: calc(100% + var(--pad)); max-width: none; margin-left: calc(var(--pad) * -1); } /* cut-off dishes on white run off the screen, never stop short of it */
+  .ng-two { grid-template-columns: 1fr; gap: var(--air); margin-top: var(--air); padding: 0 var(--pad); }
+  .ng-hands, .ng-hands + .ng-two { --air: 34px; margin-top: var(--air); }
+  .ng-hands { width: calc(100% - 2 * var(--pad)); }
 }
 .oc .case-pill .next-amp, .oc .case-pill span { color: #f08a1c !important; } .ng .case-pill .next-amp, .ng .case-pill span { color: #ff6a70 !important; } .bh .case-pill .next-amp, .bh .case-pill span { color: #c9a15a !important; }
 .oc .case-mark .case-amp { color: #e9811a; } /* the finger's orange */
