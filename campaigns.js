@@ -246,16 +246,16 @@ function noUglyMarkup(p, { vars, count, next }) {
       ${dish("close-swirl", 3200, 1800, "Close-up of blue bacteria grown in a swirl", "ng-bleed")}
       ${pic(street, "ng-wide", 1273)}
       <div class="ng-three">
-        ${dish("close-spores-1", 1600, 2000, "Close-up of purple spores on pink bacteria")}
-        ${dish("close-crystals-3", 1600, 2000, "Close-up of white crystals on yellow and pink bacteria")}
-        ${dish("close-network-1", 1600, 2000, "Close-up of blue bacteria joined up like a network")}
+        ${dish("close-spores-2", 1600, 2000, "Close-up of purple spores on pink bacteria")}
+        ${dish("close-crystals-4", 1600, 2000, "Close-up of white crystals on yellow and pink bacteria")}
+        ${dish("close-network-2", 1600, 2000, "Close-up of blue bacteria joined up like a network")}
       </div>
       ${dish("scraping", 1002, 1100, "Hands scraping bacteria across a petri dish with a blue stick", "ng-hands")}
       <div class="ng-two">
         ${dish("taped-red-clean", 1600, 2234, "Three red dishes on a light table, marked out with black tape")}
         ${dish("press-paper-4", 1800, 2622, esc(press.title), "ng-press")}
       </div>
-      ${dish("street-three-12", 3000, 2000, "Three No Ugly Gut posters in black frames on a sunny New Zealand street", "ng-wide")}
+      ${dish("street-three-13", 3000, 2000, "Three No Ugly Gut posters in black frames on a sunny New Zealand street", "ng-wide")}
       <picture><source media="(max-width: 700px)" srcset="assets/nougly/taped-blue.webp" width="2000" height="3000" />${dish("taped-blue-wide", 2880, 1920, "Three blue dishes on a light table, marked out with black tape", "ng-table")}</picture>
       <footer class="ng-end">${dish("close-edge-2", 3200, 1999, "Close-up of the edge of a dish, with purple and blue bacteria")}<ul class="ng-awards" aria-label="Awards">${p.awards.map((a) => { const [, show, won] = a.match(/^(.*?’\d\d|Little Black Book) (.*)$/) || [, "", a]; return `<li><b>${esc(won)}</b><span>${esc(show)}</span></li>`; }).join("")}</ul></footer>
       ${campaignNext(next)}
