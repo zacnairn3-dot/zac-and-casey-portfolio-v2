@@ -45,11 +45,11 @@ const projects = [
       { type: "image", title: "Pint glasses lined up on a bar, each with its own local radio badge", src: "assets/lite/abc-kyl-board-lockup-2-3840.webp" },
       { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-1920-4.webp" },
       { type: "imageGrid", third: true, items: [
-        { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v2.jpg" },
-        { title: "97.3 FM Wollongong", src: "assets/abc-kyl-plate-973fm-v2.jpg" },
-        { title: "828 AM Geraldton", src: "assets/abc-kyl-plate-828am-v2.jpg" }
+        { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v3.jpg" },
+        { title: "97.3 FM Wollongong", src: "assets/abc-kyl-plate-973fm-v3.jpg" },
+        { title: "828 AM Geraldton", src: "assets/abc-kyl-plate-828am-v3.jpg" }
       ] },
-      { type: "image", title: "684 AM Taylors Arm", src: "assets/abc-kyl-plate-684am-v2.jpg" },
+      { type: "image", title: "684 AM Taylors Arm", src: "assets/abc-kyl-plate-684am-v3.jpg" },
       { type: "imageGrid", items: [
         { title: "The Silverton car being drawn, from loose pencil to finished ink", src: "assets/abc/silverton-drawn-3.webp" },
         { title: "Silverton 999 AM badge with the finished car illustration", src: "assets/silverton-badge.png?v=2" }
@@ -1012,9 +1012,9 @@ const lockup = (src, w, h) => `<img src="${src}" width="${w}" height="${h}" alt=
 const loadingArt = Object.fromEntries(Object.entries({
   // [width, the mark]. The widths differ so that every mark covers about the same area. "by Zac&Casey" is part of each stamp
   "abc-know-your-local": [124, lockup("assets/loading/know-your-local-14.webp", 760, 1507)],
-  "x-long-white": [150, lockup("assets/loading/long-white-5.webp", 628, 1094)],
-  "hard-rated": [246, lockup("assets/loading/hard-rated-4.webp", 878, 556)],
-  "wwf": [270, lockup("assets/loading/wwf-7.webp", 972, 561)],
+  "x-long-white": [150, lockup("assets/loading/long-white-6.webp", 628, 1122)],
+  "hard-rated": [246, lockup("assets/loading/hard-rated-5.webp", 878, 583)],
+  "wwf": [270, lockup("assets/loading/wwf-10.webp", 972, 657)],
   "no-ugly": [222, lockup("assets/loading/no-ugly-lockup-4.webp", 814, 892)],
   "post-it": [212, lockup("assets/loading/post-it-note-5.webp", 763, 771)],
   "realestate": [232, lockup("assets/loading/rental-block-4.webp", 835, 815)],
