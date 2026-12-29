@@ -1041,7 +1041,6 @@ function openProject(id) {
     // a still sheet behind the page, matching its top edge above and its bottom edge below, so bouncing past either end never shows a bar of another colour
     const panel = stage.querySelector(".stage-panel");
     [above, below = above] = [].concat((id === "awards" ? ["#f2b21b", "#1d1d1d"] : skins[id]?.backing) || panel.style.getPropertyValue("--bg") || getComputedStyle(panel).backgroundColor);
-    if (id === "abc-know-your-local" && handheld.matches) above = below; // cream all the way there
     stageBack.style.setProperty("--above", above);
     stageBack.style.setProperty("--below", above); // one flat colour while it opens
     stageBack.dataset.ends = `${above}|${below}`;
@@ -1106,7 +1105,6 @@ function openProject(id) {
 
 /* phones paint the strip behind the clock in one flat colour, so each project keeps a single colour there from open to close: changing it mid-scroll flashes */
 const barColour = document.querySelector('meta[name="theme-color"]'), homeBar = barColour?.content;
-const handheld = matchMedia("(max-width: 700px), (hover: none) and (pointer: coarse)"); // the same line is in campaigns.css, for ABC's cream top
 function holdEdges(above, below) {
   document.body.style.backgroundColor = above;
   stageBack.style.setProperty("--below", below);
