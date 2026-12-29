@@ -19,6 +19,9 @@ function bullaMarkup(p, { vars, count, next }) {
   const posts = p.media.filter((m) => m.autoplay);
   // everything here is from the campaign: the words on screen in each film, then the award board's comments and results
   const says = ["Hi Australia!", "POV: You leave retirement to start your dream job", "Everything I eat in a day\u2026"];
+  // three more from her TikTok, in her own captions. The still is ours to load; TikTok's player only arrives when someone presses play
+  const more = [["7371640491462429960", "desk", "It doesn\u2019t feel like a job when you love it this much"], ["7369480077936954632", "walk", "Cottage Cheese is my go to post workout snack"], ["7374311251909840136", "tubs", "Say it with me now: High protein, low fat!"]];
+  const seen = ["Gruen", "ABC News", "7 News", "The Cheap Seats"];
   const comments = [["SLAY MAMA", 141], ["YAS QUEEN", 14], ["I go through 3\u00a0500g tubs a week", 5]];
   const views = [["37M+", "views across only 10 videos"], ["85K+", "likes"], ["4.8M", "reach"]];
   const results = [["+28%", "sales uplift"], ["+230%", "ad recall, above category"], ["+9", "points intention to buy"]];
@@ -28,6 +31,11 @@ function bullaMarkup(p, { vars, count, next }) {
   const job = p.titleLines.map((t) => `<span>${esc(t)}</span>`).join(" ");
   const card = (title, body, cls = "") => `<section class="bl-card ${cls}">${title ? `<h3>${title}</h3>` : ""}${body}</section>`;
   const stats = (rows) => `<dl class="bl-stats">${rows.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join("")}</dl>`;
+  const post = (says, film) => `<article class="bl-post">
+              <div class="bl-by">${face("bl-mini")}<p><b>Margaret</b>${esc(p.title)}</p></div>
+              <p class="bl-says">${says}</p>
+              ${film}
+            </article>`;
   return `
     <section class="case panel stage-panel bl" data-project="${p.id}" data-layout="profile" style="${vars}">
       ${caseBar(count)}
@@ -49,15 +57,12 @@ function bullaMarkup(p, { vars, count, next }) {
           </header>
           ${card("About", `<p class="bl-about">${noWidow(p.line)}</p>`)}
           ${card("Featured", mediaEmbed(film), "bl-featured")}
-          ${card("Posts", `<div class="reel bl-posts" data-sideways>${posts.map((m, i) => `<article class="bl-post">
-              <div class="bl-by">${face("bl-mini")}<p><b>Margaret</b>${esc(p.title)}</p></div>
-              <p class="bl-says">${says[i]}</p>
-              ${mediaEmbed(m)}
-            </article>`).join("")}</div>`, "bl-activity")}
+          ${card("Posts", `<div class="reel bl-posts" data-sideways>${posts.map((m, i) => post(says[i], mediaEmbed(m))).join("")}${more.map(([id, pic, t]) => post(t, `<div class="bl-tok"><img src="assets/bulla/post-${pic}.webp" alt="" width="720" height="1280" loading="lazy" decoding="async" /><button type="button" data-tok="${id}" aria-label="Play: ${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600L19 12Z" /></svg></button></div>`)).join("")}</div>`, "bl-activity")}
         </div>
         <div class="bl-side">
           ${card("Analytics", stats(views) + stats(results), "bl-analytics")}
           ${card("Experience", `<div class="bl-row">${logo}<p><b>${esc(p.title)}</b>${esc(p.client)}<small>${p.year}</small></p></div><p class="bl-did"><a class="bl-link" href="${p.news}" target="_blank" rel="noopener" aria-label="${esc(p.result)} Read the ABC News story">${esc(p.result.replace(/\.$/, ""))} <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" /></svg></a></p>`)}
+          ${card("In the news", `<ul class="bl-seen">${seen.map((t) => `<li>${t}</li>`).join("")}</ul>`)}
           ${card("Recommendations", `<ul class="bl-recs">${comments.map(([t, n]) => `<li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" /><path d="M24 25a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-15.5 17.300C9.500 34 15.5 29 24 29s14.5 5 15.5 13.300A24 24 0 0 1 24 48a24 24 0 0 1-15.5-5.700Z" /></svg><p>${esc(t)}<small aria-label="${n} likes"><i aria-hidden="true">\u2665</i> ${n}</small></p></li>`).join("")}</ul>`)}
           ${card("Honours & awards".replace("&", "&amp;"), `<ul class="bl-honours">${honours.map(([t, r, o, y]) => `<li><b>${t}</b>${r}, ${esc(o)}<small>${y}</small></li>`).join("")}</ul>`)}
         </div>
@@ -291,6 +296,13 @@ function initCampaigns(root) {
     });
     audio.addEventListener("pause", () => words.classList.remove("is-open")); // also fires when the song ends
   });
+  // Bulla: press play and TikTok's own player takes the still's place. One at a time, and it stops when the page closes
+  const toks = [...root.querySelectorAll("[data-tok]")], hush = () => toks.forEach((b) => b.parentElement.querySelector("iframe")?.remove());
+  toks.forEach((b) => b.addEventListener("click", () => {
+    hush();
+    b.insertAdjacentHTML("afterend", `<iframe src="https://www.tiktok.com/player/v1/${b.dataset.tok}?autoplay=1&rel=0&description=0&music_info=0" title="${b.getAttribute("aria-label").replace("Play: ", "")}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`);
+  }));
+  if (toks.length) return hush;
   // WWF: the finger rises, the waves slide past each other, and each picture lifts and straightens. Only ever moves with the scroll.
   const rise = root.querySelector(".oc-rise");
   if (!rise) return () => {};

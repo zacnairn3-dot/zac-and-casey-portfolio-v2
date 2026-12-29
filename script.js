@@ -976,15 +976,15 @@ let straightIn = false; // arriving on a link to a project
 const lockup = (src, w, h) => `<img src="${src}" width="${w}" height="${h}" alt="" />`;
 const loadingArt = Object.fromEntries(Object.entries({
   // [width, the mark]. The widths differ so that every mark covers about the same area. "by Zac&Casey" is part of each stamp
-  "abc-know-your-local": [292, lockup("assets/loading/know-your-local-7.webp", 1051, 333)],
-  "x-long-white": [150, lockup("assets/loading/long-white-4.webp", 628, 1094)],
-  "hard-rated": [246, lockup("assets/loading/hard-rated-3.webp", 878, 556)],
+  "abc-know-your-local": [292, lockup("assets/loading/know-your-local-8.webp", 1051, 333)],
+  "x-long-white": [150, lockup("assets/loading/long-white-5.webp", 628, 1094)],
+  "hard-rated": [246, lockup("assets/loading/hard-rated-4.webp", 878, 556)],
   "wwf": [270, lockup("assets/loading/wwf-7.webp", 972, 561)],
-  "no-ugly": [222, lockup("assets/loading/no-ugly-lockup-3.webp", 814, 879)],
-  "post-it": [212, lockup("assets/loading/post-it-note-4.webp", 763, 771)],
+  "no-ugly": [222, lockup("assets/loading/no-ugly-lockup-4.webp", 814, 892)],
+  "post-it": [212, lockup("assets/loading/post-it-note-5.webp", 763, 771)],
   "realestate": [232, lockup("assets/loading/rental-block-4.webp", 835, 815)],
   "black-heart": [246, lockup("assets/loading/black-heart-5.webp", 886, 770)],
-  "bulla": [162, lockup("assets/loading/bulla-tag-5.webp", 688, 1367)]
+  "bulla": [162, lockup("assets/loading/bulla-tag-8.webp", 688, 1367)]
 }).map(([id, [size, mark]]) => [id, () => `<div class="loading-mark" data-mark="${id}" style="--w:${size}">${mark}</div>`]));
 const loading = document.createElement("div");
 loading.className = "loading";
