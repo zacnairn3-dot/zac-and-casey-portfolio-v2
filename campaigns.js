@@ -5,6 +5,7 @@
    wwfMarkup         the pictures rise out of a torn paper ocean
    noUglyMarkup      the work, and the bacteria enormous
    realestateMarkup  the ads on white
+   abcMarkup         every local on one radio dial
    initCampaigns() sets the moving parts going and returns its own clean-up.
    ============================================================= */
 const campaignNext = (next) => `<div class="case-next">
@@ -17,12 +18,13 @@ const awardsLine = (p) => p.awards.map((a) => `<span>${esc(a)}</span>`).join(" "
 function bullaMarkup(p, { vars, count, next }) {
   const film = p.media.find((m) => m.type === "embed" && !m.autoplay);
   const posts = p.media.filter((m) => m.autoplay);
-  // everything here is from the campaign: the words on screen in each film, then the award board's comments and results
+  // everything here is from the campaign: the words on screen in each film, then the award board's results
   const says = ["Hi Australia!", "POV: You leave retirement to start your dream job", "Everything I eat in a day\u2026"];
   // three more from her TikTok, in her own captions. The still is ours to load; TikTok's player only arrives when someone presses play
   const more = [["7371640491462429960", "desk", "It doesn\u2019t feel like a job when you love it this much"], ["7369480077936954632", "walk", "Cottage Cheese is my go to post workout snack"], ["7374311251909840136", "tubs", "Say it with me now: High protein, low fat!"]];
   const seen = ["Gruen", "ABC News", "7 News", "The Cheap Seats"];
-  const comments = [["SLAY MAMA", 141], ["YAS QUEEN", 14], ["I go through 3\u00a0500g tubs a week", 5]];
+  // word for word from under her TikToks
+  const comments = ["She\u2019s so damn likeable I finished the whole ad \u{1F602}", "I hate cottage cheese but I love Margret!", "I did try bulla cottage cheese because of Margaret. \u{1F970}"];
   const views = [["37M+", "views across only 10 videos"], ["85K+", "likes"], ["4.8M", "reach"]];
   const results = [["+28%", "sales uplift"], ["+230%", "ad recall, above category"], ["+9", "points intention to buy"]];
   const honours = [["Best Digital Campaign", "Winner", "B&T Awards", 2024], ["Award for Bravery", "Finalist", "B&T Awards", 2024], ["Best Use of Social", "Finalist", "B&T Awards", 2024], ["Community", "Finalist", "AWARD Awards", 2025]];
@@ -63,7 +65,7 @@ function bullaMarkup(p, { vars, count, next }) {
           ${card("Analytics", stats(views) + stats(results), "bl-analytics")}
           ${card("Experience", `<div class="bl-row">${logo}<p><b>${esc(p.title)}</b>${esc(p.client)}<small>${p.year}</small></p></div><p class="bl-did"><a class="bl-link" href="${p.news}" target="_blank" rel="noopener" aria-label="${esc(p.result)} Read the ABC News story">${esc(p.result.replace(/\.$/, ""))} <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" /></svg></a></p>`)}
           ${card("In the news", `<ul class="bl-seen">${seen.map((t) => `<li>${t}</li>`).join("")}</ul>`)}
-          ${card("Recommendations", `<ul class="bl-recs">${comments.map(([t, n]) => `<li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" /><path d="M24 25a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-15.5 17.300C9.500 34 15.5 29 24 29s14.5 5 15.5 13.300A24 24 0 0 1 24 48a24 24 0 0 1-15.5-5.700Z" /></svg><p>${esc(t)}<small aria-label="${n} likes"><i aria-hidden="true">\u2665</i> ${n}</small></p></li>`).join("")}</ul>`)}
+          ${card("Recommendations", `<ul class="bl-recs">${comments.map((t) => `<li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" /><path d="M24 25a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-15.5 17.300C9.500 34 15.5 29 24 29s14.5 5 15.5 13.300A24 24 0 0 1 24 48a24 24 0 0 1-15.5-5.700Z" /></svg><p>${esc(t)}<small>Comment on TikTok</small></p></li>`).join("")}</ul>`)}
           ${card("Honours & awards".replace("&", "&amp;"), `<ul class="bl-honours">${honours.map(([t, r, o, y]) => `<li><b>${t}</b>${r}, ${esc(o)}<small>${y}</small></li>`).join("")}</ul>`)}
         </div>
       </div>
@@ -233,13 +235,16 @@ function wwfMarkup(p, { vars, count, next }) {
 function noUglyMarkup(p, { vars, count, next }) {
   const [film, cover, street, press] = p.media; // the dark award board stays off this page: its pictures are here at full size instead
   const pic = (m, cls, h) => `<img class="${cls}" src="${m.src}" alt="${esc(m.title)}" width="1800" height="${h}" loading="lazy" />`;
+  const wins = new Map(); // one line per show: AXIS has two
+  p.awards.forEach((a) => { const [, show, won] = a.match(/^(.*?’\d\d|Little Black Book) (.*)$/) || [, "", a]; wins.set(show, [...(wins.get(show) || []), won]); });
   const dish = (n, w, h, alt, cls = "") => `<img class="${cls}" src="assets/nougly/${n}.webp" alt="${alt}" width="${w}" height="${h}" decoding="async" />`;
   return `
     <section class="case panel stage-panel ng" data-project="${p.id}" data-layout="dishes" style="${vars}">
       ${caseBar(count)}
       <header class="ng-head">
         ${dish("whole-red", 2600, 2532, "A petri dish of red, pink and blue bacteria", "ng-hero")}
-        <div><h2>${esc(p.title)}</h2><p>${noWidow(p.line)}</p></div>
+        <div class="ng-words"><h2>${esc(p.title)}</h2><p>${noWidow(p.line)}</p></div>
+        <ul class="ng-awards" aria-label="Awards">${[...wins].map(([show, won]) => `<li><b>${won.map(esc).join(", ")}</b><span>${esc(show)}</span></li>`).join("")}</ul>
       </header>
       <div class="ng-wide">${mediaEmbed(film)}</div>
       ${pic(cover, "ng-wide", 1013)}
@@ -255,9 +260,9 @@ function noUglyMarkup(p, { vars, count, next }) {
         ${dish("taped-red-clean", 1600, 2234, "Three red dishes on a light table, marked out with black tape")}
         ${dish("press-paper-4", 1800, 2622, esc(press.title), "ng-press")}
       </div>
-      ${dish("street-three-13", 3000, 2000, "Three No Ugly Gut posters in black frames on a sunny New Zealand street", "ng-wide")}
+      ${dish("street-three-14", 3000, 2000, "Three No Ugly Gut posters in black frames on a sunny New Zealand street", "ng-wide")}
       <picture><source media="(max-width: 700px)" srcset="assets/nougly/taped-blue.webp" width="2000" height="3000" />${dish("taped-blue-wide", 2880, 1920, "Three blue dishes on a light table, marked out with black tape", "ng-table")}</picture>
-      <footer class="ng-end">${dish("close-edge-2", 3200, 1999, "Close-up of the edge of a dish, with purple and blue bacteria")}<ul class="ng-awards" aria-label="Awards">${p.awards.map((a) => { const [, show, won] = a.match(/^(.*?’\d\d|Little Black Book) (.*)$/) || [, "", a]; return `<li><b>${esc(won)}</b><span>${esc(show)}</span></li>`; }).join("")}</ul></footer>
+      <footer class="ng-end">${dish("close-edge-2", 3200, 1999, "Close-up of the edge of a dish, with purple and blue bacteria")}</footer>
       ${campaignNext(next)}
     </section>`;
 }
@@ -282,9 +287,73 @@ function realestateMarkup(p, { vars, count, next }) {
     </section>`;
 }
 
+/* ---------- ABC: the pints, then every local on one radio dial ---------- */
+// badge number | frequency | town, in the order they sit on the dial: AM, then FM
+const LOCALS = "36|540 AM|Kynuna, QLD;32|549 AM|Hill End, NSW;42|594 AM|Natimuk, VIC;23|603 AM|Port Hedland, WA;39|612 AM|Goodna, QLD;12|630 AM|Townsville, QLD;16|639 AM|Port Augusta, SA;14|666 AM|Kingston, ACT;15|675 AM|Broome, WA;44|684 AM|Taylors Arm, NSW;9|702 AM|Dampier, WA;10|702 AM|Springwood, NSW;29|702 AM|Como, NSW;2|774 AM|Flowerdale, VIC;46|801 AM|Cairns, QLD;8|810 AM|Cobargo, NSW;27|828 AM|Geraldton, WA;7|837 AM|Rockhampton, QLD;43|855 AM|Bundaberg, QLD;22|891 AM|Murray Bridge, SA;4|936 AM|Dunalley, TAS;0|999 AM|Silverton, NSW;19|1062 AM|Overland Corner, SA;28|1188 AM|Exmouth, WA;31|1233 AM|Newcastle, NSW;17|1476 AM|Mount Gambier, SA;5|1485 AM|North Shields, SA;37|1548 AM|Emerald, QLD;48|1602 AM|Warrnambool, VIC;40|89.7 FM|Bright, VIC;21|90.3 FM|Maroochydore, QLD;3|91.1 FM|Bridgewater, VIC;41|91.1 FM|Rochester, VIC;18|91.7 FM|Launceston, TAS;38|91.7 FM|Mudgeeraba, QLD;30|92.3 FM|Glenreagh, NSW;33|92.5 FM|Woy Woy, NSW;6|94.5 FM|Rappville, NSW;25|97.3 FM|Wollongong, NSW;24|97.7 FM|Shepparton, VIC;34|101.1 FM|Mackay, QLD;1|102.5 FM|Gidgegannup, WA;26|103.5 FM|Batemans Bay, NSW;45|104.3 FM|Mildura, VIC;11|104.9 FM|Mallacoota, VIC;13|105.1 FM|Bremer Bay, WA;47|105.7 FM|Darwin, NT;20|106.1 FM|Katherine, NT;35|106.7 FM|Innisfail, QLD".split(";").map((l) => l.split("|"));
+// a loose handful of the locals, printed. Where each one lies is in campaigns.css
+const LOOSE = [["silverton", "Silverton", 816], ["flowerdale", "Flowerdale", 820], ["cobargo", "Cobargo", 820], ["dampier", "Dampier", 588], ["wollongong", "Wollongong", 640], ["exmouth", "Exmouth", 587], ["batemansbay", "Batemans Bay", 816]];
+function abcMarkup(p, { vars, count, next }) {
+  const [pints, flick, plates, bullocks, silverton] = p.media;
+  const pic = (m, w, h, cls = "") => `<img class="${cls}" src="${m.src}" alt="${esc(m.title)}" width="${w}" height="${h}" loading="lazy" decoding="async" />`;
+  return `
+    <section class="case panel stage-panel ky" data-project="${p.id}" data-layout="dial" style="${vars}">
+      ${caseBar(count)}
+      <h2 class="ky-name">${esc(p.title)}</h2>
+      <picture><source media="(max-width: 700px)" srcset="assets/abc/pints-tall-1.webp" width="1290" height="871" /><img class="ky-bleed" src="${pints.src}" alt="${esc(pints.title)}" width="1920" height="1080" /></picture>
+      <div class="ky-line"><p>${noWidow(p.line)}</p></div>
+      ${p.film ? `<div class="ky-wide">${mediaEmbed(p.film)}</div>` : ""}
+      <div class="ky-dial">
+        <div class="ky-band" data-sideways tabindex="0" role="group" aria-label="All the locals, in order of frequency. Use the left and right arrow keys">
+          ${LOCALS.map(([n, f, t]) => `<button class="ky-local" type="button" tabindex="-1" data-f="${f}" data-t="${t}" aria-label="${f}, ${t}"><img src="assets/abc/dial-${n.padStart(2, "0")}.webp" alt="" draggable="false" decoding="async" /></button>`).join("")}
+        </div>
+        <i class="ky-ticks" aria-hidden="true"></i>
+        <p class="ky-now" aria-live="polite"><b></b><span></span></p>
+      </div>
+      ${pic(flick, 1600, 900, "ky-wide")}
+      <div class="ky-plates">${plates.items.map((m) => pic(m, 1600, 2000)).join("")}</div>
+      ${pic(bullocks, 2400, 1200, "ky-bleed")}
+      <div class="ky-drawn">${silverton.items.filter((m) => m.src.includes("drawn")).map((m) => pic(m, 1720, 1007)).join("")}</div>
+      <div class="ky-loose">${LOOSE.map(([k, t, w]) => pic({ src: `assets/abc/print-${k}-2.webp`, title: `The ${t} badge, printed` }, w, 820, `is-${k}`)).join("")}</div>
+      ${campaignNext(next)}
+    </section>`;
+}
+// the dial: the local under the needle is the big one. Only moves when you move it
+function initDial(root) {
+  const band = root.querySelector(".ky-band");
+  if (!band) return null;
+  const all = [...band.children], now = root.querySelector(".ky-now"), ticks = root.querySelector(".ky-ticks"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cell = 1, on = -1, queued = 0, from = null, moved = 0;
+  const draw = () => {
+    queued = 0;
+    const at = band.scrollLeft / cell, near = Math.max(0, Math.min(all.length - 1, Math.round(at)));
+    all.forEach((b, i) => {
+      const d = i - at, a = Math.min(1, Math.abs(d)), e = a * a * (3 - 2 * a);
+      b.firstElementChild.style.transform = Math.abs(d) > 9 ? "" : `translateX(${(Math.sign(d) * e * cell * 0.52).toFixed(2)}px) scale(${(1 - 0.5 * e).toFixed(4)})`;
+    });
+    ticks.style.backgroundPositionX = `calc(50% - ${band.scrollLeft.toFixed(1)}px)`;
+    if (near !== on) { on = near; now.firstChild.textContent = all[on].dataset.f; now.lastChild.textContent = all[on].dataset.t; }
+  };
+  const ask = () => { queued ||= requestAnimationFrame(draw); };
+  const go = (i, soft = true) => band.scrollTo({ left: Math.max(0, Math.min(all.length - 1, i)) * cell, behavior: soft && !calm ? "smooth" : "instant" });
+  const size = () => { const keep = on < 0 ? all.findIndex((b) => b.dataset.t.startsWith("Silverton")) : on; cell = (all[all.length - 1].offsetLeft - all[0].offsetLeft) / (all.length - 1) || 1; ticks.style.setProperty("--cell", cell + "px"); go(keep, false); draw(); };
+  const watch = new ResizeObserver(size);
+  watch.observe(band);
+  band.addEventListener("scroll", ask, { passive: true });
+  band.addEventListener("keydown", (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s) { e.preventDefault(); e.stopPropagation(); go(on + s); } });
+  // a mouse can drag it. Fingers and trackpads already slide it
+  band.addEventListener("pointerdown", (e) => { moved = 0; if (e.pointerType === "mouse" && e.button === 0) from = { x: e.clientX, s: band.scrollLeft }; });
+  const pull = (e) => { if (!from) return; const k = band.getBoundingClientRect().width / band.offsetWidth || 1, dx = (e.clientX - from.x) / k; moved = Math.max(moved, Math.abs(dx)); if (moved > 4) { band.classList.add("is-held"); band.scrollLeft = from.s - dx; } };
+  const drop = () => { if (!from) return; from = null; if (band.classList.contains("is-held")) { const i = Math.round(band.scrollLeft / cell); go(i); setTimeout(() => band.classList.remove("is-held"), 420); } };
+  addEventListener("pointermove", pull); addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
+  all.forEach((b, i) => b.addEventListener("click", () => { if (moved <= 4) go(i); }));
+  return () => { watch.disconnect(); cancelAnimationFrame(queued); removeEventListener("pointermove", pull); removeEventListener("pointerup", drop); removeEventListener("pointercancel", drop); };
+}
+
 /* ---------- moving parts ---------- */
 const SKY = 100 / 2.6; // the sky is 2.6 scenes tall
 function initCampaigns(root) {
+  const dial = initDial(root);
+  if (dial) return dial;
   // Black Heart: the words of the song that's on sit under the drawings, and fold away when it pauses or ends
   const row = root.querySelector(".bh-row");
   row?.querySelectorAll("[data-track]").forEach((track) => {

@@ -3,7 +3,7 @@
 const PICTURES = {
   "abc-kyl-board-badges.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-board-badges-940.webp"],[1460,"lite/abc-kyl-board-badges-1460.webp"],[1920,"lite/abc-kyl-board-badges-1920.webp"]]],
   "abc-kyl-plate-684am-v2.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-plate-684am-v2-940.webp"],[1460,"lite/abc-kyl-plate-684am-v2-1460.webp"],[2400,"lite/abc-kyl-plate-684am-v2-2400.webp"]]],
-  "abc-kyl-board-lockup.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-board-lockup-940.webp"],[1460,"lite/abc-kyl-board-lockup-1460.webp"],[1920,"lite/abc-kyl-board-lockup-1920.webp"]]],
+  "abc-kyl-board-lockup.jpg": [1, 1, [[940,"lite/abc-kyl-board-lockup-940.webp"],[1460,"lite/abc-kyl-board-lockup-1460.webp"],[1920,"lite/abc-kyl-board-lockup-1920.webp"]]],
   "abc-kyl-plate-1067fm-v2.jpg": [0.91, 0.3, [[480,"lite/abc-kyl-plate-1067fm-v2-480.webp"],[940,"lite/abc-kyl-plate-1067fm-v2-940.webp"],[1160,"lite/abc-kyl-plate-1067fm-v2-1160.webp"]]],
   "abc-kyl-plate-973fm-v2.jpg": [0.91, 0.3, [[480,"lite/abc-kyl-plate-973fm-v2-480.webp"],[940,"lite/abc-kyl-plate-973fm-v2-940.webp"],[1160,"lite/abc-kyl-plate-973fm-v2-1160.webp"]]],
   "abc-kyl-plate-828am-v2.jpg": [0.91, 0.3, [[480,"lite/abc-kyl-plate-828am-v2-480.webp"],[940,"lite/abc-kyl-plate-828am-v2-940.webp"],[1160,"lite/abc-kyl-plate-828am-v2-1160.webp"]]],
@@ -27,7 +27,7 @@ const PICTURES = {
   "nougly/close-swirl.webp": [1, 1, [[1040,"lite/nougly-close-swirl-1040.webp"],[1600,"lite/nougly-close-swirl-1600.webp"],[3020,"lite/nougly-close-swirl-3020.webp"]]],
   "nougly/close-edge-2.webp": [1, 1, [[1040,"lite/nougly-close-edge-2-1040.webp"],[1600,"lite/nougly-close-edge-2-1600.webp"],[3020,"lite/nougly-close-edge-2-3020.webp"]]],
   "nougly/taped-blue-wide.webp": [1, 1, [[1040,"lite/nougly-taped-blue-wide-1040.webp"],[1600,"lite/nougly-taped-blue-wide-1600.webp"],[2880,"nougly/taped-blue-wide.webp"]]],
-  "nougly/street-three-13.webp": [1, 0.92, [[1040, "lite/nougly-street-three-13-1040.webp"], [1480, "lite/nougly-street-three-13-1480.webp"], [3000, "lite/nougly-street-three-13-3000.webp"], [4000, "nougly/street-three-13.webp"]]],
+  "nougly/street-three-14.webp": [1, 0.92, [[1040, "lite/nougly-street-three-14-1040.webp"], [1480, "lite/nougly-street-three-14-1480.webp"], [3000, "lite/nougly-street-three-14-3000.webp"], [4000, "nougly/street-three-14.webp"]]],
   "nougly-seq-01.jpg": [1, 0.92, [[1040,"lite/nougly-seq-01-1040.webp"],[1800,"lite/nougly-seq-01-1800.webp"]]],
   "nougly-seq-02.jpg": [1, 0.92, [[1040,"lite/nougly-seq-02-1040.webp"],[1800,"lite/nougly-seq-02-1800.webp"]]],
   "realestate-seq-01.jpg": [1, 0.92, [[1040,"lite/realestate-seq-01-1040.webp"],[1800,"lite/realestate-seq-01-1800.webp"]]],
