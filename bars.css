@@ -10,17 +10,14 @@
 .ng { --amp: #e2333f; } .oc { --amp: #e9811a; } .oc .case-next { --amp: #b04a06; } .bh { --amp: #a3581c; } .bl { --amp: #1597bf; } .pad { --amp: #168079; }
 [data-project="abc-know-your-local"] { --bar: 700 18px/24px "Noto Serif Display", Georgia, serif; --bar-next: 600 clamp(21px, 2.4vw, 38px)/1.1 "Noto Serif Display", Georgia, serif; --bar-ls: 0.005em; } /* the Know Your Local lettering */
 [data-project="realestate"] { --bar: 700 19px/24px "Urbanist", var(--font); --bar-next: 700 clamp(21px, 2.4vw, 38px)/1.1 "Urbanist", var(--font); --bar-ls: 0; } /* the billboard type */
-.ng { --bar: 700 24px/24px "Mohave", var(--font); --bar-next: 700 clamp(26px, 3vw, 46px)/1.1 "Mohave", var(--font); --bar-ls: 0.015em; } /* the poster headline: tall, narrow caps */
-.oc, .bh { --bar: 400 21px/24px "IM Fell English", Georgia, serif; --bar-next: 400 clamp(23px, 2.6vw, 42px)/1.1 "IM Fell English", Georgia, serif; --bar-ls: 0; }
+.ng { --bar: 700 22px/24px "Mohave", var(--font); --bar-next: 700 clamp(26px, 3vw, 46px)/1.1 "Mohave", var(--font); --bar-ls: 0.015em; } /* the poster headline: tall, narrow caps */
+.oc, .bh { --bar: 400 20.5px/24px "IM Fell English", Georgia, serif; --bar-next: 400 clamp(23px, 2.6vw, 42px)/1.1 "IM Fell English", Georgia, serif; --bar-ls: 0; }
 .bl { --bar: 600 19px/24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --bar-next: 600 clamp(20px, 2.2vw, 36px)/1.15 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --bar-ls: -0.01em; }
 .pad { --bar: 500 19.2px/24px "Figtree", var(--font); --bar-ls: -0.005em; }
 
 :is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) :is(.case-pill, .case-next button) {
   display: inline-block; margin: -12px 0; padding: 12px 0; border: 0; border-radius: 0; box-shadow: none; background: none; color: inherit;
   font: var(--bar); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); text-transform: none; white-space: nowrap; transition: none;
-}
-:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) :is(.case-pill, .case-next button, .case-next a):is(:hover, :focus-visible) {
-  transform: none; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
 }
 :is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) :is(.case-pill, .case-next button):focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 :is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) :is(.case-pill span, .case-next .next-amp, .case-mark .case-amp) { color: var(--amp) !important; } /* the "&" is always the project's own colour, in all three places */
@@ -69,9 +66,6 @@
 .stage-panel:is(.hr, .w95) .case-top { align-items: center; } .stage-panel:is(.hr, .w95) .case-bar-end { margin-top: 0; }
 [data-project="abc-know-your-local"] .case-count { color: #0b0b0b; }
 
-/* ---- one hover everywhere: a thin underline, on both sides and in the foot. Nothing moves or changes colour ---- */
-.stage-panel :is(.case-mark, .case-pill, .case-next button, .case-next a):is(:hover, :focus-visible) { transform: none; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-.stage-panel .case-mark:is(:hover, :focus-visible) .case-amp { filter: none; }
 
 /* ---- fonts matched letter by letter to the real ads (closest free match). Big headlines use the same one as the bar ---- */
 .stage-panel.ng :is(.case-mark, .case-count, .case-pill, .case-next button, .case-next a), .ng .ng-head h2 { text-transform: uppercase; }
@@ -81,7 +75,7 @@
 /* Teko's and Mohave's own "&" is an odd shape: borrow a plain one of the same weight */
 .stage-panel.hr :is(.case-amp, .case-pill span, .next-amp) { font-family: "Sofia Sans Condensed", var(--font); font-weight: 900; font-size: 0.94em; }
 .stage-panel.ng :is(.case-amp, .case-pill span, .next-amp) { font-family: "Antonio", var(--font); font-weight: 700; font-size: 0.86em; }
-.stage-panel.ng .case-count { font: 700 18px/24px "Antonio", var(--font); letter-spacing: 0.02em; } /* Mohave has slashed zeros */
+.stage-panel.ng .case-count { font: 700 17px/24px "Antonio", var(--font); letter-spacing: 0.02em; } /* Mohave has slashed zeros */
 
 /* ---- one bar for the whole site: every wordmark, count and button sits on the same line, and every button is 34px tall ---- */
 .stage-panel.hr .case-top { top: 19px; } .stage-panel.w95 .case-top { top: 16px; }
@@ -92,11 +86,6 @@
 .corner-pill, .stage-panel[data-layout="awards"] .case-top { top: 16px; } .stage-panel[data-layout="awards"] .case-top { align-items: center; } .stage-panel[data-layout="awards"] .case-bar-end { margin-top: 0; }
 @media (max-width: 560px) { .stage-panel:is(.w95, [data-layout="awards"]) .case-top, .corner-pill { top: 14px; } .stage-panel.hr .case-top { top: 17px; } }
 
-/* ---- home, awards, Hard Rated, X by Long White: no underline. Both sides dim a touch instead ---- */
-.corner-pill, .hud-mark { transition: opacity 0.2s; }
-.stage-panel:is(.hr, .w95, [data-layout="awards"]) :is(.case-mark, .case-pill, .case-next button, .case-next a) { transition: opacity 0.2s; }
-.stage-panel:is(.hr, .w95, [data-layout="awards"]) :is(.case-mark, .case-pill, .case-next button, .case-next a):is(:hover, :focus-visible),
-body:not(.stage-open) :is(.corner-pill, .hud-mark):is(:hover, :focus-visible) { transform: none; text-decoration: none; opacity: 0.78; }
 .corner-pill:focus-visible, .hud-mark:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* ---- Hard Rated: the bar and foot are drawn in the campaign's own lettering (hrWord in hardrated.js) ---- */
@@ -128,3 +117,17 @@ body:not(.stage-open) :is(.corner-pill, .hud-mark):is(:hover, :focus-visible) { 
 /* ---- phones: no flash and no box when something is tapped. Computers keep the keyboard outline ---- */
 html { -webkit-tap-highlight-color: transparent; }
 @media (hover: none) { :is(a, button, [role="button"], [tabindex]):is(:focus, :focus-visible) { outline: none !important; } }
+
+/* ---- one hover for every name, button and link on the site: it dims a touch. No underline, nothing moves, no colour change ---- */
+.stage-panel.stage-panel :is(.case-mark, .case-pill, .case-next button, .case-next a), .corner-pill, .hud-mark, .stage-panel .bl-link, .pad .note--line a { text-decoration: none; transition: opacity 0.2s; }
+.stage-panel.stage-panel :is(.case-mark, .case-pill, .case-next button, .case-next a):is(:hover, :focus-visible), .corner-pill:is(:hover, :focus-visible), .hud-mark:is(:hover, :focus-visible), .stage-panel .bl-link:is(:hover, :focus-visible), .pad .note--line a:is(:hover, :focus-visible) { transform: none; text-decoration: none; }
+.stage-panel .case-mark:is(:hover, :focus-visible) .case-amp { filter: none; }
+@media (hover: hover) { .stage-panel.stage-panel :is(.case-mark, .case-pill, .case-next button, .case-next a):hover, body:not(.stage-open) :is(.corner-pill, .hud-mark):hover, .stage-panel .bl-link:hover, .pad .note--line a:hover { opacity: 0.6; } }
+.stage-panel.stage-panel :is(.case-mark, .case-pill, .case-next button, .case-next a):focus-visible, .stage-panel .bl-link:focus-visible, .pad .note--line a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* the two feet drawn their own way (a window's buttons, the last note) use the same size of type as every other foot */
+.stage-panel.w95 .w95-row a.w95-btn, .stage-panel.w95 .w95-row [data-close] { font-size: 18px; min-height: 40px; padding: 6px 16px; }
+@media (max-width: 420px) { .stage-panel.w95 .w95-row a.w95-btn, .stage-panel.w95 .w95-row [data-close] { font-size: 16.5px; padding: 6px 11px; } }
+.stage-panel.stage-panel .pad .note--line :is(a, p:has(> a)), .pad.pad .note--line a { font-size: 19.2px; }
+/* the last two hovers that did something else */
+.track-play.track-play:hover { transform: none; } @media (hover: hover) { .track-play:hover, .home-contact .contact-links .sent-in:hover { opacity: 0.6; } } .track-play, .home-contact .contact-links .sent-in { transition: opacity 0.2s; }

@@ -463,7 +463,6 @@ body.stage-open { overflow: hidden; }
 }
 .case-head { max-width: var(--maxw); margin: 0 auto; container-type: inline-size; }
 .stage-close, .case-next button { background: none; border: 0; color: var(--fg); cursor: pointer; font: inherit; font-weight: 700; letter-spacing: inherit; text-transform: uppercase; padding: 0; }
-.stage-close:hover, .case-next button:hover, .case-next a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
 .case-name {
   font-weight: var(--t-wght, 800); font-stretch: var(--t-wdth, 100%); text-transform: var(--t-case, uppercase);
   font-family: var(--t-font, var(--font));
@@ -718,7 +717,7 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 }
 .home-contact .contact-links-label { color: var(--fg-dim); }
 .home-contact .contact-links .sent-in { margin: 0; font-size: inherit; vertical-align: baseline; color: var(--white); }
-.home-contact .contact-links .sent-in:hover, .home-contact .contact-links .sent-in:focus-visible { color: var(--hero-accent); }
+.home-contact .contact-links .sent-in:hover, .home-contact .contact-links .sent-in:focus-visible { color: var(--white); }
 @media (max-width: 560px) { .home-contact .contact-links { font-size: 11px; } }
 
 /* wide screens: keep project and awards content on the left page margin, in line with the top bar (Black Heart stays centred on purpose) */
