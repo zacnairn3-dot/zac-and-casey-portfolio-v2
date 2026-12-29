@@ -447,7 +447,7 @@ sup { font-size: 0.5em; vertical-align: super; }
 
 
 /* ---- Open project (the stage) ---- */
-.stage { position: fixed; inset: 0; z-index: 700; overflow: hidden auto; overscroll-behavior: none; visibility: hidden; opacity: 0; transition: opacity 0.2s linear, visibility 0s linear 0.2s; background: none; }
+.stage { position: fixed; inset: 0; z-index: 700; overflow: hidden auto; overscroll-behavior: none contain; visibility: hidden; opacity: 0; transition: opacity 0.2s linear, visibility 0s linear 0.2s; background: none; }
 .stage-back { position: fixed; inset: 0; z-index: 699; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.3s linear 0.2s, visibility 0s linear 0.5s; background: linear-gradient(var(--above, #0b0b0b) 50%, var(--below, #0b0b0b) 50%); }
 /* one after the other, so two sets of words never show at once: the plain colour covers the home page, then the project comes up on it. Closing runs the other way */
 .stage.is-open { visibility: visible; opacity: 1; transition: opacity 0.3s linear 0.24s, visibility 0s; }
@@ -486,7 +486,8 @@ html:not(.flows) body.stage-open { overflow: hidden; }
 
 /* the tile layer: every tile starts as chunky pixels and resolves */
 .media-unit, .video, .track-cover { position: relative; }
-.pixel-veil { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; transition: opacity 0.4s var(--ease); }
+.is-unresolved { visibility: hidden; }
+.pixel-veil { position: absolute; max-width: none; pointer-events: none; transition: opacity 0.4s var(--ease); }
 .pixel-veil.is-done { opacity: 0; }
 
 /* ---- Skins: layouts ---- */

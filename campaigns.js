@@ -322,7 +322,7 @@ function initDial(root) {
   const band = root.querySelector(".ky-band");
   if (!band) return null;
   const all = [...band.children], now = root.querySelector(".ky-now"), ticks = root.querySelector(".ky-ticks"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let cell = 1, on = -1, queued = 0, from = null, moved = 0;
+  let cell = 1, centre = 0, on = -1, queued = 0, from = null, moved = 0;
   const draw = () => {
     queued = 0;
     const at = band.scrollLeft / cell, near = Math.max(0, Math.min(all.length - 1, Math.round(at)));
@@ -330,12 +330,12 @@ function initDial(root) {
       const d = i - at, a = Math.min(1, Math.abs(d)), e = a * a * (3 - 2 * a);
       b.firstElementChild.style.transform = Math.abs(d) > 9 ? "" : `translateX(${(Math.sign(d) * e * cell * 0.52).toFixed(2)}px) scale(${(1 - 0.5 * e).toFixed(4)})`;
     });
-    ticks.style.backgroundPositionX = `calc(50% - ${band.scrollLeft.toFixed(1)}px)`;
+    ticks.style.backgroundPositionX = `${centre - Math.round(band.scrollLeft * devicePixelRatio) / devicePixelRatio}px`; // the tick runs down the exact middle of the needle
     if (near !== on) { on = near; now.firstChild.textContent = all[on].dataset.f; now.lastChild.textContent = all[on].dataset.t; }
   };
   const ask = () => { queued ||= requestAnimationFrame(draw); };
   const go = (i, soft = true) => band.scrollTo({ left: Math.max(0, Math.min(all.length - 1, i)) * cell, behavior: soft && !calm ? "smooth" : "instant" });
-  const size = () => { const keep = on < 0 ? all.findIndex((b) => b.dataset.t.startsWith("Silverton")) : on; cell = (all[all.length - 1].offsetLeft - all[0].offsetLeft) / (all.length - 1) || 1; ticks.style.setProperty("--cell", cell + "px"); go(keep, false); draw(); };
+  const size = () => { const keep = on < 0 ? all.findIndex((b) => b.dataset.t.startsWith("Silverton")) : on; cell = (all[all.length - 1].offsetLeft - all[0].offsetLeft) / (all.length - 1) || 1; centre = Math.floor(ticks.offsetWidth / 2); ticks.style.setProperty("--cell", cell + "px"); ticks.style.setProperty("--mid", centre + "px"); go(keep, false); draw(); };
   const watch = new ResizeObserver(size);
   watch.observe(band);
   // the badges you see first are fetched as the page opens and come up together. The rest follow, nearest first, before you reach them

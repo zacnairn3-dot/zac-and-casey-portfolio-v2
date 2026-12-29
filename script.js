@@ -43,7 +43,7 @@ const projects = [
     awards: [], // when the case study is ready, add  film: { type: "video", ... }  here. It goes in under the first line
     media: [
       { type: "image", title: "Pint glasses lined up on a bar, each with its own local radio badge", src: "assets/lite/abc-kyl-board-lockup-2-3840.webp" },
-      { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-1920-2.webp" },
+      { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-1920-4.webp" },
       { type: "imageGrid", third: true, items: [
         { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v2.jpg" },
         { title: "97.3 FM Wollongong", src: "assets/abc-kyl-plate-973fm-v2.jpg" },
@@ -753,10 +753,13 @@ function loadImg(src) {
   return imgCache.get(src);
 }
 
-/* tiles inside an open project resolve from pixels as they scroll into view */
+/* every photo, mockup, artwork and film cover in a project resolves from pixels as it scrolls into view, the same way on every page.
+   Left out on purpose: things with their own entrance or movement (the sea, the radio dial, stickers, lettering) */
+const PIXELATED = ".media-unit img, .video-poster, .video-cover, .track-cover img, img.ky-bleed, img.ky-wide, .ky-plates img, .ky-drawn img, .ky-loose img, .hr-photo img, .ng img, img.oc-pic, .oc-big img, .re-ads img, .note--art img, .bh-sketch, .bl-face, .w95-laptop img, .w95-item img";
+let startPixels = null; // set while a loading page covers the project: the first pictures wait for it to lift
 function initPixelTiles(root) {
   if (reduceMotion || !("IntersectionObserver" in window)) return;
-  const targets = [...root.querySelectorAll(".media-unit img, .video-poster, .track-cover img")];
+  const targets = [...new Set(root.querySelectorAll(PIXELATED))];
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
@@ -764,28 +767,36 @@ function initPixelTiles(root) {
       pixelIn(e.target);
     });
   }, { threshold: 0.12 });
-  targets.forEach((t) => io.observe(t));
-  return () => io.disconnect();
+  targets.forEach((t) => t.classList.add("is-unresolved")); // hidden until its turn, so it never shows sharp first
+  const start = () => { startPixels = null; targets.forEach((t) => { if (!t.closest(".note")) io.observe(t); }); }; // Post-it's notes lie on top of each other, so each starts as its note is turned to (postit.js)
+  if (loading.classList.contains("is-up") && !loading.classList.contains("is-clear")) startPixels = start;
+  else start();
+  return () => { io.disconnect(); if (startPixels === start) startPixels = null; };
 }
 function pixelIn(img) {
-  const box = img.parentElement;
+  const box = img.parentElement, reveal = () => img.classList.remove("is-unresolved");
   if (!box) return;
   const go = () => {
-    const w = img.offsetWidth, h = img.offsetHeight; // the picture's own size, before any tilt or movement
-    if (!w || !h || !box.isConnected) return;
+    const cs = getComputedStyle(img), w = img.offsetWidth, h = img.offsetHeight; // the picture's own size, before any tilt or movement
+    if (!w || !h || !box.isConnected || +cs.opacity < 0.1) return reveal(); // nothing to show, or its film is already playing
     const veil = document.createElement("canvas");
     veil.className = "pixel-veil";
     veil.width = w; veil.height = h;
-    const cs = getComputedStyle(img); // sit exactly on the picture, at its angle
-    Object.assign(veil.style, { inset: "auto", left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${w}px`, height: `${h}px`, transform: cs.transform, rotate: cs.rotate, scale: cs.scale, translate: cs.translate, transformOrigin: cs.transformOrigin, borderRadius: cs.borderRadius });
-    box.appendChild(veil);
+    const place = () => { // sit exactly on the picture, at its angle, and stay on it if the page moves it
+      Object.assign(veil.style, { position: "absolute", inset: "auto", margin: 0, left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${img.offsetWidth}px`, height: `${img.offsetHeight}px`, transform: cs.transform, rotate: cs.rotate, scale: cs.scale, translate: cs.translate, transformOrigin: cs.transformOrigin });
+      if (veil.isConnected) requestAnimationFrame(place);
+    };
+    Object.assign(veil.style, { zIndex: cs.zIndex, borderRadius: cs.borderRadius, filter: cs.filter, mixBlendMode: cs.mixBlendMode, maskImage: cs.maskImage, maskSize: cs.maskSize, maskPosition: cs.maskPosition, maskRepeat: cs.maskRepeat });
+    if (box.matches(".video, .note--art")) img.after(veil); else box.appendChild(veil); // under the play button and the live type
+    place();
     resolveCanvas(veil, img, 90 + Math.random() * 70, () => {
+      reveal();
       veil.classList.add("is-done");
       setTimeout(() => veil.remove(), 450);
     });
   };
   if (img.complete && img.naturalWidth) go();
-  else img.addEventListener("load", go, { once: true });
+  else { img.addEventListener("load", go, { once: true }); img.addEventListener("error", reveal, { once: true }); }
 }
 
 /* ---------- render: the sentence ---------- */
@@ -1036,7 +1047,7 @@ function openProject(id) {
   let above, below;
   const build = () => {
     releaseStage();
-    setFlow(touchy.matches && id !== "post-it");
+    setFlow(touchy.matches);
     stage.innerHTML = lighten(id === "awards" ? awardsMarkup() : caseMarkup(p));
     document.body.classList.toggle("is-awards", id === "awards");
     // a still sheet behind the page, matching its top edge above and its bottom edge below, so bouncing past either end never shows a bar of another colour
@@ -1092,6 +1103,7 @@ function openProject(id) {
       if (!current()) return;
       loading.classList.remove("is-instant");
       loading.classList.add("is-clear");
+      startPixels?.();
       await pauseFor(260);
       if (current()) dropLoading();
     })();
@@ -1154,7 +1166,7 @@ function closeProject() {
 }
 
 /* phones and tablets: an open project is the page itself, not a box that scrolls on top of the page. A phone browser slides its bars with
-   the page, and it drags a box up and down while it does, which shows a strip of whatever is behind. Post-it keeps the box: it turns its own notes.
+   the page, and it drags a box up and down while it does, which shows a strip of whatever is behind. Post-it too: it still turns its own notes, but on the page.
    Everything that reads or moves the stage's scroll carries on as before; it is passed to the page here */
 const touchy = matchMedia("(hover: none) and (pointer: coarse)"), rootEl = document.documentElement;
 const flowing = () => rootEl.classList.contains("flows");
