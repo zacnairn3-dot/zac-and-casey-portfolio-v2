@@ -113,3 +113,18 @@ body:not(.stage-open) :is(.corner-pill, .hud-mark):is(:hover, :focus-visible) { 
 /* Realestate.co.nz: the ads' blue on white */
 .stage-panel.re :is(.case-mark, .case-count, .case-pill, .case-next button, .case-next a) { color: var(--fg); }
 .stage-panel.re .case-count { opacity: 1; }
+
+/* ---- the foot of every project: one quiet line. Same small type at both ends, one colour, nothing tilted ---- */
+.stage-panel .case-next { flex-wrap: nowrap; align-items: baseline; }
+.stage-panel .case-next :is(button, a) { rotate: none !important; white-space: nowrap; }
+.stage-panel:is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl) .case-next a { font: var(--bar); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); margin: -12px 0; padding: 12px 0; }
+.stage-panel[data-project="abc-know-your-local"] .case-next :is(button, a) { color: var(--fg); }
+.stage-panel .case-next .next-amp { color: inherit !important; }
+.stage-panel.hr .case-next { align-items: center; }
+.stage-panel.hr .case-next a { --h: 18px; margin: -12px 0; padding: 12px 0; }
+.stage-panel.hr .case-next button .hr-amp { fill: currentColor; }
+.stage-panel[data-layout="awards"] .case-next button { font: 800 17px/24px var(--font); letter-spacing: -0.02em; }
+
+/* ---- phones: no flash and no box when something is tapped. Computers keep the keyboard outline ---- */
+html { -webkit-tap-highlight-color: transparent; }
+@media (hover: none) { :is(a, button, [role="button"], [tabindex]):is(:focus, :focus-visible) { outline: none !important; } }
