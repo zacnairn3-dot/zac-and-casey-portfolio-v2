@@ -790,7 +790,7 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 [data-layout="awards"] .case-head h2 { max-width: 17em; margin: 0; padding-top: clamp(92px, 9vw, 168px); font: 700 clamp(28px, 3.7vw, 74px)/1.02 var(--font); letter-spacing: -0.035em; text-wrap: balance; color: #111; }
 .aw { --ink: #111; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(20px, 3vw, 60px); padding: clamp(34px, 4.4vw, 88px) var(--pad); background: var(--metal); color: var(--ink); }
 .aw--gold { --metal: #f2b21b; } .aw--silver { --metal: #c9ced2; } .aw--bronze { --metal: #c87a45; } .aw--best { --metal: #f6f5f1; } .aw--shortlisted { --metal: #1d1d1d; --ink: #f6f5f1; }
-.aw h3 { position: sticky; top: clamp(60px, 5vw, 84px); align-self: start; margin: 0; font-family: var(--font); font-weight: 800; letter-spacing: -0.03em; text-transform: none; }
+.aw h3 { align-self: start; margin: 0; font-family: var(--font); font-weight: 800; letter-spacing: -0.03em; text-transform: none; }
 .aw h3 b { display: block; margin-left: -0.022em; font-size: clamp(120px, 21vw, 420px); font-weight: 800; line-height: 0.76; letter-spacing: -0.045em; font-variant-numeric: lining-nums; }
 .aw h3 span { display: block; margin-top: 0.55em; font-size: clamp(24px, 2.5vw, 50px); line-height: 1; }
 .aw ul { list-style: none; margin: 0; padding: 0; }
@@ -805,6 +805,6 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 [data-layout="awards"] .case-next button { font: 800 clamp(18px, 1.5vw, 30px)/1 var(--font); letter-spacing: -0.01em; color: #f6f5f1; } [data-layout="awards"] .case-next .next-amp { color: #f2b21b; }
 @media (max-width: 760px) {
   .aw { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 40px 34px; }
-  .aw h3 { position: static; } .aw h3 b { font-size: clamp(130px, 43vw, 300px); }
+  .aw h3 b { font-size: clamp(130px, 43vw, 300px); }
   .aw--gold { padding-top: 46px; }
 }
