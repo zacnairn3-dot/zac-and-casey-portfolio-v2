@@ -291,7 +291,7 @@ function realestateMarkup(p, { vars, count, next }) {
 // badge number | frequency | town, in the order they sit on the dial: AM, then FM
 const LOCALS = "36|540 AM|Kynuna, QLD;32|549 AM|Hill End, NSW;42|594 AM|Natimuk, VIC;23|603 AM|Port Hedland, WA;39|612 AM|Goodna, QLD;12|630 AM|Townsville, QLD;16|639 AM|Port Augusta, SA;14|666 AM|Kingston, ACT;15|675 AM|Broome, WA;44|684 AM|Taylors Arm, NSW;9|702 AM|Dampier, WA;10|702 AM|Springwood, NSW;29|702 AM|Como, NSW;2|774 AM|Flowerdale, VIC;46|801 AM|Cairns, QLD;8|810 AM|Cobargo, NSW;27|828 AM|Geraldton, WA;7|837 AM|Rockhampton, QLD;43|855 AM|Bundaberg, QLD;22|891 AM|Murray Bridge, SA;4|936 AM|Dunalley, TAS;0|999 AM|Silverton, NSW;19|1062 AM|Overland Corner, SA;28|1188 AM|Exmouth, WA;31|1233 AM|Newcastle, NSW;17|1476 AM|Mount Gambier, SA;5|1485 AM|North Shields, SA;37|1548 AM|Emerald, QLD;48|1602 AM|Warrnambool, VIC;40|89.7 FM|Bright, VIC;21|90.3 FM|Maroochydore, QLD;3|91.1 FM|Bridgewater, VIC;41|91.1 FM|Rochester, VIC;18|91.7 FM|Launceston, TAS;38|91.7 FM|Mudgeeraba, QLD;30|92.3 FM|Glenreagh, NSW;33|92.5 FM|Woy Woy, NSW;6|94.5 FM|Rappville, NSW;25|97.3 FM|Wollongong, NSW;24|97.7 FM|Shepparton, VIC;34|101.1 FM|Mackay, QLD;1|102.5 FM|Gidgegannup, WA;26|103.5 FM|Batemans Bay, NSW;45|104.3 FM|Mildura, VIC;11|104.9 FM|Mallacoota, VIC;13|105.1 FM|Bremer Bay, WA;47|105.7 FM|Darwin, NT;20|106.1 FM|Katherine, NT;35|106.7 FM|Innisfail, QLD".split(";").map((l) => l.split("|"));
 // a loose handful of the locals, printed. Where each one lies is in campaigns.css
-const LOOSE = [["silverton", "Silverton", 816], ["flowerdale", "Flowerdale", 820], ["cobargo", "Cobargo", 820], ["dampier", "Dampier", 588], ["wollongong", "Wollongong", 640], ["exmouth", "Exmouth", 587], ["batemansbay", "Batemans Bay", 816]];
+const LOOSE = [["silverton", "Silverton", 820], ["flowerdale", "Flowerdale", 819], ["cobargo", "Cobargo", 819], ["dampier", "Dampier", 562], ["wollongong", "Wollongong", 628], ["exmouth", "Exmouth", 563], ["batemansbay", "Batemans Bay", 820]];
 function abcMarkup(p, { vars, count, next }) {
   const [pints, flick, plates, bullocks, silverton] = p.media;
   const pic = (m, w, h, cls = "") => `<img class="${cls}" src="${m.src}" alt="${esc(m.title)}" width="${w}" height="${h}" loading="lazy" decoding="async" />`;
@@ -304,7 +304,7 @@ function abcMarkup(p, { vars, count, next }) {
       ${p.film ? `<div class="ky-wide">${mediaEmbed(p.film)}</div>` : ""}
       <div class="ky-dial">
         <div class="ky-band" data-sideways tabindex="0" role="group" aria-label="All the locals, in order of frequency. Use the left and right arrow keys">
-          ${LOCALS.map(([n, f, t]) => `<button class="ky-local" type="button" tabindex="-1" data-f="${f}" data-t="${t}" aria-label="${f}, ${t}"><img data-src="assets/abc/dial-${n.padStart(2, "0")}-${n === "21" || n === "22" ? 3 : 2}.webp" alt="" draggable="false" decoding="async" /></button>`).join("")}
+          ${LOCALS.map(([n, f, t]) => `<button class="ky-local" type="button" tabindex="-1" data-f="${f}" data-t="${t}" aria-label="${f}, ${t}"><img data-src="assets/abc/dial-${n.padStart(2, "0")}-4.webp" alt="" draggable="false" decoding="async" /></button>`).join("")}
         </div>
         <i class="ky-ticks" aria-hidden="true"></i>
         <p class="ky-now" aria-live="polite"><b></b><span></span></p>
@@ -313,7 +313,7 @@ function abcMarkup(p, { vars, count, next }) {
       <div class="ky-plates">${plates.items.map((m) => pic(m, 1600, 2000)).join("")}</div>
       ${pic(bullocks, 2400, 1200, "ky-bleed")}
       <div class="ky-drawn">${silverton.items.filter((m) => m.src.includes("drawn")).map((m) => pic(m, 1720, 1007)).join("")}</div>
-      <div class="ky-loose">${LOOSE.map(([k, t, w]) => pic({ src: `assets/abc/print-${k}-3.webp`, title: `The ${t} badge, printed` }, w, 820, `is-${k}`)).join("")}</div>
+      <div class="ky-loose">${LOOSE.map(([k, t, w]) => pic({ src: `assets/abc/print-${k}-4.webp`, title: `The ${t} badge, printed` }, w, 820, `is-${k}`)).join("")}</div>
       ${campaignNext(next)}
     </section>`;
 }
