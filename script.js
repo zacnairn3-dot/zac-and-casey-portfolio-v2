@@ -42,7 +42,7 @@ const projects = [
     image: "assets/abc-kyl-board-lockup.jpg", thumb: "assets/abc-kyl-board-badges.jpg",
     awards: [], // when the case study is ready, add  film: { type: "video", ... }  here. It goes in under the first line
     media: [
-      { type: "image", title: "Pint glasses lined up on a bar, each with its own local radio badge", src: "assets/abc-kyl-board-lockup.jpg" },
+      { type: "image", title: "Pint glasses lined up on a bar, each with its own local radio badge", src: "assets/lite/abc-kyl-board-lockup-2-3840.webp" },
       { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-1600.webp" },
       { type: "imageGrid", third: true, items: [
         { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v2.jpg" },
