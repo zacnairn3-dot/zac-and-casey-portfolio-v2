@@ -6,13 +6,13 @@
    ============================================================= */
 
 /* ---- plain words ---- */
-[data-project="abc-know-your-local"], [data-project="realestate"] { --amp: var(--fg); }
-.ng { --amp: #e2333f; } .oc { --amp: #e9811a; } .oc .case-next { --amp: #b04a06; } .bh { --amp: #a3581c; } .bl { --amp: #a9e6f6; } .pad { --amp: #168079; }
+[data-project="abc-know-your-local"] { --amp: var(--fg); } [data-project="realestate"] { --amp: #0a1c86; }
+.ng { --amp: #e2333f; } .oc { --amp: #e9811a; } .oc .case-next { --amp: #b04a06; } .bh { --amp: #a3581c; } .bl { --amp: #1597bf; } .pad { --amp: #168079; }
 [data-project="abc-know-your-local"] { --bar: 700 18px/24px "Noto Serif Display", Georgia, serif; --bar-next: 600 clamp(21px, 2.4vw, 38px)/1.1 "Noto Serif Display", Georgia, serif; --bar-ls: 0.005em; } /* the Know Your Local lettering */
 [data-project="realestate"] { --bar: 700 19px/24px "Urbanist", var(--font); --bar-next: 700 clamp(21px, 2.4vw, 38px)/1.1 "Urbanist", var(--font); --bar-ls: 0; } /* the billboard type */
 .ng { --bar: 700 24px/24px "Mohave", var(--font); --bar-next: 700 clamp(26px, 3vw, 46px)/1.1 "Mohave", var(--font); --bar-ls: 0.015em; } /* the poster headline: tall, narrow caps */
 .oc, .bh { --bar: 400 21px/24px "IM Fell English", Georgia, serif; --bar-next: 400 clamp(23px, 2.6vw, 42px)/1.1 "IM Fell English", Georgia, serif; --bar-ls: 0; }
-.bl { --bar: 600 17.4px/24px "Poppins", var(--font); --bar-next: 600 clamp(19px, 2.1vw, 34px)/1.15 "Poppins", var(--font); --bar-ls: -0.015em; }
+.bl { --bar: 600 19px/24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --bar-next: 600 clamp(20px, 2.2vw, 36px)/1.15 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --bar-ls: -0.01em; }
 .pad { --bar: 500 19.2px/24px "Figtree", var(--font); --bar-ls: -0.005em; }
 
 :is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) :is(.case-pill, .case-next button) {
@@ -30,15 +30,17 @@
 :is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl) .case-next a { font: var(--bar-next); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); text-transform: none; }
 
 :is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) .case-mark { font: var(--bar); font-stretch: var(--bar-w, 100%); letter-spacing: var(--bar-ls); text-transform: none; }
-.bl .case-top { color: #fff; }
+.bl .case-top { color: #004a7f; } .bl .case-next { color: #004a7f; }
 .stage-panel.oc .case-next button { color: #231f20; }
 :is([data-project="abc-know-your-local"], [data-project="realestate"], .ng, .oc, .bh, .bl, .pad) .case-top { align-items: baseline; }
-[data-project="abc-know-your-local"] :is(.case-pill, .case-next button), [data-project="realestate"] :is(.case-pill, .case-next button) { color: #0b0b0b; } /* same black as Zac&Casey, so the "&" can stand out */
+[data-project="abc-know-your-local"] :is(.case-pill, .case-next button) { color: #0b0b0b; } /* same black as Zac&Casey, so the "&" can stand out */
 
 /* ---- the two loud ones ---- */
 /* X by Long White: a grey Windows button. It presses in */
 .stage-panel.w95 :is(.case-mark, .case-count, .case-pill) { font: 400 18px/24px var(--ui); font-stretch: 100%; letter-spacing: 0; text-transform: none; }
-.stage-panel.w95 .case-mark { font-weight: 700; }
+.stage-panel.w95 .case-mark { display: block; }
+.w95-name { --h: 26px; display: block; height: var(--h); width: calc(var(--h) * var(--ar)); overflow: visible; margin: -1px 0; }
+.w95-name .sh { fill: #111; stroke: #111; stroke-width: 40; } .w95-name .tx { fill: #ffe100; stroke: #111; stroke-width: 40; paint-order: stroke; stroke-linejoin: round; } .w95-name .amp { fill: #fff; } /* outline, colour and hard shadow, as on the headline */
 .stage-panel.w95 .case-pill { padding: 5px 14px; font-size: 17px; border-radius: 0; background: var(--face); color: #000; box-shadow: var(--up); transition: none; }
 .stage-panel.w95 .case-pill span { color: var(--purple); }
 .stage-panel.w95 .case-pill:hover, .stage-panel.w95 .case-pill:focus-visible { transform: none; }
@@ -58,8 +60,9 @@
 @media (max-width: 560px) { .stage-panel.hr .case-pill { padding: 8.5px 14px; } }
 
 /* ---- the two plain pages: same step down to the pictures and to the foot as everyone else ---- */
-:is([data-project="abc-know-your-local"], [data-project="realestate"]) .case-media { margin-top: clamp(28px, 3.6vw, 64px); }
-:is([data-project="abc-know-your-local"], [data-project="realestate"]) .case-next { margin-top: clamp(36px, 4.6vw, 84px); }
+[data-project="abc-know-your-local"] .case-media { margin-top: clamp(48px, 3.6vw, 64px); }
+[data-project="abc-know-your-local"] .case-info { margin-top: clamp(40px, 4vw, 60px); } [data-project="abc-know-your-local"] .case-line { text-wrap: pretty; }
+[data-project="abc-know-your-local"] .case-next { margin-top: clamp(36px, 4.6vw, 84px); }
 
 /* ---- the play button and its label: same type as the bar ---- */
 .stage-panel .video:not(.is-loaded) .video-play span { font-family: var(--play-font, var(--font)); font-stretch: var(--bar-w, 100%); }
@@ -68,7 +71,7 @@
 
 /* ---- sizes: each font above is set so Zac&Casey looks the same size on every project (about 98-102px wide), home and awards too ---- */
 .stage-panel:is(.hr, .w95) .case-top { align-items: center; } .stage-panel:is(.hr, .w95) .case-bar-end { margin-top: 0; }
-[data-project="abc-know-your-local"] .case-count, [data-project="realestate"] .case-count { color: #0b0b0b; }
+[data-project="abc-know-your-local"] .case-count { color: #0b0b0b; }
 
 /* ---- one hover everywhere: a thin underline, on both sides and in the foot. Nothing moves or changes colour ---- */
 .stage-panel :is(.case-mark, .case-pill, .case-next button, .case-next a):is(:hover, :focus-visible) { transform: none; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
@@ -79,8 +82,6 @@
 .ng .ng-head h2 { font-family: "Mohave", var(--font); font-weight: 700; font-stretch: 100%; font-size: 2.1em; letter-spacing: 0.01em; } .ng { --play-font: "Mohave", var(--font); }
 [data-project="abc-know-your-local"] .case-name { font-family: "Noto Serif Display", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
 [data-project="abc-know-your-local"] .case-name--mixed { line-height: 1; }
-[data-project="realestate"] .case-name { font-family: "Urbanist", var(--font); font-weight: 700; letter-spacing: -0.01em; }
-[data-project="realestate"] .case-name--mixed { line-height: 0.98; }
 /* Teko's and Mohave's own "&" is an odd shape: borrow a plain one of the same weight */
 .stage-panel.hr :is(.case-amp, .case-pill span, .next-amp) { font-family: "Sofia Sans Condensed", var(--font); font-weight: 900; font-size: 0.94em; }
 .stage-panel.ng :is(.case-amp, .case-pill span, .next-amp) { font-family: "Antonio", var(--font); font-weight: 700; font-size: 0.86em; }
@@ -88,15 +89,15 @@
 
 /* ---- one bar for the whole site: every wordmark, count and button sits on the same line, and every button is 34px tall ---- */
 .stage-panel:is(.hr, .w95) .case-top { top: 12px; }
-.hud-mark, .stage-panel:is([data-layout="awards"], [data-layout="memo"]) .case-mark { font-size: 17px; line-height: 24px; }
-.corner-pill, .stage-panel:is([data-layout="awards"], [data-layout="memo"]) .case-pill { padding: 8.5px 14px; font-size: 13.2px; line-height: 17px; box-shadow: none; }
-.corner-pill, .stage-panel:is([data-layout="awards"], [data-layout="memo"]) .case-top { top: 12px; } .stage-panel:is([data-layout="awards"], [data-layout="memo"]) .case-top { align-items: center; } .stage-panel:is([data-layout="awards"], [data-layout="memo"]) .case-bar-end { margin-top: 0; }
-@media (max-width: 560px) { .stage-panel:is(.hr, .w95, [data-layout="awards"], [data-layout="memo"]) .case-top, .corner-pill { top: 10px; } }
+.hud-mark, .stage-panel[data-layout="awards"] .case-mark { font-size: 17px; line-height: 24px; }
+.corner-pill, .stage-panel[data-layout="awards"] .case-pill { padding: 8.5px 14px; font-size: 13.2px; line-height: 17px; box-shadow: none; }
+.corner-pill, .stage-panel[data-layout="awards"] .case-top { top: 12px; } .stage-panel[data-layout="awards"] .case-top { align-items: center; } .stage-panel[data-layout="awards"] .case-bar-end { margin-top: 0; }
+@media (max-width: 560px) { .stage-panel:is(.hr, .w95, [data-layout="awards"]) .case-top, .corner-pill { top: 10px; } }
 
 /* ---- pages with a real button (home, awards, Hard Rated, X by Long White): no underline. Both sides dim a touch instead ---- */
 .corner-pill, .hud-mark { transition: opacity 0.2s; }
-.stage-panel:is(.hr, .w95, [data-layout="awards"], [data-layout="memo"]) :is(.case-mark, .case-pill, .case-next button, .case-next a) { transition: opacity 0.2s; }
-.stage-panel:is(.hr, .w95, [data-layout="awards"], [data-layout="memo"]) :is(.case-mark, .case-pill, .case-next button, .case-next a):is(:hover, :focus-visible),
+.stage-panel:is(.hr, .w95, [data-layout="awards"]) :is(.case-mark, .case-pill, .case-next button, .case-next a) { transition: opacity 0.2s; }
+.stage-panel:is(.hr, .w95, [data-layout="awards"]) :is(.case-mark, .case-pill, .case-next button, .case-next a):is(:hover, :focus-visible),
 body:not(.stage-open) :is(.corner-pill, .hud-mark):is(:hover, :focus-visible) { transform: none; text-decoration: none; opacity: 0.78; }
 .corner-pill:focus-visible, .hud-mark:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
@@ -110,3 +111,7 @@ body:not(.stage-open) :is(.corner-pill, .hud-mark):is(:hover, :focus-visible) { 
 .stage-panel.hr .case-next a { --h: clamp(20px, 2.35vw, 38px); display: block; }
 .stage-panel.hr .video:not(.is-loaded):not(.is-starting) .video-play span::after { content: url("assets/hardrated/play-film.svg"); line-height: 0; }
 .stage-panel.hr .video.is-starting.is-waiting .video-play span::after { content: url("assets/hardrated/play-loading.svg"); line-height: 0; }
+
+/* Realestate.co.nz: the ads' blue on white */
+.stage-panel.re :is(.case-mark, .case-count, .case-pill, .case-next button, .case-next a) { color: var(--fg); }
+.stage-panel.re .case-count { opacity: 1; }
