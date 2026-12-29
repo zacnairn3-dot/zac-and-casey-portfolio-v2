@@ -1010,7 +1010,7 @@ function fontsReady() {
 let straightIn = false; // arriving on a link to a project
 
 /* between projects: the colour of the project's "&" on the home page, one small mark in black, and a tiny "by Zac&Casey" set to its width (loading.css).
-   Post-it has none: its first note already is a flat colour with one line on it */
+   Post-it's is one lime note on the teal of its write-up, so the note fades and the write-up is already there */
 const lockup = (src, w, h) => `<img src="${src}" width="${w}" height="${h}" alt="" />`;
 const loadingArt = Object.fromEntries(Object.entries({
   // [size, the mark]
@@ -1019,6 +1019,7 @@ const loadingArt = Object.fromEntries(Object.entries({
   "hard-rated": [170, lockup("assets/loading/hard-rated-1.webp", 1246, 724)],
   "wwf": [190, lockup("assets/wwf/finger-lettering.svg", 848, 308)],
   "no-ugly": [112, `<img class="loading-germ" src="assets/loading/no-ugly-dish-2.webp" alt="" width="1000" height="1000" />` + lockup("assets/loading/no-ugly-logo-3.webp", 600, 1040)],
+  "post-it": [250, `<p class="loading-line">A little space to think</p>`],
   "realestate": [172, `<p>Your Next Rental<br>Starts Here</p>`],
   "black-heart": [126, lockup("assets/loading/black-heart-2.webp", 671, 965)],
   "bulla": [134, lockup("assets/bulla/logo.webp", 472, 392)]
@@ -1030,8 +1031,8 @@ loading.className = "loading";
 loading.setAttribute("aria-hidden", "true");
 document.body.append(loading);
 const pauseFor = (ms) => new Promise((r) => setTimeout(r, ms));
-const LOADING_HOLD = 850; // how long the lockup is held, at the least
-const pictureReady = (el) => Promise.race([Promise.all([...el.querySelectorAll("img")].map((i) => i.decode().catch(() => {}))), pauseFor(1500)]);
+const LOADING_HOLD = 1700; // how long the lockup is held, at the least
+const pictureReady = (el) => (el.offsetHeight, Promise.race([Promise.all([document.fonts?.ready, ...[...el.querySelectorAll("img")].map((i) => i.decode().catch(() => {}))]), pauseFor(1500)]));
 function dropLoading() { loading.classList.add("is-clear"); loading.classList.remove("is-up", "is-instant"); }
 
 const setHud = (text) => { if (hudLabel) hudLabel.textContent = text; };
@@ -1089,10 +1090,11 @@ function openProject(id) {
       if (!wasOpen && !straightIn) await pauseFor(180); // the sentence starts to break apart, then the colour comes over it
       if (!current()) return;
       loading.innerHTML = loadingArt[id]();
-      loading.style.setProperty("--flood", tones[id]);
+      loading.style.setProperty("--flood", id === "post-it" ? PAD.teal : tones[id]);
       loading.classList.remove("is-clear");
       loading.classList.toggle("is-instant", straightIn);
-      const art = pictureReady(loading);
+      loading.classList.add("is-setting"); // the mark waits for its own lettering, so it never changes font in view
+      const art = pictureReady(loading).then(() => { if (current()) loading.classList.remove("is-setting"); });
       if (straightIn) loading.offsetHeight;
       loading.classList.add("is-up");
       await Promise.all([pauseFor(240), art]);
@@ -1103,7 +1105,7 @@ function openProject(id) {
       if (!current()) return;
       loading.classList.remove("is-instant");
       loading.classList.add("is-clear");
-      await pauseFor(130);
+      await pauseFor(260);
       if (current()) dropLoading();
     })();
     return;

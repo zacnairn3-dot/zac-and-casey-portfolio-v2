@@ -14,7 +14,7 @@ function postitPage(p) {
   // the campaign line on a mockup, placed on the picture's own grid
   const line = (t) => t ? `<svg viewBox="0 0 ${t.w} ${t.h}" aria-hidden="true"><text x="${t.x}" y="${t.y + t.size * 0.35}" font-size="${t.size}">A little space to think</text></svg>` : "";
   const notes = [
-    note("yellow", "line", `<h2>A little space to think</h2>`),
+    ...(reduceMotion ? [note("yellow", "line", `<h2>A little space to think</h2>`)] : []), // otherwise it is the loading page (loadingArt in script.js), which fades to the write-up
     note("teal", "story", `<p class="note-big">${esc(p.line)}</p>
       <dl><div><dt>Client</dt><dd>${esc(p.client)}</dd></div><div><dt>Discipline</dt><dd>${esc(p.role)}</dd></div><div><dt>Results</dt>${p.results.map((a) => `<dd>${esc(a)}</dd>`).join("")}</div>
         <div><dt>Awards</dt>${p.awards.map((a) => `<dd>${esc(a)}</dd>`).join("")}</div></dl>`),
@@ -23,7 +23,7 @@ function postitPage(p) {
     note("blush", "line", `<a href="#${next.id}" data-go="${next.id}">Next: ${esc(next.client)} →</a>`) // closes as quietly as it opened
   ];
   return `
-    <section class="case panel stage-panel pad-page" data-project="${p.id}" data-layout="pad" style="--bg:${PAD.yellow};--fg:#111;--accent:#111;--tone:${tones[p.id]};--sheet:${PAD.yellow};--notes:${notes.length}" data-pad>
+    <section class="case panel stage-panel pad-page" data-project="${p.id}" data-layout="pad" style="--bg:${reduceMotion ? PAD.yellow : PAD.teal};--fg:#111;--accent:#111;--tone:${tones[p.id]};--sheet:${reduceMotion ? PAD.yellow : PAD.teal};--notes:${notes.length}" data-pad>
       <div class="pad">
         ${caseBar(`(${pad2(pos + 1)} / ${TOTAL})`)}
         ${notes.join("")}
@@ -70,7 +70,9 @@ function startPad(page, stage) {
       flap.style.zIndex = notes[i].style.zIndex;
       corner.hidden = i === last;
     }
-    page.style.setProperty("--sheet", notes[Math.min(last, f > 0.8 ? i + 1 : i)].dataset.colour);
+    const sheet = notes[Math.min(last, f > 0.8 ? i + 1 : i)].dataset.colour;
+    page.style.setProperty("--sheet", sheet);
+    pad.style.setProperty("--amp", sheet === PAD.teal ? PAD.yellow : "#168079"); // the "&" is teal, so on the teal note it turns lime
     // the corner starts lifted; each new note's corner lifts as it lands
     const lifted = i === last ? 0 : rest * grown;
     fold(notes[i], i === last ? 0 : lifted + f * (W + H - lifted));
@@ -163,7 +165,7 @@ function startPad(page, stage) {
     timer = setTimeout(() => { if (page.isConnected && !moving && !finger && Math.abs(place() - Math.round(place())) > 0.002) glide(Math.round(place())); }, 250);
   };
   const onKey = (e) => {
-    if (still.matches || e.altKey || e.ctrlKey || e.metaKey || /^(VIDEO|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (loading.matches(".is-up") || still.matches || e.altKey || e.ctrlKey || e.metaKey || /^(VIDEO|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
     if (e.key === " " && e.target.closest?.("button, a, [role=button]")) return;
     const dir = { ArrowDown: 1, PageDown: 1, ArrowRight: 1, ArrowUp: -1, PageUp: -1, ArrowLeft: -1, " ": e.shiftKey ? -1 : 1 }[e.key];
     if (!dir && e.key !== "Home" && e.key !== "End") return;
@@ -192,7 +194,7 @@ function startPad(page, stage) {
     now = -1; draw();
   };
   measure();
-  setTimeout(() => { if (page.isConnected) lift(1); }, 900);
+  setTimeout(() => { if (page.isConnected) lift(1); }, loading.classList.contains("is-up") ? LOADING_HOLD + 800 : 900); // once the page can be seen
   const watch = new ResizeObserver(measure);
   watch.observe(stage);
   still.addEventListener?.("change", measure);
