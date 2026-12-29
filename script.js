@@ -1061,7 +1061,7 @@ function openProject(id) {
     stage.setAttribute("aria-hidden", "false");
     document.body.classList.add("stage-open");
     // same for the page behind it, once the fade has finished (the home page needs it black until then)
-    setTimeout(() => { if (token === openToken && openId === id) { document.body.style.backgroundColor = above; stageBack.style.setProperty("--below", below); document.documentElement.classList.remove("straight-in"); } }, 600);
+    setTimeout(() => { if (token === openToken && openId === id) { stageCleanup.push(followEdges(above, below)); document.documentElement.classList.remove("straight-in"); } }, 600);
     // no page scrolls sideways, so a sideways swipe never drags the page off its background
     const level = (e) => { if (!e.target.closest?.("[data-sideways]") && !e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); };
     stage.addEventListener("wheel", level, { passive: false });
@@ -1103,6 +1103,24 @@ function openProject(id) {
   else Promise.all([ready, new Promise((r) => setTimeout(r, pause))]).then(show);
 }
 
+/* whatever a phone shows past the edges of the page (a bounce, or its own bars sliding in and out) is the colour of the part you are looking at */
+const barColour = document.querySelector('meta[name="theme-color"]'), homeBar = barColour?.content;
+function followEdges(above, below) {
+  let now = null;
+  const photo = stage.querySelector(".ky-bleed"), look = () => {
+    const y = stage.scrollTop, h = stage.clientHeight, past = photo ? photo.getBoundingClientRect().bottom <= 0 : y > 0 && y + h * 1.5 >= stage.scrollHeight;
+    const edge = past ? below : above;
+    if (edge === now) return;
+    now = edge;
+    document.body.style.backgroundColor = edge;
+    stageBack.style.setProperty("--above", photo ? edge : above);
+    stageBack.style.setProperty("--below", below);
+    if (barColour) barColour.content = edge;
+  };
+  look();
+  stage.addEventListener("scroll", look, { passive: true });
+  return () => { stage.removeEventListener("scroll", look); if (barColour) barColour.content = homeBar; };
+}
 function closeProject() {
   if (!openId) return;
   openId = null;

@@ -287,7 +287,7 @@
 .oc .case-mark .case-amp { color: #e9811a; } /* the finger's orange */
 /* past the top and bottom of the page: the same paper and water, not a flat colour */
 .stage-back[data-page="wwf"]::before, .stage-back[data-page="wwf"]::after { content: ""; position: absolute; inset: 0 0 50%; background: url("assets/wwf/sky.webp") 50% 0 / 1000px auto; }
-.stage-back[data-page="wwf"]::after { inset: 50% 0 0; background: url("assets/wwf/sea-water.webp") 50% 100% / 2000px auto; }
+.stage-back[data-page="wwf"]::after { --t: min(43vw, calc(100svh * 0.74)); inset: 50% 0 0; background: url("assets/wwf/sand-floor-2.webp") 0 100% / calc(var(--t) * 1.3263) auto; } /* the page ends on the beach, so the beach carries on below it */
 .stage-back[data-page="black-heart"] { background: #e9d8b4 url("assets/blackheart/parchment-7.webp") 50% 0 / 360px; }
 
 /* ---------- Realestate.co.nz: the ads on white, words in their blue ---------- */
@@ -308,7 +308,11 @@
 @media (max-height: 520px) and (min-aspect-ratio: 11/10) { .re-head { padding-top: 72px; padding-bottom: 22px; } }
 
 /* ---------- ABC: the pints, then every local on one radio dial ---------- */
-.ky { --air: clamp(56px, 7vw, 132px); --gap: clamp(8px, 1.4vw, 28px); --serif: "Noto Serif Display", Georgia, serif; padding: 0; overflow: clip; color: var(--fg); background: var(--bg); }
+.ky { --air: clamp(56px, 7vw, 132px); --gap: clamp(8px, 1.4vw, 28px); --serif: "Noto Serif Display", Georgia, serif; padding: 0; overflow: clip visible; color: var(--fg); background: var(--bg); }
+/* the curtain carries on above the photo, so pulling past the top never shows a bar */
+.ky::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 100vh; background: url("assets/abc/curtain-wide.png") 0 0 / 100% 100%; pointer-events: none; }
+@media (max-width: 700px) { .ky::before { background-image: url("assets/abc/curtain-tall.png"); } }
+.stage-panel.ky { border: 0; }
 .ky p { margin: 0; }
 .ky-name { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } /* the photo says it, in the real lettering */
 /* the names sit straight on the curtain, in the lettering's cream. On phones the photo has more curtain on top, so they clear it */
