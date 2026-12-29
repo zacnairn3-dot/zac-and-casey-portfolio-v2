@@ -130,7 +130,7 @@
 .oc-head h2 { width: var(--m); margin: calc(var(--full) * 0.024) 0 0; }
 .oc-head h2 img { display: block; width: 100%; height: auto; }
 .oc-line { width: var(--m); margin: var(--g) 0 0; padding: 0 6%; box-sizing: border-box; font: 400 clamp(17px, calc(var(--full) * 0.0275), 32px)/1.28 var(--serif); text-wrap: balance; }
-.oc-awards { display: flex; justify-content: space-between; gap: 0.7em 1.2em; width: var(--m); margin: var(--g) 0 0; padding: 0; list-style: none; white-space: nowrap; font: 400 clamp(11.5px, calc(var(--full) * 0.0148), 17px)/1.4 var(--serif); }
+.oc-awards { display: flex; justify-content: center; gap: 0.7em 2.6em; margin: var(--g) 0 0; padding: 0; list-style: none; white-space: nowrap; font: 400 clamp(11.5px, calc(var(--full) * 0.0148), 17px)/1.4 var(--serif); }
 .oc-awards em { display: block; font-style: italic; color: inherit; opacity: 0.68; }
 
 /* the sea holds still while the finger comes all the way out */
@@ -229,7 +229,7 @@
   .oc-boat { left: calc(50% + var(--fw) * 2.25 - var(--bw) / 2); }
   .oc-head { --m: calc(var(--full) * 0.78); --g: calc(var(--full) * 0.05); padding-top: 12px; padding-bottom: 8px; } .oc-panda { height: 32px; } .oc-head h2 { margin-top: 5px; }
   .oc-line { padding: 0; width: 23em; font-size: max(12.5px, calc(var(--full) * 0.036)); line-height: 1.2; }
-  .oc-awards { display: flex; justify-content: space-between; gap: 14px; width: max-content; min-width: var(--m); font-size: max(10px, calc(var(--full) * 0.0285)); line-height: 1.25; }
+  .oc-awards { display: flex; gap: 22px; font-size: max(10px, calc(var(--full) * 0.0285)); line-height: 1.25; }
 }
 @media (max-height: 350px) and (min-aspect-ratio: 11/10) { .oc-head { --m: 220px; padding-top: 8px; } .oc-panda { height: 26px; } }
 @media (prefers-reduced-motion: reduce) { .oc-hold { display: none; } .oc-pic { rotate: var(--tilt); translate: none; } .ml { translate: none; } }
@@ -245,7 +245,7 @@
 .ng img { display: block; height: auto; }
 .ng-head { position: relative; display: grid; place-items: center; padding: clamp(40px, var(--full) * 0.05, 64px) var(--pad) 0; box-sizing: border-box; }
 .ng-hero { width: min(calc(var(--full) * 0.94), 64vw); translate: 2.5% 0; } /* the picture carries its shadow on the right, so this centres the dish itself */
-.ng-head > div:last-child { position: absolute; left: var(--pad); bottom: 0; width: min(17em, 24%); font-size: clamp(15px, 1.15vw, 21px); }
+.ng-words { position: absolute; left: var(--pad); bottom: 0; width: min(17em, 24%); font-size: clamp(15px, 1.15vw, 21px); }
 .ng-head h2 { margin: 0; font-size: 1.9em; font-weight: 800; font-stretch: 75%; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; color: #e2333f; }
 .ng-head p { margin: 0.7em 0 0; line-height: 1.36; text-wrap: pretty; }
 .ng-wide { display: block; width: calc(100% - 2 * var(--pad)); margin: var(--air) var(--pad) 0; }
@@ -261,23 +261,25 @@
 .ng-end { position: relative; margin-top: calc(var(--air) * 0.5); }
 .ng-end img { width: 100%; }
 /* the awards: what it won, big, in the headline's lettering. The show sits small under it */
-.ng-awards { position: absolute; left: var(--pad); bottom: clamp(20px, 3vw, 56px); display: grid; gap: clamp(12px, 1.5vw, 28px); margin: 0; padding: 0; list-style: none; }
-.ng-awards b { display: block; font: 700 clamp(30px, 4vw, 74px)/0.92 "Mohave", var(--font); letter-spacing: 0.005em; text-transform: uppercase; color: #e2333f; }
-.ng-awards span { display: block; margin-top: 0.3em; font-size: clamp(14px, 1.15vw, 21px); line-height: 1.2; }
+.ng-awards { position: absolute; right: var(--pad); bottom: 0; display: grid; gap: 0.95em; margin: 0; padding: 0; list-style: none; text-align: right; font-size: clamp(15px, 1.15vw, 21px); } /* sits opposite the title, on the same bottom line, and smaller so the title reads first */
+.ng-awards b { display: block; font: 700 1.5em/1 "Mohave", var(--font); letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap; }
+.ng-awards span { display: block; margin-top: 0.12em; line-height: 1.36; }
 
 @media (max-width: 700px) and (max-aspect-ratio: 11/10), (max-aspect-ratio: 1/1) { /* upright screens: the dish on top, the words under it */
   .ng-head { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2.4vw, 26px); padding-top: clamp(52px, 7vw, 72px); }
   .ng-hero { width: 106%; max-width: none; translate: 1.5% 0; }
-  .ng-head > div:last-child { position: static; align-self: flex-start; width: min(19em, 100%); font-size: clamp(15px, 2.3vw, 24px); }
+  .ng-words { position: static; align-self: flex-start; width: min(19em, 100%); font-size: clamp(15px, 2.3vw, 24px); }
+  .ng-awards { position: static; align-self: flex-start; grid-auto-flow: column; gap: 2em; margin-top: 0.7em; text-align: left; font-size: clamp(15px, 2.3vw, 24px); } .ng-awards b { font-size: 1.35em; }
 }
-@media (max-height: 520px) and (min-aspect-ratio: 11/10) { .ng-head { padding-top: 34px; } .ng-hero { width: calc(var(--full) * 0.86); translate: 12% 0; } .ng-head > div:last-child { font-size: 13px; bottom: 6px; } } /* phones on their side */
+@media (min-aspect-ratio: 11/10) and (max-aspect-ratio: 3/2) { .ng-hero { width: min(calc(var(--full) * 0.94), 56vw); } .ng .ng-head h2 { font-size: 1.85em; } } /* squarer screens: the title keeps clear of the dish */
+@media (max-height: 520px) and (min-aspect-ratio: 11/10) { .ng-head { padding-top: 34px; } .ng-hero { width: calc(var(--full) * 0.86); translate: 12% 0; } .ng-words, .ng-awards { font-size: 13px; bottom: 6px; } } /* phones on their side */
 @media (max-width: 700px) {
   .ng-wide { width: 100%; margin-inline: 0; }
   .ng-three { margin-inline: 0; gap: 6px; }
   .ng-two { grid-template-columns: 1fr; gap: var(--air); padding: 0; }
   .ng-two img:first-child { width: 92%; }
   .ng-hands { width: 74%; margin-right: 0; }
-  .ng-awards { position: static; padding: 30px var(--pad) 40px; gap: 18px; } .ng-awards b { font-size: 40px; }
+  
 }
 .oc .case-pill .next-amp, .oc .case-pill span { color: #f08a1c !important; } .ng .case-pill .next-amp, .ng .case-pill span { color: #ff6a70 !important; } .bh .case-pill .next-amp, .bh .case-pill span { color: #c9a15a !important; }
 .oc .case-mark .case-amp { color: #e9811a; } /* the finger's orange */
@@ -302,3 +304,43 @@
 }
 @media (max-width: 700px) { .re-ads { padding: 0; } .re-ads .re-up { grid-column: 1 / -1; } }
 @media (max-height: 520px) and (min-aspect-ratio: 11/10) { .re-head { padding-top: 72px; padding-bottom: 22px; } }
+
+/* ---------- ABC: the pints, then every local on one radio dial ---------- */
+.ky { --air: clamp(56px, 7vw, 132px); --gap: clamp(8px, 1.4vw, 28px); --serif: "Noto Serif Display", Georgia, serif; padding: 0; overflow: clip; color: var(--fg); background: var(--bg); }
+.ky p { margin: 0; }
+.ky-name { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } /* the photo says it, in the real lettering */
+/* the names sit straight on the curtain, in the lettering's cream. On phones the photo has more curtain on top, so they clear it */
+.stage-panel.ky :is(.case-mark, .case-count, .case-pill) { color: #fff6e0; font-weight: 600; }
+.stage-panel.ky :is(.case-mark .case-amp, .case-pill span) { color: #e0a468 !important; }
+.ky-bleed, .ky-wide { display: block; width: 100%; height: auto; }
+.ky-wide { width: calc(100% - 2 * var(--pad)); margin: 0 var(--pad); }
+.ky-line { padding: clamp(32px, 3.6vw, 68px) var(--pad) 0; }
+.ky-line p:first-child { max-width: 27em; font: 500 clamp(20px, 1.95vw, 36px)/1.36 var(--font); letter-spacing: 0; text-wrap: pretty; }
+.ky-line + .ky-wide { margin-top: clamp(32px, 3.6vw, 68px); }
+.ky-dial { --big: clamp(210px, 21vw, 372px); --cell: clamp(108px, 12.4vw, 220px); padding: var(--air) 0; }
+.ky-band { display: flex; align-items: center; height: var(--big); padding: 0 calc(50% - var(--cell) / 2); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; outline: 0; touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none; }
+.ky-band::-webkit-scrollbar { display: none; }
+.ky-band.is-held { scroll-snap-type: none; cursor: grabbing; }
+.ky-local { flex: none; display: grid; grid-template-columns: 100%; place-items: center; width: var(--cell); height: 100%; padding: 0; border: 0; background: none; cursor: inherit; scroll-snap-align: center; }
+.ky-local img { display: block; width: auto; max-width: none; height: var(--big); aspect-ratio: auto; object-fit: contain; will-change: transform; }
+.ky-ticks { position: relative; display: block; height: 22px; margin-top: clamp(24px, 2.4vw, 44px); background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px calc(var(--cell) / 10)); background-size: var(--cell) 9px; background-repeat: repeat-x; }
+.ky-ticks::after { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 22px; margin-left: -1px; background: var(--accent); }
+.ky-now { display: grid; justify-items: center; gap: 0.1em; margin-top: 14px !important; text-align: center; font-family: var(--serif); }
+.ky-now b { font-size: clamp(34px, 3.6vw, 64px); font-weight: 600; line-height: 1.05; font-variant-numeric: lining-nums; } .ky-now span { font: 500 clamp(16px, 1.2vw, 22px)/1.4 var(--font); }
+.ky-band:focus-visible ~ .ky-now b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+.ky-plates { display: grid; grid-template-columns: repeat(3, 1fr); margin: var(--air) calc(var(--pad) * 0.35); } .ky-plates img { display: block; width: 100%; height: auto; }
+.ky-drawn { width: min(84%, 1720px); margin: 0 auto; padding: calc(var(--air) * 0.45) 0 calc(var(--air) * 1.1); } /* the smoke is thin, so the space above it already looks bigger than it is */ .ky-drawn img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; filter: brightness(1.045); }
+/* tossed down like coasters on a bar: all one height, a little crooked, some lying on others */
+.ky-loose { position: relative; width: min(calc(100% - 2 * var(--pad)), 1720px); aspect-ratio: 100 / 57; margin: 0 auto var(--air); }
+.ky-loose img { position: absolute; height: auto; rotate: var(--r); }
+.ky-loose .is-silverton { --r: -8deg; left: 5%; top: 2%; width: 28%; } .ky-loose .is-dampier { --r: 7deg; left: 31.5%; top: 0; width: 20.1%; } .ky-loose .is-cobargo { --r: -5deg; left: 49.5%; top: 3.5%; width: 28%; } .ky-loose .is-wollongong { --r: 11deg; left: 75.5%; top: 1%; width: 21.8%; }
+.ky-loose .is-flowerdale { --r: 9deg; left: 15.5%; top: 48.5%; width: 28%; } .ky-loose .is-exmouth { --r: -6deg; left: 41.5%; top: 47%; width: 20.1%; } .ky-loose .is-batemansbay { --r: 5deg; left: 59.5%; top: 49.5%; width: 28%; }
+.ky .case-next { max-width: none; margin: 0; padding: 0 var(--pad) clamp(24px, 2.6vw, 44px); border: 0; align-items: center; }
+@media (max-width: 700px) {
+  .ky-plates { grid-template-columns: 1fr; margin-inline: 0; } .ky-plates img + img { margin-top: -5vw; }
+  .ky-drawn { width: calc(100% - 2 * var(--pad)); }
+  .ky-loose { aspect-ratio: 100 / 172; }
+  .ky-loose .is-silverton { left: 0; top: 1%; width: 56%; } .ky-loose .is-dampier { left: 55%; top: 2.5%; width: 40.2%; }
+  .ky-loose .is-exmouth { left: 5%; top: 33.8%; width: 40.1%; } .ky-loose .is-cobargo { left: 43.5%; top: 34.4%; width: 56%; }
+  .ky-loose .is-batemansbay { left: 0; top: 67%; width: 56%; } .ky-loose .is-wollongong { left: 55%; top: 67.8%; width: 43.7%; } .ky-loose .is-flowerdale { display: none; }
+}

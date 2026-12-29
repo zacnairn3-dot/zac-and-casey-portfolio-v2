@@ -79,7 +79,7 @@
 
 /* ---- fonts matched letter by letter to the real ads (closest free match). Big headlines use the same one as the bar ---- */
 .stage-panel.ng :is(.case-mark, .case-count, .case-pill, .case-next button, .case-next a), .ng .ng-head h2 { text-transform: uppercase; }
-.ng .ng-head h2 { font-family: "Mohave", var(--font); font-weight: 700; font-stretch: 100%; font-size: 2.1em; letter-spacing: 0.01em; } .ng { --play-font: "Mohave", var(--font); }
+.ng .ng-head h2 { font-family: "Mohave", var(--font); font-weight: 700; font-stretch: 100%; font-size: 2.6em; letter-spacing: 0.01em; } .ng { --play-font: "Mohave", var(--font); }
 [data-project="abc-know-your-local"] .case-name { font-family: "Noto Serif Display", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
 [data-project="abc-know-your-local"] .case-name--mixed { line-height: 1; }
 /* Teko's and Mohave's own "&" is an odd shape: borrow a plain one of the same weight */

@@ -40,10 +40,10 @@ const projects = [
     line: "We turned country pubs into the home of their town’s ABC emergency frequency, printed on the pint glasses locals already hold.",
     role: "Design / Illustration / Activation", result: "Locals know where to tune in when it counts.",
     image: "assets/abc-kyl-board-lockup.jpg", thumb: "assets/abc-kyl-board-badges.jpg",
-    awards: [],
+    awards: [], // when the case study is ready, add  film: { type: "video", ... }  here. It goes in under the first line
     media: [
-      { type: "image", title: "On the glass", src: "assets/abc-kyl-flick.webp" },
-      { type: "image", title: "Every local, its own badge", src: "assets/abc-kyl-board-badges.jpg" },
+      { type: "image", title: "Pint glasses lined up on a bar, each with its own local radio badge", src: "assets/abc-kyl-board-lockup.jpg" },
+      { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-1600.webp" },
       { type: "imageGrid", third: true, items: [
         { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v2.jpg" },
         { title: "97.3 FM Wollongong", src: "assets/abc-kyl-plate-973fm-v2.jpg" },
@@ -51,10 +51,9 @@ const projects = [
       ] },
       { type: "image", title: "684 AM Taylors Arm", src: "assets/abc-kyl-plate-684am-v2.jpg" },
       { type: "imageGrid", items: [
-        { title: "Silverton 999 AM — illustration process (reconstructed timelapse)", src: "assets/silverton-drawing.webp" },
+        { title: "The Silverton car being drawn, from loose pencil to finished ink", src: "assets/abc/silverton-drawn-2.webp" },
         { title: "Silverton 999 AM badge with the finished car illustration", src: "assets/silverton-badge.png?v=2" }
-      ] },
-      { type: "image", title: "Know your local", src: "assets/abc-kyl-board-lockup.jpg" }
+      ] }
     ]
   },
   {
@@ -676,7 +675,7 @@ function initAudio(root = document) {
    wght / wdth / tcase: how the Bricolage headline is set. nameSize: headline size in container-width units.
    ============================================================= */
 const skins = {
-  "abc-know-your-local": { bg: "#ffffff", fg: "#6b4226", accent: "#c8102e", layout: "notes", wght: 800, wdth: 100, tcase: "none", nameSize: "11cqw" },
+  "abc-know-your-local": { bg: "#fff9e9", backing: ["#060d09", "#fff9e9"], fg: "#6b4226", accent: "#c8102e", layout: "dial", wght: 800, wdth: 100, tcase: "none", nameSize: "11cqw" },
   "hard-rated":   { bg: "#ffce00", fg: "#111111", accent: "#111111", backing: "#ffce00", layout: "chase",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "9.4cqw", pull: "No.1", pullAt: 1, pullLabel: "selling RTD, three weeks after launch." },
   "wwf":          { bg: "#e4ded4", fg: "#231f20", accent: "#1f6072", backing: ["#e4ded4", "#ddbd86"], layout: "ocean",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "10.5cqw" },
   "x-long-white": { bg: "#ffffff", fg: "#8e3cc7", accent: "#5a1f86", layout: "win95",      wght: 800, wdth: 75,  tcase: "uppercase", nameSize: "9.4cqw", backing: "#3f7fd0" }, // its own Windows 95 desktop: win95.js + win95.css
@@ -902,7 +901,7 @@ function caseMarkup(p) {
   const next = order[(pos + 1) % order.length];
   const vars = `--bg:${s.bg};--fg:${s.fg};--accent:${s.accent};--t-wght:${s.wght};--t-wdth:${s.wdth}%;--t-case:${s.tcase};${s.tfont ? `--t-font:'${s.tfont}',cursive;` : ""}${s.tls ? `--t-ls:${s.tls};` : ""}--name-size:${s.nameSize};--tone:${tones[p.id]}`;
   if (s.layout === "chase") return hardRatedMarkup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next }); // the helicopter chase: hardrated.js
-  const own = { profile: bullaMarkup, stamps: blackHeartMarkup, ocean: wwfMarkup, dishes: noUglyMarkup, sixth: realestateMarkup }[s.layout]; // campaigns.js
+  const own = { profile: bullaMarkup, stamps: blackHeartMarkup, ocean: wwfMarkup, dishes: noUglyMarkup, sixth: realestateMarkup, dial: abcMarkup }[s.layout]; // campaigns.js
   if (own) return own(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next });
   if (s.layout === "win95") return win95Markup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next });
   return `
@@ -976,7 +975,7 @@ let straightIn = false; // arriving on a link to a project
 const lockup = (src, w, h) => `<img src="${src}" width="${w}" height="${h}" alt="" />`;
 const loadingArt = Object.fromEntries(Object.entries({
   // [width, the mark]. The widths differ so that every mark covers about the same area. "by Zac&Casey" is part of each stamp
-  "abc-know-your-local": [292, lockup("assets/loading/know-your-local-8.webp", 1051, 333)],
+  "abc-know-your-local": [124, lockup("assets/loading/know-your-local-11.webp", 760, 1507)],
   "x-long-white": [150, lockup("assets/loading/long-white-5.webp", 628, 1094)],
   "hard-rated": [246, lockup("assets/loading/hard-rated-4.webp", 878, 556)],
   "wwf": [270, lockup("assets/loading/wwf-7.webp", 972, 561)],
@@ -984,7 +983,7 @@ const loadingArt = Object.fromEntries(Object.entries({
   "post-it": [212, lockup("assets/loading/post-it-note-5.webp", 763, 771)],
   "realestate": [232, lockup("assets/loading/rental-block-4.webp", 835, 815)],
   "black-heart": [246, lockup("assets/loading/black-heart-5.webp", 886, 770)],
-  "bulla": [162, lockup("assets/loading/bulla-tag-8.webp", 688, 1367)]
+  "bulla": [170, lockup("assets/loading/bulla-tag-9.webp", 707, 1251)]
 }).map(([id, [size, mark]]) => [id, () => `<div class="loading-mark" data-mark="${id}" style="--w:${size}">${mark}</div>`]));
 const loading = document.createElement("div");
 loading.className = "loading";
