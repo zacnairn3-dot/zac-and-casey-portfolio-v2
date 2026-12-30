@@ -325,7 +325,7 @@
 .ky-bleed, .ky-wide { display: block; width: 100%; height: auto; }
 .ky-wide { width: calc(100% - 2 * var(--pad)); margin: 0 var(--pad); }
 .ky-line { padding: clamp(32px, 3.6vw, 68px) var(--pad) 0; }
-.ky-line p:first-child { max-width: 27em; font: 500 clamp(20px, 1.95vw, 36px)/1.36 var(--serif); letter-spacing: 0; text-wrap: pretty; }
+.ky-line p:first-child { max-width: 27em; margin-inline: auto; font: 500 clamp(20px, 1.95vw, 36px)/1.36 var(--serif); letter-spacing: 0; text-align: center; text-wrap: balance; } /* centred with the badges and the needle below it */
 .ky-line + .ky-wide { margin-top: clamp(32px, 3.6vw, 68px); }
 .ky-dial { --big: clamp(210px, 21vw, 372px); --cell: clamp(108px, 12.4vw, 220px); padding: var(--air) 0; }
 @supports (width: round(1px, 1px)) { .ky-dial { --cell: round(clamp(108px, 12.4vw, 220px), 10px); } } /* ten ticks to a badge, each a whole number of pixels apart, so every tick is sharp */
