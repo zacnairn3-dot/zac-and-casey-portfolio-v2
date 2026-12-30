@@ -314,8 +314,8 @@
 /* ---------- ABC: the pints, then every local on one radio dial ---------- */
 .ky { --air: clamp(56px, 7vw, 132px); --gap: clamp(8px, 1.4vw, 28px); --serif: "Noto Serif Display", Georgia, serif; padding: 0; overflow: clip visible; color: var(--fg); background: var(--bg); }
 /* the curtain carries on above the photo, so pulling past the top never shows a bar */
-.ky::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: max(100vh, 54.8vw); background: #020403 url("assets/abc/curtain-wide-2.webp") 0 100% / 100% auto no-repeat; pointer-events: none; }
-@media (max-width: 700px) { .ky::before { background-image: url("assets/abc/curtain-tall-2.webp"); } }
+.ky::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: max(100vh, 54.8vw); background: #020403 url("assets/abc/curtain-wide-10.webp") 0 100% / 100% auto no-repeat; pointer-events: none; }
+@media (max-width: 700px) { .ky::before { background-image: url("assets/abc/curtain-tall-10.webp"); } }
 .stage-panel.ky { border: 0; }
 .ky p { margin: 0; }
 .ky-name { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } /* the photo says it, in the real lettering */
