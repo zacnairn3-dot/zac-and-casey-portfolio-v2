@@ -300,7 +300,7 @@ function abcMarkup(p, { vars, count, next }) {
     <section class="case panel stage-panel ky" data-project="${p.id}" data-layout="dial" style="${vars}">
       ${caseBar(count)}
       <h2 class="ky-name">${esc(p.title)}</h2>
-      <picture><source media="(max-width: 700px)" srcset="assets/abc/pints-tall-15-1290.webp 1290w, assets/abc/pints-tall-15.webp 2100w" sizes="100vw" width="1290" height="871" /><img class="ky-bleed" src="${pints.src}" alt="${esc(pints.title)}" width="1920" height="1080" /></picture>
+      <picture><source media="(max-width: 700px)" srcset="assets/abc/pints-tall-16-1290.webp 1290w, assets/abc/pints-tall-16.webp 2100w" sizes="100vw" width="1290" height="871" /><img class="ky-bleed" src="${pints.src}" alt="${esc(pints.title)}" width="1920" height="1080" /></picture>
       <div class="ky-line"><p>${noWidow(p.line)}</p></div>
       ${p.film ? `<div class="ky-wide">${mediaEmbed(p.film)}</div>` : ""}
       <div class="ky-dial">
