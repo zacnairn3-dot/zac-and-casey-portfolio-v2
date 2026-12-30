@@ -713,14 +713,15 @@ const rnd = (a, b) => (Math.random() * (b - a) + a).toFixed(1);
 
 /* ---------- pixel resolve (leslie.work-style) ---------- */
 const PIXEL_STEPS = [5, 10, 20, 40, 80, 0]; // 0 = full resolution
-function drawPixelated(ctx, img, cw, ch, blocks) {
+function drawPixelated(ctx, img, cw, ch, blocks, opening) {
   const iw = img.naturalWidth, ih = img.naturalHeight;
   if (!iw || !ih) return;
   // lay the whole picture over the canvas exactly as the page shows it (cover or contain, same position).
   // Never cut a piece out of the file: with several sizes per picture the browser's idea of its size isn't the file's
   const cs = getComputedStyle(img), r = (cs.objectFit === "contain" ? Math.min : Math.max)(cw / iw, ch / ih);
   const [px, py] = cs.objectPosition.split(" ").map((v) => v.endsWith("%") ? parseFloat(v) / 100 : 0.5);
-  const dw = iw * r, dh = ih * r, dx = (cw - dw) * px, dy = (ch - dh) * py;
+  let dw = iw * r, dh = ih * r, dx = (cw - dw) * px, dy = (ch - dh) * py;
+  if (opening) { const [l, t, rt, b] = opening; dw = cw / (rt - l); dh = ch / (b - t); dx = -l * dw; dy = -t * dh; } // a framed picture: only what is inside the frame
   ctx.clearRect(0, 0, cw, ch);
   if (!blocks) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(img, dx, dy, dw, dh); return; }
   const bw = Math.max(2, Math.round(blocks)), bh = Math.max(2, Math.round(blocks * ch / cw)), kx = bw / cw, ky = bh / ch;
@@ -732,13 +733,13 @@ function drawPixelated(ctx, img, cw, ch, blocks) {
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(tmp, 0, 0, bw, bh, 0, 0, cw, ch);
 }
-function resolveCanvas(canvas, img, delay, onDone) {
+function resolveCanvas(canvas, img, delay, onDone, opening) {
   const ctx = canvas.getContext("2d");
   const token = (canvas._token = Symbol());
   let i = 0;
   const tick = () => {
     if (canvas._token !== token) return;
-    drawPixelated(ctx, img, canvas.width, canvas.height, PIXEL_STEPS[i]);
+    drawPixelated(ctx, img, canvas.width, canvas.height, PIXEL_STEPS[i], opening);
     i += 1;
     if (i < PIXEL_STEPS.length) setTimeout(tick, delay);
     else if (onDone) onDone();
@@ -767,36 +768,57 @@ function initPixelTiles(root) {
       pixelIn(e.target);
     });
   }, { threshold: 0.12 });
+  const near = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target: t }) => { // framed pictures get ready just before they scroll in
+    if (!isIntersecting) return;
+    near.unobserve(t);
+    if (t.complete && t.naturalWidth) hang(t); else t.addEventListener("load", () => hang(t), { once: true });
+  }), { root: stage, rootMargin: "50% 0px" });
   targets.forEach((t) => t.classList.add("is-unresolved")); // hidden until its turn, so it never shows sharp first
   const start = () => { startPixels = null; targets.forEach((t) => { if (!t.closest(".note")) io.observe(t); }); }; // Post-it's notes lie on top of each other, so each starts as its note is turned to (postit.js)
+  targets.forEach((t) => { if (t.dataset.opening) near.observe(t); });
   if (loading.classList.contains("is-up") && !loading.classList.contains("is-clear")) startPixels = start;
   else start();
-  return () => { io.disconnect(); if (startPixels === start) startPixels = null; };
+  return () => { io.disconnect(); near.disconnect(); if (startPixels === start) startPixels = null; };
 }
 function pixelIn(img) {
-  const box = img.parentElement, reveal = () => img.classList.remove("is-unresolved");
+  const box = img.parentElement, reveal = () => img.classList.remove("is-unresolved", "is-hung");
   if (!box) return;
   const go = () => {
-    const cs = getComputedStyle(img), w = img.offsetWidth, h = img.offsetHeight; // the picture's own size, before any tilt or movement
-    if (!w || !h || !box.isConnected || +cs.opacity < 0.1) return reveal(); // nothing to show, or its film is already playing
-    const veil = document.createElement("canvas");
-    veil.className = "pixel-veil";
-    veil.width = w; veil.height = h;
-    const place = () => { // sit exactly on the picture, at its angle, and stay on it if the page moves it
-      Object.assign(veil.style, { position: "absolute", inset: "auto", margin: 0, left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${img.offsetWidth}px`, height: `${img.offsetHeight}px`, transform: cs.transform, rotate: cs.rotate, scale: cs.scale, translate: cs.translate, transformOrigin: cs.transformOrigin });
-      if (veil.isConnected) requestAnimationFrame(place);
-    };
-    Object.assign(veil.style, { zIndex: cs.zIndex, borderRadius: cs.borderRadius, filter: cs.filter, mixBlendMode: cs.mixBlendMode, maskImage: cs.maskImage, maskSize: cs.maskSize, maskPosition: cs.maskPosition, maskRepeat: cs.maskRepeat });
-    if (box.matches(".video, .note--art")) img.after(veil); else box.appendChild(veil); // under the play button and the live type
-    place();
+    if (!img.offsetWidth || !img.offsetHeight || !box.isConnected || +getComputedStyle(img).opacity < 0.1) return reveal(); // nothing to show, or its film is already playing
+    if (img.dataset.opening) hang(img);
+    const veil = img._veil || veilOver(img);
     resolveCanvas(veil, img, 90 + Math.random() * 70, () => {
       reveal();
       veil.classList.add("is-done");
       setTimeout(() => veil.remove(), 450);
-    });
+    }, opened(img));
   };
   if (img.complete && img.naturalWidth) go();
   else { img.addEventListener("load", go, { once: true }); img.addEventListener("error", reveal, { once: true }); }
+}
+const opened = (img) => img.dataset.opening?.split(" ").map((v) => v / 100); // a gold frame's opening: only the picture inside it resolves
+/* a canvas lying exactly on the picture (or on the opening of its frame) */
+function veilOver(img) {
+  const box = img.parentElement, cs = getComputedStyle(img), opening = opened(img), [l, t, r, b] = opening || [0, 0, 1, 1];
+  const veil = document.createElement("canvas");
+  veil.className = "pixel-veil";
+  veil.width = Math.round(img.offsetWidth * (r - l)); veil.height = Math.round(img.offsetHeight * (b - t)); // the picture's own size, before any tilt or movement
+  const place = () => { // sit exactly on the picture, at its angle, and stay on it if the page moves it
+    const x = img.offsetLeft, y = img.offsetTop, w = img.offsetWidth, h = img.offsetHeight;
+    Object.assign(veil.style, { position: "absolute", inset: "auto", margin: 0, left: `${x + w * l}px`, top: `${y + h * t}px`, width: `${w * (r - l)}px`, height: `${h * (b - t)}px`, transform: cs.transform, rotate: cs.rotate, scale: cs.scale, translate: cs.translate, transformOrigin: opening ? `${w * (0.5 - l)}px ${h * (0.5 - t)}px` : cs.transformOrigin });
+    if (veil.isConnected) requestAnimationFrame(place);
+  };
+  Object.assign(veil.style, { zIndex: cs.zIndex, borderRadius: cs.borderRadius, filter: cs.filter, mixBlendMode: cs.mixBlendMode, maskImage: cs.maskImage, maskSize: cs.maskSize, maskPosition: cs.maskPosition, maskRepeat: cs.maskRepeat });
+  if (box.matches(".video, .note--art, .oc-drift")) img.after(veil); else box.appendChild(veil); // under the play button, the live type and any picture that overlaps it
+  place();
+  return veil;
+}
+/* a framed picture scrolls in with its frame sharp and the picture inside it still in big pixels. The two always show together, so the frame is never empty */
+function hang(img) {
+  if (img._veil || !img.classList.contains("is-unresolved") || !img.offsetWidth) return;
+  img._veil = veilOver(img);
+  drawPixelated(img._veil.getContext("2d"), img, img._veil.width, img._veil.height, PIXEL_STEPS[0], opened(img));
+  img.classList.add("is-hung");
 }
 
 /* ---------- render: the sentence ---------- */

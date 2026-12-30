@@ -182,9 +182,10 @@ function wwfMarkup(p, { vars, count, next }) {
   const pics = Object.fromEntries(p.media.flatMap((m) => m.type === "imageGrid" ? m.items : m.type === "image" ? [m] : []).map((m) => [m.src.match(/seq-(\d+)/)[1], m]));
   const shows = new Map(); // one entry per award show: "AXIS ’25" → 3 Bronze, Finalist
   p.awards.forEach((a) => { const [, show, won] = a.match(/^(.*’\d\d) (.*)$/); shows.set(show, [...(shows.get(show) || []), won.replace("×", "")]); });
-  // the smaller pictures hang in the campaign's own gold frames; torn edges are kept for the full-width ones
-  const frames = { "02": ["gold-02", 1884, 1091], "03": ["gold-03", 2018, 1237], "04": ["gold-04b", 2305, 1601], "05": ["gold-05b", 2218, 1621], "06": ["gold-06", 2058, 1383] };
-  const framed = (n) => `<img class="oc-pic oc-pic--${n}" src="assets/wwf/${frames[n][0]}.webp" alt="${esc(pics[n].title)}" width="${frames[n][1]}" height="${frames[n][2]}" decoding="async" />`;
+  // the smaller pictures hang in the campaign's own gold frames; torn edges are kept for the full-width ones.
+  // the last four numbers are the frame's opening (left, top, right, bottom, in %): only the picture inside it loads in from pixels (script.js)
+  const frames = { "02": ["gold-02", 1884, 1091, [6.16, 7.88, 93.52, 91.93]], "03": ["gold-03", 2018, 1237, [9.46, 14.31, 90.58, 85.69]], "04": ["gold-04b", 2305, 1601, [10.98, 12.80, 88.81, 85.32]], "05": ["gold-05b", 2218, 1621, [9.47, 14.25, 90.62, 85.63]], "06": ["gold-06", 2058, 1383, [6.22, 7.95, 93.63, 92.05]] };
+  const framed = (n) => `<img class="oc-pic oc-pic--${n}" data-opening="${frames[n][3].join(" ")}" style="${frames[n][3].map((v, i) => `--o${i}:${v}%`).join(";")}" src="assets/wwf/${frames[n][0]}.webp" alt="${esc(pics[n].title)}" width="${frames[n][1]}" height="${frames[n][2]}" decoding="async" />`;
   // edge to edge, with a taller crop for phones
   const big = (n, w, h, pw, ph, alt) => `<picture class="oc-big oc-big--${n}"><source media="(max-width: 700px)" srcset="assets/wwf/big-${n}-p.webp" width="${pw}" height="${ph}" /><img src="assets/wwf/big-${n}.webp" alt="${alt}" width="${w}" height="${h}" decoding="async" /></picture>`;
   const wave = (n, drift) => `<i class="oc-wave oc-wave--${n}" data-drift="${drift}" aria-hidden="true"></i>`;

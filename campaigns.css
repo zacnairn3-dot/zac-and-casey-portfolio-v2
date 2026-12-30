@@ -163,6 +163,7 @@
 .oc-big { display: block; }
 .oc-big img { display: block; width: 100%; height: auto; translate: 0 calc(var(--more, 0) * var(--full) * 0.04); }
 .oc-pic { display: block; min-width: 0; height: auto; rotate: calc(var(--tilt) * (1 + var(--more, 0) * 1.2)); translate: 0 calc(var(--more, 0) * var(--full) * 0.045); }
+.oc-pic.is-hung { visibility: visible; clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(var(--o0) + 0.4%) calc(var(--o1) + 0.4%), calc(var(--o2) - 0.4%) calc(var(--o1) + 0.4%), calc(var(--o2) - 0.4%) calc(var(--o3) - 0.4%), calc(var(--o0) + 0.4%) calc(var(--o3) - 0.4%), calc(var(--o0) + 0.4%) calc(var(--o1) + 0.4%)); } /* the frame shows at once; the picture in it starts as big pixels, laid in the opening by script.js */
 .oc-drift { display: flow-root; }
 .oc-drift > * { position: relative; }
 /* the end: the sea meets a torn paper beach, with a crowd of fingers stuck in it. One row behind the back dune, one behind the front. --t: how tall the scene is */
