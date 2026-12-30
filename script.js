@@ -42,7 +42,7 @@ const projects = [
     image: "assets/abc-kyl-board-lockup.jpg", thumb: "assets/abc-kyl-board-badges.jpg",
     awards: [], // when the case study is ready, add  film: { type: "video", ... }  here. It goes in under the first line
     media: [
-      { type: "image", title: "Pint glasses lined up on a bar, each with its own local radio badge", src: "assets/lite/abc-kyl-board-lockup-12-3840.webp" },
+      { type: "image", title: "Pint glasses lined up on a bar, each with its own local radio badge", src: "assets/lite/abc-kyl-board-lockup-15-3840.webp" },
       { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-1920-4.webp" },
       { type: "imageGrid", third: true, items: [
         { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v3.jpg" },
@@ -1033,7 +1033,7 @@ let straightIn = false; // arriving on a link to a project
 const lockup = (src, w, h) => `<img src="${src}" width="${w}" height="${h}" alt="" />`;
 const loadingArt = Object.fromEntries(Object.entries({
   // [width, the mark]. The widths differ so that every mark covers about the same area. "by Zac&Casey" is part of each stamp
-  "abc-know-your-local": [141, lockup("assets/loading/know-your-local-16.webp", 840, 1496)],
+  "abc-know-your-local": [141, lockup("assets/loading/know-your-local-17.webp", 840, 1496)],
   "x-long-white": [150, lockup("assets/loading/long-white-6.webp", 628, 1122)],
   "hard-rated": [246, lockup("assets/loading/hard-rated-5.webp", 878, 583)],
   "wwf": [270, lockup("assets/loading/wwf-10.webp", 972, 657)],

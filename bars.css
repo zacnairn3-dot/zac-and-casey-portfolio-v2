@@ -8,7 +8,7 @@
 /* ---- plain words ---- */
 [data-project="abc-know-your-local"] { --amp: var(--fg); } [data-project="realestate"] { --amp: #0a1c86; }
 .ng { --amp: #e2333f; } .oc { --amp: #e9811a; } .oc .case-next { --amp: #b04a06; } .bh { --amp: #a3581c; } .bl { --amp: #1597bf; } .pad { --amp: #168079; }
-[data-project="abc-know-your-local"] { --bar: 700 18px/24px "Noto Serif Display", Georgia, serif; --bar-next: 600 clamp(21px, 2.4vw, 38px)/1.1 "Noto Serif Display", Georgia, serif; --bar-ls: 0.005em; } /* the Know Your Local lettering */
+[data-project="abc-know-your-local"] { --bar: 500 19px/24px "Fraunces", Georgia, serif; --bar-next: 500 clamp(21px, 2.4vw, 38px)/1.1 "Fraunces", Georgia, serif; --bar-ls: -0.01em; } /* the badges' own font: Fraunces Medium. Loaded without its size range on purpose, so big type keeps the badge cut */
 [data-project="realestate"] { --bar: 700 19px/24px "Urbanist", var(--font); --bar-next: 700 clamp(21px, 2.4vw, 38px)/1.1 "Urbanist", var(--font); --bar-ls: 0; } /* the billboard type */
 .ng { --bar: 700 22px/24px "Mohave", var(--font); --bar-next: 700 clamp(26px, 3vw, 46px)/1.1 "Mohave", var(--font); --bar-ls: 0.015em; } /* the poster headline: tall, narrow caps */
 .oc, .bh { --bar: 400 20.5px/24px "IM Fell English", Georgia, serif; --bar-next: 400 clamp(23px, 2.6vw, 42px)/1.1 "IM Fell English", Georgia, serif; --bar-ls: 0; }
@@ -59,7 +59,7 @@
 
 /* ---- the play button and its label: same type as the bar ---- */
 .stage-panel .video:not(.is-loaded) .video-play span { font-family: var(--play-font, var(--font)); font-stretch: var(--bar-w, 100%); }
-[data-project="abc-know-your-local"] { --play-font: "Noto Serif Display", Georgia, serif; } [data-project="realestate"] { --play-font: "Urbanist", var(--font); }
+[data-project="abc-know-your-local"] { --play-font: "Fraunces", Georgia, serif; } [data-project="realestate"] { --play-font: "Urbanist", var(--font); }
 .oc, .bh { --play-font: "IM Fell English", Georgia, serif; } .bl { --play-font: "Poppins", var(--font); } .pad, .pad-page { --play-font: "Figtree", var(--font); } .hr { --play-font: "Teko", var(--font); } .w95 { --play-font: var(--ui); }
 
 /* ---- sizes: each font above is set so Zac&Casey looks the same size on every project (about 98-102px wide), home and awards too ---- */
@@ -70,7 +70,7 @@
 /* ---- fonts matched letter by letter to the real ads (closest free match). Big headlines use the same one as the bar ---- */
 .stage-panel.ng :is(.case-mark, .case-count, .case-pill, .case-next button, .case-next a), .ng .ng-head h2 { text-transform: uppercase; }
 .ng .ng-head h2 { font-family: "Mohave", var(--font); font-weight: 700; font-stretch: 100%; font-size: 2.6em; letter-spacing: -0.022em; } .ng { --play-font: "Mohave", var(--font); }
-[data-project="abc-know-your-local"] .case-name { font-family: "Noto Serif Display", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+[data-project="abc-know-your-local"] .case-name { font-family: "Fraunces", Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
 [data-project="abc-know-your-local"] .case-name--mixed { line-height: 1; }
 /* Teko's and Mohave's own "&" is an odd shape: borrow a plain one of the same weight */
 .stage-panel.hr :is(.case-amp, .case-pill span, .next-amp) { font-family: "Sofia Sans Condensed", var(--font); font-weight: 900; font-size: 0.94em; }

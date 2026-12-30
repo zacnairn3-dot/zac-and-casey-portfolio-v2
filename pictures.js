@@ -3,7 +3,7 @@
 const PICTURES = {
   "abc-kyl-board-badges.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-board-badges-940.webp"],[1460,"lite/abc-kyl-board-badges-1460.webp"],[1920,"lite/abc-kyl-board-badges-1920.webp"]]],
   "abc-kyl-plate-684am-v3.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-plate-684am-v3-940.webp"],[1460,"lite/abc-kyl-plate-684am-v3-1460.webp"],[2400,"lite/abc-kyl-plate-684am-v3-2400.webp"]]],
-  "lite/abc-kyl-board-lockup-12-3840.webp": [1, 1, [[940,"lite/abc-kyl-board-lockup-12-940.webp"],[1460,"lite/abc-kyl-board-lockup-12-1460.webp"],[1920,"lite/abc-kyl-board-lockup-12-1920.webp"],[2880,"lite/abc-kyl-board-lockup-12-2880.webp"],[3840,"lite/abc-kyl-board-lockup-12-3840.webp"]]],
+  "lite/abc-kyl-board-lockup-15-3840.webp": [1, 1, [[940,"lite/abc-kyl-board-lockup-15-940.webp"],[1460,"lite/abc-kyl-board-lockup-15-1460.webp"],[1920,"lite/abc-kyl-board-lockup-15-1920.webp"],[2880,"lite/abc-kyl-board-lockup-15-2880.webp"],[3840,"lite/abc-kyl-board-lockup-15-3840.webp"]]],
   "abc-kyl-board-lockup.jpg": [1, 1, [[940,"lite/abc-kyl-board-lockup-940.webp"],[1460,"lite/abc-kyl-board-lockup-1460.webp"],[1920,"lite/abc-kyl-board-lockup-1920.webp"]]],
   "abc-kyl-plate-1067fm-v3.jpg": [0.91, 0.3, [[480,"lite/abc-kyl-plate-1067fm-v3-480.webp"],[940,"lite/abc-kyl-plate-1067fm-v3-940.webp"],[1160,"lite/abc-kyl-plate-1067fm-v3-1160.webp"]]],
   "abc-kyl-plate-973fm-v3.jpg": [0.91, 0.3, [[480,"lite/abc-kyl-plate-973fm-v3-480.webp"],[940,"lite/abc-kyl-plate-973fm-v3-940.webp"],[1160,"lite/abc-kyl-plate-973fm-v3-1160.webp"]]],
