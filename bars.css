@@ -92,7 +92,7 @@
 .stage-panel.hr :is(.case-pill, .case-next button) { --h: 18px; }
 .stage-panel.hr :is(.case-pill, .case-next button) .hr-amp { fill: #fff; }
 .stage-panel.hr .case-next a { --h: clamp(20px, 2.35vw, 38px); display: block; }
-.stage-panel.hr .video:not(.is-loaded):not(.is-starting) .video-play span::after { content: url("assets/hardrated/play-film.svg"); line-height: 0; }
+.stage-panel.hr .video:not(.is-loaded):not(.is-starting) .video-play span::after { content: url("assets/hardrated/play-case-study.svg"); line-height: 0; }
 .stage-panel.hr .video.is-starting.is-waiting .video-play span::after { content: url("assets/hardrated/play-loading.svg"); line-height: 0; }
 
 /* Realestate.co.nz: the ads' blue on white */

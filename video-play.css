@@ -44,7 +44,12 @@
 }
 
 .video:not(.is-loaded) .video-play span::after {
-  content: "Play film";
+  content: "Play video";
+}
+
+.video.is-case-study:not(.is-loaded):not(.is-starting) .video-play span::after {
+  content: "Play case study";
+  white-space: nowrap;
 }
 
 .video:not(.is-loaded):hover .video-play::before {

@@ -105,7 +105,6 @@
   border: 0; border-radius: 0; background: var(--face); color: #000; box-shadow: var(--up); transform: none; transition: none;
   font: 700 clamp(15px, 1.3vw, 19px)/1 var(--ui); letter-spacing: 0; text-transform: none; min-height: 52px; padding: 0 24px;
 }
-.w95 .video:not(.is-loaded):not(.is-starting) .video-play span::after { content: "Play case study"; white-space: nowrap; }
 .w95 .video:not(.is-loaded):active .video-play span { box-shadow: var(--down); }
 .w95-player { background: var(--face); overflow: visible; display: flex; flex-direction: column; }
 .w95-player::before { display: none; }
