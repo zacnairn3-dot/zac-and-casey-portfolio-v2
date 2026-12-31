@@ -5,7 +5,7 @@
 @media (min-aspect-ratio: 2/1) { .stage-back[data-page="x-long-white"] { background-size: 150% auto; } }
 
 .w95 {
-  --face: #c0c0c0; --lo: #808080; --hi: #ffffff; --purple: #b51eb8; --yellow: #ffe000; --pink: #d98fde; --ink: #111;
+  --face: #c0c0c0; --lo: #808080; --hi: #ffffff; --purple: #b51eb8; --yellow: #ffe000; --ink: #111;
   --up: inset -1px -1px #000, inset 1px 1px var(--hi), inset -2px -2px var(--lo), inset 2px 2px #dfdfdf;
   --down: inset 1px 1px var(--lo), inset -1px -1px var(--hi), inset 2px 2px #000, inset -2px -2px #dfdfdf;
   --ui: Tahoma, Verdana, Geneva, Arial, sans-serif;

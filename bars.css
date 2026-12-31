@@ -53,8 +53,6 @@
 .stage-panel.hr :is(.case-pill, .case-next button):focus-visible { outline: 2px solid #111; outline-offset: -4px; }
 
 /* ---- the two plain pages: same step down to the pictures and to the foot as everyone else ---- */
-[data-project="abc-know-your-local"] .case-media { margin-top: clamp(48px, 3.6vw, 64px); }
-[data-project="abc-know-your-local"] .case-info { margin-top: clamp(40px, 4vw, 60px); } [data-project="abc-know-your-local"] .case-line { text-wrap: pretty; }
 [data-project="abc-know-your-local"] .case-next { margin-top: clamp(36px, 4.6vw, 84px); }
 
 /* ---- the play button and its label: same type as the bar ---- */
@@ -66,12 +64,10 @@
 .stage-panel:is(.hr, .w95) .case-top { align-items: center; } .stage-panel:is(.hr, .w95) .case-bar-end { margin-top: 0; }
 [data-project="abc-know-your-local"] .case-count { color: #0b0b0b; }
 
-
 /* ---- fonts matched letter by letter to the real ads (closest free match). Big headlines use the same one as the bar ---- */
 .stage-panel.ng :is(.case-mark, .case-count, .case-pill, .case-next button, .case-next a), .ng .ng-head h2 { text-transform: uppercase; }
 .ng .ng-head h2 { font-family: "Mohave", var(--font); font-weight: 700; font-stretch: 100%; font-size: 2.6em; letter-spacing: -0.022em; } .ng { --play-font: "Mohave", var(--font); }
-[data-project="abc-know-your-local"] .case-name { font-family: "Fraunces", Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
-[data-project="abc-know-your-local"] .case-name--mixed { line-height: 1; }
+
 /* Teko's and Mohave's own "&" is an odd shape: borrow a plain one of the same weight */
 .stage-panel.hr :is(.case-amp, .case-pill span, .next-amp) { font-family: "Sofia Sans Condensed", var(--font); font-weight: 900; font-size: 0.94em; }
 .stage-panel.ng :is(.case-amp, .case-pill span, .next-amp) { font-family: "Antonio", var(--font); font-weight: 700; font-size: 0.86em; }
