@@ -1,6 +1,7 @@
 /* Every big picture comes in a few sizes, and each screen fetches the one that suits it: small on a phone, full on a big sharp screen.
    name: [share of the screen's width on a phone, on a laptop, [[width, file], ...]] */
 const PICTURES = {
+  "abc/flick-2880-5.webp": [0.91, 0.915, [[1200,"abc/flick-1200-5.webp"],[1920,"abc/flick-1920-5.webp"],[2880,"abc/flick-2880-5.webp"]]],
   "abc-kyl-board-badges.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-board-badges-940.webp"],[1460,"lite/abc-kyl-board-badges-1460.webp"],[1920,"lite/abc-kyl-board-badges-1920.webp"]]],
   "abc-kyl-plate-684am-v4.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-plate-684am-v4-940.webp"],[1460,"lite/abc-kyl-plate-684am-v4-1460.webp"],[2400,"lite/abc-kyl-plate-684am-v4-2400.webp"]]],
   "lite/abc-kyl-board-lockup-16-3840.webp": [1, 1, [[940,"lite/abc-kyl-board-lockup-16-940.webp"],[1460,"lite/abc-kyl-board-lockup-16-1460.webp"],[1920,"lite/abc-kyl-board-lockup-16-1920.webp"],[2880,"lite/abc-kyl-board-lockup-16-2880.webp"],[3840,"lite/abc-kyl-board-lockup-16-3840.webp"]]],
