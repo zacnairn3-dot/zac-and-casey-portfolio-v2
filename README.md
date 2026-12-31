@@ -71,7 +71,7 @@ Shiny&Nonsense (`#awards`) is made in `script.js`.
 
 To change a picture, save it under a new name, make the same sizes in both folders, then update its name in `script.js` and `pictures.js`.
 
-ABC's moving glasses are `assets/crisp/abc-flick-6-*.avif` and `assets/abc/flick-*-6.webp`. Each photo sits a hair off the last one, so the badge never looks pasted on.
+ABC's moving glasses are `assets/crisp/abc-flick-7-*.avif` and `assets/abc/flick-*-7.webp`. Only the glass moves between photos, half a millimetre either way at most, with its reflection and shadow. The wood and the wall stay still.
 
 ## Good to know
 

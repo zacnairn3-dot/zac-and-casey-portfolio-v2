@@ -1,7 +1,7 @@
 /* Every big picture comes in a few sizes, and each screen fetches the one that suits it: small on a phone, full on a big sharp screen.
    name: [share of the screen's width on a phone, on a laptop, [[width, file], ...]] */
 const PICTURES = {
-  "abc/flick-2880-6.webp": [0.91, 0.915, [[1200,"abc/flick-1200-6.webp"],[1920,"abc/flick-1920-6.webp"],[2880,"abc/flick-2880-6.webp"]]],
+  "abc/flick-2880-7.webp": [0.91, 0.915, [[1200,"abc/flick-1200-7.webp"],[1920,"abc/flick-1920-7.webp"],[2880,"abc/flick-2880-7.webp"]]],
   "abc-kyl-board-badges.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-board-badges-940.webp"],[1460,"lite/abc-kyl-board-badges-1460.webp"],[1920,"lite/abc-kyl-board-badges-1920.webp"]]],
   "abc-kyl-plate-684am-v4.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-plate-684am-v4-940.webp"],[1460,"lite/abc-kyl-plate-684am-v4-1460.webp"],[2400,"lite/abc-kyl-plate-684am-v4-2400.webp"]]],
   "lite/abc-kyl-board-lockup-16-3840.webp": [1, 1, [[940,"lite/abc-kyl-board-lockup-16-940.webp"],[1460,"lite/abc-kyl-board-lockup-16-1460.webp"],[1920,"lite/abc-kyl-board-lockup-16-1920.webp"],[2880,"lite/abc-kyl-board-lockup-16-2880.webp"],[3840,"lite/abc-kyl-board-lockup-16-3840.webp"]]],
@@ -124,7 +124,7 @@ const CRISP = {
   "vimeo-1059403358.jpg": ["vimeo-1059403358", 300, 580, 740],
   "vimeo-1059403329.jpg": ["vimeo-1059403329", 300, 580, 740],
   "bulla/margaret.webp": ["bulla-margaret", 200, 400, 500],
-  "abc/flick-2880-6.webp": ["abc-flick-6", 1200, 1920, 2880]
+  "abc/flick-2880-7.webp": ["abc-flick-7", 1200, 1920, 2880]
 };
 const CRISP_ONE = {
   "abc/print-batemansbay-6.webp": "abc-print-batemansbay-6-820.avif",
