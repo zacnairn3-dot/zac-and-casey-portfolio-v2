@@ -149,7 +149,7 @@
 .oc-tentacle { --tw: calc(var(--fw) * 1.05); left: calc(50% - var(--fw) * 1.52 - var(--tw) / 2); top: calc(var(--full) * 0.86 + var(--tide) * 0.0345 - var(--tw) * 1.1); width: var(--tw); }
 .oc-boat { --bw: calc(var(--fw) * 0.64); left: calc(50% + var(--fw) * 1.8 - var(--bw) / 2); top: calc(var(--full) * 0.837 - var(--bw) * 1.1268); width: var(--bw); }
 .oc-tuna { left: calc(var(--fw) * -0.09); top: max(48px, calc(var(--full) * 0.065)); width: min(calc(var(--fw) * 0.9), 18vw); }
-.oc-wave { position: absolute; left: 0; top: calc(var(--full) * var(--crest) - var(--tide) * 0.155); height: var(--tide); width: calc(100% + var(--tide) * 3.1579); background: 0 0 / auto 100% repeat-x; pointer-events: none; will-change: transform; }
+.oc-wave { position: absolute; left: 0; top: calc(var(--full) * var(--crest) - var(--tide) * 0.155); height: var(--tide); width: calc(100% + var(--tide) * 3.1579); background: 0 0 / auto 100% repeat-x; pointer-events: none; }
 .oc-wave--1 { --crest: 0.81; background-image: url("assets/wwf/sea-1.webp"); }
 .oc-wave--2 { --crest: 0.853; background-image: url("assets/wwf/sea-2.webp"); }
 .oc-wave--3 { --crest: 0.922; background-image: url("assets/wwf/sea-3.webp"); }
@@ -169,6 +169,7 @@
 /* the end: the sea meets a torn paper beach, with a crowd of fingers stuck in it. One row behind the back dune, one behind the front. --t: how tall the scene is */
 .oc-shore { --t: min(43vw, calc(var(--full) * 0.74)); position: relative; margin-top: calc(var(--step) * -0.4); }
 .oc-shore::before { content: ""; position: absolute; inset: calc(var(--t) * 0.87) 0 0; background: url("assets/wwf/sand-floor-2.webp") 0 0 / calc(var(--t) * 1.3263) auto; }
+.oc-heap.is-away, .oc-crowd.is-away { visibility: hidden; }
 .oc-crowd { position: relative; height: var(--t); overflow: clip; }
 .oc-one { position: absolute; left: calc(var(--x) * 1%); bottom: 0; width: calc(var(--t) * var(--w) / 100); height: auto; margin: 0 0 calc(var(--t) * (var(--tip) - var(--w) * 2.7194) / 100) calc(var(--t) * var(--w) / -200); rotate: var(--lean); scale: var(--flip) 1; will-change: translate; }
 .oc-sand { position: absolute; left: 0; right: 0; height: calc(var(--t) * 0.42); background: 0 0 / auto 100% repeat-x; }

@@ -268,11 +268,17 @@ sup { font-size: 0.5em; vertical-align: super; }
   .dotted wbr { display: none; }
 }
 .word:hover, .word:focus-visible { color: var(--tone); outline: none; }
+/* only the lines themselves catch the mouse, each up to the next. A name's own box is taller than its line, so it used to reach over its neighbours, and the two took turns at being lit */
+.sentence .word { pointer-events: none; }
+.sentence .w { position: relative; pointer-events: auto; cursor: pointer; }
+.sentence .w:not(:last-child)::after { content: ""; position: absolute; inset: 0 auto 0 100%; width: 0.4em; }
 .sentence:has(.word:hover) .word:not(:hover), .sentence:has(.word:focus-visible) .word:not(:focus-visible) { opacity: 0.36; }
-.js .sentence li { animation: word-in 0.9s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
+.arriving .sentence .w { animation: word-in 0.9s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms + 120ms); } /* .arriving comes off once they are all in (script.js) */
+.arriving :is(.home-contact, .hud, .corner-pill, .home .hero-plate) { animation: soft-in 0.9s ease 0.5s backwards; } /* everything else on the home page fades in with the names */
 /* until the brand font has loaded (see brandFontReady in script.js): keep the list hidden, and start its entrance only once it shows */
-.fonts-pending :is(.sentence, .home-contact, .hud, .corner-pill) { visibility: hidden; }
-.fonts-pending .sentence li { animation: none !important; }
+.fonts-pending :is(.sentence, .home-contact, .hud, .corner-pill, .hero-plate) { visibility: hidden; }
+.fonts-pending :is(.sentence .w, .home-contact, .hud, .corner-pill, .hero-plate), .arriving .home.is-opening .w { animation: none !important; }
+@keyframes soft-in { from { opacity: 0; } }
 @keyframes word-in { from { opacity: 0; transform: translateY(0.25em); } to { opacity: 1; transform: none; } }
 
 /* the sentence breaks apart when a project opens */
@@ -320,6 +326,7 @@ html:not(.flows) body.stage-open { overflow: hidden; }
 /* the tile layer: every tile starts as chunky pixels and resolves */
 .media-unit, .video { position: relative; }
 .is-unresolved { visibility: hidden; }
+.is-soft { transition: opacity 0.7s var(--ease); } .is-coming { opacity: 0; }
 .pixel-veil { position: absolute; max-width: none; pointer-events: none; transition: opacity 0.4s var(--ease); }
 .pixel-veil.is-done { opacity: 0; }
 
@@ -329,7 +336,7 @@ html:not(.flows) body.stage-open { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
 
-  .js .sentence li { animation: none !important; }
+  .arriving :is(.sentence .w, .home-contact, .hud, .corner-pill, .hero-plate) { animation: none !important; }
 
   .hero-dog--lola, .hero-dog--neal, .hero-dog-mouth, .hero-dog img, .hero-plate { animation: none !important; }
   html { animation: none !important; }
@@ -540,5 +547,7 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
 /* ---- pinched in on a phone: nothing keeps a layer of its own, so the page stays light enough to zoom (see is-close in script.js) ---- */
 html.is-close { animation-play-state: paused; }
 html.is-close .grain { display: none; }
-html.is-close body.stage-open .home { visibility: hidden; }
+/* an open project covers the home page, so everything on it rests once the project has faded in. Before, it kept playing out of sight and slowed the scroll */
+body.stage-open .home { visibility: hidden; transition: visibility 0s linear 0.8s; }
+html:has(body.stage-open) { animation-play-state: paused; }
 html.is-close .stage * { will-change: auto !important; }

@@ -35,7 +35,7 @@ function w95Bar(title, icon, closeOnly = false) {
 /* a film in a player, shown whole with its own black bars */
 function w95Player(item, { lazy = false } = {}) {
   const src = `${item.src}?background=1&autoplay=1&muted=1&loop=1&dnt=1`;
-  const frame = `<iframe src="${src}" title="${esc(item.title)}" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+  const frame = `<iframe data-src="${src}" title="${esc(item.title)}" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
   return `<div class="video w95-player ${lazy ? "" : "is-loaded"}" ${lazy ? `data-loop="${src}" data-title="${esc(item.title)}"` : ""}>
       <div class="w95-screen">${lazy ? "" : frame}</div>
       ${soundButton()}
@@ -131,7 +131,7 @@ function win95Markup(p, { vars, count, next }) {
         ${w95Window({ title: "Case study.avi", body: mediaVideoFile(get("xlong-final.mp4")) })}
         <div class="w95-floor">
           ${w95Loose("", w95Window({ title: "Gary’s ad.avi", body: w95Player(get("1132862636")) }), [0, 0, 70], [0, 0, 100])}
-          ${w95Loose("is-front", w95Pulse("wow", 899, 534), [63, -37, 38], [-3, -7, 62])}
+          ${w95Loose("is-stuck", w95Pulse("wow", 899, 534), [63, -37, 38], [-3, -7, 62])}
           ${w95Loose("", pic("seq-01", "Billboard 1.bmp", "2500 / 1628"), [28, 17, 72], [8, 3, 92])}
           ${w95Loose("is-front", pic("seq-02", "Billboard 2.bmp", "2500 / 1628"), [0, -11, 52], [0, -8, 84])}
           ${w95Loose("is-front", pic("seq-03", "Billboard 3.bmp", "2500 / 1666"), [43, -9, 57], [12, -8, 88])}
@@ -139,7 +139,7 @@ function win95Markup(p, { vars, count, next }) {
           ${w95Walk}
           ${w95Loose("w95-laptop", `<picture><source type="image/avif" sizes="(max-width: 860px) 125vw, 92vw" srcset="assets/crisp/xlong-seq-04-1500.avif 1500w, assets/crisp/xlong-seq-04-1920.avif 1920w" /><img src="${get("seq-04").src}" alt="The Sugar Liquidation Sale website on an old laptop" width="1920" height="1250" loading="lazy" draggable="false" /></picture>`, [1, -5, 98], [-18, -4, 136])}
           ${w95Loose("is-front", w95Window({ title: "Sugar pour.avi", body: w95Player(get("1195854720")) }), [13, -9, 87], [0, -13, 100])}
-          ${w95Loose("is-front", w95Pulse("unx", 1000, 573), [-1, -9, 38], [-2, -6, 66])}
+          ${w95Loose("is-stuck", w95Pulse("unx", 1000, 573), [-1, -9, 38], [-2, -6, 66])}
           ${w95Merch()}
           ${w95Sticks()}
           ${w95Loose("", pic("playing-cards", "Playing cards.bmp", "2400 / 1697"), [9, 4, 82], [0, 6, 100])}

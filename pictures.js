@@ -1,7 +1,7 @@
 /* Every big picture comes in a few sizes, and each screen fetches the one that suits it: small on a phone, full on a big sharp screen.
    name: [share of the screen's width on a phone, on a laptop, [[width, file], ...]] */
 const PICTURES = {
-  "abc/flick-2880-8.webp": [0.91, 0.915, [[1200,"abc/flick-1200-8.webp"],[1920,"abc/flick-1920-8.webp"],[2880,"abc/flick-2880-8.webp"]]],
+  "abc/flick-2880-9.webp": [0.91, 0.915, [[1200,"abc/flick-1200-9.webp"],[1920,"abc/flick-1920-9.webp"],[2880,"abc/flick-2880-9.webp"]]],
   "abc-kyl-board-badges.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-board-badges-940.webp"],[1460,"lite/abc-kyl-board-badges-1460.webp"],[1920,"lite/abc-kyl-board-badges-1920.webp"]]],
   "abc-kyl-plate-684am-v4.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-plate-684am-v4-940.webp"],[1460,"lite/abc-kyl-plate-684am-v4-1460.webp"],[2400,"lite/abc-kyl-plate-684am-v4-2400.webp"]]],
   "lite/abc-kyl-board-lockup-16-3840.webp": [1, 1, [[940,"lite/abc-kyl-board-lockup-16-940.webp"],[1460,"lite/abc-kyl-board-lockup-16-1460.webp"],[1920,"lite/abc-kyl-board-lockup-16-1920.webp"],[2880,"lite/abc-kyl-board-lockup-16-2880.webp"],[3840,"lite/abc-kyl-board-lockup-16-3840.webp"]]],
@@ -65,6 +65,8 @@ const PICTURES = {
    This test is true in exactly the browsers that can also play the moving ones: Safari 16.4, Chrome and Edge 121, Firefox 115, and anything since.
    CRISP: name: [new name, its widths]. CRISP_ONE: pictures that only need one size */
 const LIGHTER = typeof Array.fromAsync === "function";
+/* Safari, and every browser on an iPhone, opens the frames of a moving AVIF too slowly to keep up, so it stutters. There the glasses, the car drawing and the finger stay WebP, which opens at least five times faster */
+const SLOW_AVIF = "GestureEvent" in window ? /^(abc\/flick-|abc\/silverton-drawn|wwf\/mail-finger)/ : null;
 const CRISP = {
   "nougly/street-three-14.webp": ["nougly-street-three-14", 1040, 1300, 1480, 3000, 4000],
   "hard-rated-arrivals-v19.jpg": ["hard-rated-arrivals-v19", 1040, 1300, 1600, 3020],
@@ -124,7 +126,7 @@ const CRISP = {
   "vimeo-1059403358.jpg": ["vimeo-1059403358", 300, 580, 740],
   "vimeo-1059403329.jpg": ["vimeo-1059403329", 300, 580, 740],
   "bulla/margaret.webp": ["bulla-margaret", 200, 400, 500],
-  "abc/flick-2880-8.webp": ["abc-flick-8", 1200, 1920, 2880]
+  "abc/flick-2880-9.webp": ["abc-flick-9", 1200, 1920, 2880]
 };
 const CRISP_ONE = {
   "abc/print-batemansbay-6.webp": "abc-print-batemansbay-6-820.avif",
@@ -181,13 +183,13 @@ function lighten(html) {
   const out = html.replace(/<img ([^>]*?)src="assets\/([^"?]+)(?:\?[^"]*)?"/g, (all, before, name) => {
     const p = PICTURES[name];
     if (!p) return all;
-    const [slug, ...widths] = CRISP[name] || [], files = LIGHTER && slug ? widths.map((w) => [w, `crisp/${slug}-${w}.avif`]) : p[2];
+    const [slug, ...widths] = CRISP[name] || [], files = LIGHTER && slug && !SLOW_AVIF?.test(name) ? widths.map((w) => [w, `crisp/${slug}-${w}.avif`]) : p[2];
     const set = files.map(([w, f]) => `assets/${f} ${w}w`).join(", ");
     return `<img ${before}sizes="(max-width: 860px) ${Math.round(p[0] * 100)}vw, ${Math.round(p[1] * 100)}vw" srcset="${set}" src="assets/${files[files.length - 1][1]}"`;
   });
   if (!LIGHTER) return out;
   const badge = Math.max(210, Math.min(372, innerWidth * 0.21)) * devicePixelRatio > 650 ? 760 : 640; // the radio dial's badges, as big as this screen shows them (--big in campaigns.css)
-  return out.replace(/assets\/([\w\/.-]+\.webp)/g, (all, name) => { const dial = name.match(/^abc\/dial-(\d\d)-6\./); return dial ? `assets/crisp/abc-dial-6-${dial[1]}-${badge}.avif` : CRISP_ONE[name] ? `assets/crisp/${CRISP_ONE[name]}` : all; });
+  return out.replace(/assets\/([\w\/.-]+\.webp)/g, (all, name) => { const dial = name.match(/^abc\/dial-(\d\d)-6\./); return dial ? `assets/crisp/abc-dial-6-${dial[1]}-${badge}.avif` : CRISP_ONE[name] && !SLOW_AVIF?.test(name) ? `assets/crisp/${CRISP_ONE[name]}` : all; });
 }
 
 /* Pinch in on a picture and it fetches a sharper copy for that zoom, and only then. One picture at a time: it goes back to its usual size when you
