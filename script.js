@@ -40,10 +40,10 @@ const projects = [
     line: "We turned country pubs into the home of their town’s ABC emergency frequency, printed on the pint glasses locals already hold.",
     role: "Design / Illustration / Activation", result: "Locals know where to tune in when it counts.",
     image: "assets/abc-kyl-board-lockup.jpg", thumb: "assets/abc-kyl-board-badges.jpg",
-    awards: [], // when the case study is ready, add  film: { type: "video", ... }  here. It goes in under the first line
+    awards: [], // when the case study is ready, add  film: { type: "embed", src: "https://player.vimeo.com/video/...", title: "..." }  here. It goes in under the first line
     media: [
       { type: "image", title: "Pint glasses lined up on a bar, each with its own local radio badge", src: "assets/lite/abc-kyl-board-lockup-16-3840.webp" },
-      { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-2880-5.webp" },
+      { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-2880-6.webp" },
       { type: "imageGrid", third: true, items: [
         { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v4.jpg" },
         { title: "97.3 FM Wollongong", src: "assets/abc-kyl-plate-973fm-v4.jpg" },
@@ -232,18 +232,10 @@ const esc = (s = "") => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/
 
 /* ---------- render: media ---------- */
 function mediaImage(item, cls) {
-  const optional = item.optional === true;
-  return `<figure class="media-unit ${cls}"${optional ? ' style="display:none"' : ""}>
-      <div class="media-frame"><img src="${item.src}" alt="${esc(item.title || "")}" loading="${optional ? "eager" : "lazy"}" decoding="async"${optional ? ' onload="this.closest(\'figure\').style.removeProperty(\'display\')"' : ""} /></div>
+  return `<figure class="media-unit ${cls}">
+      <div class="media-frame"><img src="${item.src}" alt="${esc(item.title || "")}" loading="lazy" decoding="async" /></div>
     </figure>`;
 }
-/* a mockup on its own, no caption (Post-it) */
-function mediaScreen(item) {
-  return `<figure class="media-unit screen screen--${item.slot}">
-      <div class="media-frame"><img src="${item.src}" alt="${esc(item.title)}" loading="lazy" decoding="async" /></div>
-    </figure>`;
-}
-
 /* looping films: the whole picture is the sound button. One click turns the sound on, the next turns it off. The small speaker shows which */
 function soundButton(cls = "") {
   return `<button class="video-sound ${cls}" type="button" aria-label="Turn sound on" aria-pressed="false"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="is-off" d="m16 9.500 5 5m0-5-5 5"/><path class="is-on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/></svg></span></button>`;
@@ -278,76 +270,6 @@ function mediaVideoFile(item) {
       <span class="video-play"><span>▶</span></span>
     </div>`;
 }
-function mediaTrack(image, audio, i) {
-  return `<div class="track" data-track>
-      <div class="track-cover"><img src="${image.src}" alt="${esc(image.title || "")}" loading="lazy" /></div>
-      <div class="track-body">
-        <div class="track-head"><b>${esc(audio.title)}</b><span>${audio.duration || "Audio"}</span></div>
-        <div class="track-controls">
-          <button class="track-play" type="button" aria-label="Play ${esc(audio.title)}">▶</button>
-          <div class="track-progress" data-track-bar><i></i></div>
-          <span class="track-time">0:00</span>
-        </div>
-        ${audio.lyrics?.length ? `<button class="track-lyrics-toggle" type="button">Lyrics +</button>
-        <ol class="track-lyrics">${audio.lyrics.map((l) => `<li>${esc(l)}</li>`).join("")}</ol>` : ""}
-        <audio src="${audio.src}" preload="none"></audio>
-      </div>
-    </div>`;
-}
-
-function renderMedia(project, skin = {}) {
-  const m = project.media;
-  const out = [];
-  let i = 0;
-  while (i < m.length) {
-    const item = m[i];
-
-    // group image + audio -> track deck (Black Heart)
-    if (item.type === "image" && m[i + 1]?.type === "audio") {
-      const tracks = [];
-      while (m[i]?.type === "image" && m[i + 1]?.type === "audio") {
-        tracks.push(mediaTrack(m[i], m[i + 1], i));
-        i += 2;
-      }
-      out.push(`<div class="tracks">${tracks.join("")}</div>`);
-      continue;
-    }
-
-    // group consecutive portrait embeds -> reel
-    if (item.type === "embed" && item.orientation === "portrait") {
-      const reel = [];
-      while (m[i]?.type === "embed" && m[i]?.orientation === "portrait") {
-        reel.push(mediaEmbed(m[i]));
-        i += 1;
-      }
-      out.push(`<div class="reel">${reel.join("")}</div>`);
-      continue;
-    }
-
-    if (item.type === "embed") { out.push(mediaEmbed(item)); i += 1; continue; }
-
-    if (item.type === "video") { out.push(mediaVideoFile(item)); i += 1; continue; }
-
-    if (item.type === "screens") { out.push(item.items.map(mediaScreen).join("")); i += 1; continue; }
-
-    if (item.type === "imageGrid") {
-      out.push(item.items.map((g) => mediaImage(g, "media-unit--half" + (item.third ? " media-unit--third" : ""))).join(""));
-      i += 1; continue;
-    }
-
-    if (item.type === "image") {
-      out.push(mediaImage(item, item.portrait ? "media-unit--portrait" : "")); // portrait posters render centred + capped, not full-bleed
-      i += 1; continue;
-    }
-    i += 1;
-  }
-  // a big stat (or a line) set between the tiles
-  if (skin.pull) {
-    const at = Math.min(skin.pullAt ?? 1, out.length);
-    out.splice(at, 0, `<div class="case-pull ${skin.pullKind === "quote" ? "case-pull--quote" : ""}" data-reveal><b>${esc(skin.pull).replace("×", '<span class="x">×</span>')}</b>${skin.pullLabel ? `<span>${esc(skin.pullLabel)}</span>` : ""}</div>`);
-  }
-  return out.join("");
-}
 
 /* ---------- render: awards (opens in the stage, like a project) ---------- */
 /* one flat block of colour per metal. The total leads, then who gave it and what for */
@@ -372,22 +294,8 @@ function awardMetals() {
    INTERACTIONS
    ============================================================= */
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const zoomedIn = () => (window.visualViewport?.scale || 1) > 1.01; // pinched in for a closer look
 
-function initReveal(root = document) {
-  const targets = root.querySelectorAll("[data-reveal]");
-  if (!("IntersectionObserver" in window)) {
-    targets.forEach((t) => t.classList.add("is-in"));
-    return;
-  }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-    });
-  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
-  targets.forEach((t) => io.observe(t));
-  return () => io.disconnect();
-}
 
 function initFaviconCycle() {
   const link = document.querySelector('link[rel="icon"]');
@@ -426,7 +334,7 @@ function tiktokPlayer(iframe) {
   const hear = (e) => {
     if (e.source !== iframe.contentWindow || e.origin !== "https://www.tiktok.com" || !e.data?.["x-tiktok-player"]) return;
     const { type, value } = e.data;
-    if (type === "onPlayerReady" && !isReady) { isReady = true; up(); if (muted) say("mute"); }
+    if (!isReady) { isReady = true; up(); if (muted) say("mute"); } // any message means it is there: its "ready" can go by before we are listening
     if (type === "onMute" && value === false && muted) say("mute"); // never starts talking by itself
     if (type === "onCurrentTime") tick?.({ seconds: value.currentTime });
   };
@@ -507,7 +415,10 @@ function initVideos(root = document) {
   const reveal = (box) => {
     settle(box);
     box.classList.add("is-loaded");
-    box.querySelector("iframe, video")?.removeAttribute("inert");
+    const film = box.querySelector("iframe, video"), held = document.activeElement === box;
+    film?.removeAttribute("inert");
+    ["role", "tabindex", "aria-label"].forEach((a) => box.removeAttribute(a)); // it is the film now, no longer a play button
+    if (held) film?.focus({ preventScroll: true });
   };
   const onPlayRequest = (box, open) => {
     const go = () => { if (!box.classList.contains("is-loaded") && !box.classList.contains("is-starting")) open(); };
@@ -636,7 +547,7 @@ function initVideos(root = document) {
     }
     sdk.addEventListener("load", startSdk, { once: true });
     // no Vimeo helper (blocked, offline): lift the stills so the loops can still be seen
-    sdk.addEventListener("error", () => boxes.forEach((box) => box.classList.add("is-playing")), { once: true });
+    sdk.addEventListener("error", () => { boxes.forEach((box) => box.classList.add("is-playing")); sdk.remove(); }, { once: true }); // and the next project tries again
   }
   return () => {
     active = false;
@@ -662,8 +573,8 @@ function initAudio(root = document) {
     const bar = track.querySelector("[data-track-bar]");
     const fill = track.querySelector("[data-track-bar] i");
     const time = track.querySelector(".track-time");
-    const lyricsBtn = track.querySelector(".track-lyrics-toggle");
     if (!audio || !btn) return;
+    const song = (btn.getAttribute("aria-label") || "").replace(/^Play ?/, "");
 
     btn.addEventListener("click", () => {
       if (audio.paused) {
@@ -675,15 +586,19 @@ function initAudio(root = document) {
       const r = bar.getBoundingClientRect();
       if (audio.duration) audio.currentTime = ((ev.clientX - r.left) / r.width) * audio.duration;
     });
-    lyricsBtn?.addEventListener("click", () => {
-      const open = track.classList.toggle("show-lyrics");
-      lyricsBtn.textContent = open ? "Lyrics −" : "Lyrics +";
+    bar?.addEventListener("keydown", (ev) => {
+      const by = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[ev.key];
+      if (!by || !audio.duration || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      ev.preventDefault();
+      audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + by));
     });
-    audio.addEventListener("play", () => { track.classList.add("is-playing"); btn.textContent = "❚❚"; btn.setAttribute("aria-label", "Pause"); });
-    audio.addEventListener("pause", () => { track.classList.remove("is-playing"); btn.textContent = "▶"; btn.setAttribute("aria-label", "Play"); });
+    audio.addEventListener("play", () => { track.classList.add("is-playing"); btn.textContent = "❚❚"; btn.setAttribute("aria-label", `Pause ${song}`.trim()); });
+    audio.addEventListener("pause", () => { track.classList.remove("is-playing"); btn.textContent = "▶"; btn.setAttribute("aria-label", `Play ${song}`.trim()); });
     audio.addEventListener("ended", () => { if (fill) fill.style.width = "0%"; });
     audio.addEventListener("timeupdate", () => {
-      if (audio.duration && fill) fill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+      const at = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+      if (fill) fill.style.width = `${at}%`;
+      bar?.setAttribute("aria-valuenow", Math.round(at));
       if (time) time.textContent = fmtTime(audio.currentTime);
     });
   });
@@ -692,19 +607,18 @@ function initAudio(root = document) {
 
 /* =============================================================
    SKINS — each project opens in its own look and feel.
-   bg / fg / accent: colours. layout: tile arrangement (see styles.css).
-   wght / wdth / tcase: how the Bricolage headline is set. nameSize: headline size in container-width units.
+   bg / fg / accent: colours. backing: the colour past the top and bottom edge. layout: which page builder makes it (see caseMarkup).
    ============================================================= */
 const skins = {
-  "abc-know-your-local": { bg: "#fff9e9", backing: ["#060d09", "#fff9e9"], fg: "#6b4226", accent: "#c8102e", layout: "dial", wght: 800, wdth: 100, tcase: "none", nameSize: "11cqw" },
-  "hard-rated":   { bg: "#ffce00", fg: "#111111", accent: "#111111", backing: "#ffce00", layout: "chase",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "9.4cqw", pull: "No.1", pullAt: 1, pullLabel: "selling RTD, three weeks after launch." },
-  "wwf":          { bg: "#e4ded4", fg: "#231f20", accent: "#1f6072", backing: ["#e4ded4", "#ddbd86"], layout: "ocean",     wght: 800, wdth: 100, tcase: "uppercase", nameSize: "10.5cqw" },
-  "x-long-white": { bg: "#ffffff", fg: "#8e3cc7", accent: "#5a1f86", layout: "win95",      wght: 800, wdth: 75,  tcase: "uppercase", nameSize: "9.4cqw", backing: "#3f7fd0" }, // its own Windows 95 desktop: win95.js + win95.css
-  "realestate":   { bg: "#ffffff", fg: "#1469c9", accent: "#0a1c86", layout: "sixth",      wght: 700, wdth: 100, tcase: "none", nameSize: "9cqw" },
-  "black-heart":  { bg: "#e9d8b4", fg: "#1c1412", accent: "#1c1412", backing: "#e9d8b4", layout: "stamps",    wght: 400, wdth: 100, tcase: "none",      nameSize: "12.5cqw" },
-  "no-ugly":      { bg: "#ffffff", fg: "#17120f", accent: "#e2333f", layout: "dishes",     wght: 800, wdth: 75,  tcase: "none",      nameSize: "11.5cqw" },
-  "post-it":      { bg: "#ffffff", fg: "#168079", accent: "#168079", layout: "notes",      wght: 700, wdth: 100, tcase: "none",      nameSize: "9.6cqw" },
-  "bulla":        { bg: "#f4f2ee", fg: "#004a7f", accent: "#1597bf", backing: "#f4f2ee", layout: "profile",    wght: 700, wdth: 100, tcase: "none",      nameSize: "9.2cqw" }
+  "abc-know-your-local": { bg: "#fff9e9", backing: ["#060d09", "#fff9e9"], fg: "#6b4226", accent: "#c8102e", layout: "dial" },
+  "hard-rated":   { bg: "#ffce00", fg: "#111111", accent: "#111111", backing: "#ffce00", layout: "chase" },
+  "wwf":          { bg: "#e4ded4", fg: "#231f20", accent: "#1f6072", backing: ["#e4ded4", "#ddbd86"], layout: "ocean" },
+  "x-long-white": { bg: "#ffffff", fg: "#8e3cc7", accent: "#5a1f86", layout: "win95", backing: "#3f7fd0" }, // its own Windows 95 desktop: win95.js + win95.css
+  "realestate":   { bg: "#ffffff", fg: "#1469c9", accent: "#0a1c86", layout: "sixth" },
+  "black-heart":  { bg: "#e9d8b4", fg: "#1c1412", accent: "#1c1412", backing: "#e9d8b4", layout: "stamps" },
+  "no-ugly":      { bg: "#ffffff", fg: "#17120f", accent: "#e2333f", layout: "dishes" },
+  "post-it":      { bg: "#ffffff", fg: "#168079", accent: "#168079", layout: "notes" },
+  "bulla":        { bg: "#f4f2ee", fg: "#004a7f", accent: "#1597bf", backing: "#f4f2ee", layout: "profile" }
 };
 
 /* original order, as written in the projects list above */
@@ -746,17 +660,9 @@ function resolveCanvas(canvas, img, delay, onDone, opening) {
   };
   tick();
 }
-const imgCache = new Map();
-function loadImg(src) {
-  if (!imgCache.has(src)) {
-    imgCache.set(src, new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }));
-  }
-  return imgCache.get(src);
-}
-
 /* every photo, mockup, artwork and film cover in a project resolves from pixels as it scrolls into view, the same way on every page.
    Left out on purpose: things with their own entrance or movement (the sea, the radio dial, stickers, lettering) */
-const PIXELATED = ".media-unit img, .video-poster, .video-cover, .track-cover img, img.ky-bleed, img.ky-wide, .ky-plates img, .ky-drawn img, .ky-loose img, .hr-photo img, .ng img, img.oc-pic, .oc-big img, .re-ads img, .note--art img, .bh-sketch, .bl-face, .w95-laptop img, .w95-item img";
+const PIXELATED = ".media-unit img, .video-poster, .video-cover, img.ky-bleed, img.ky-wide, .ky-plates img, .ky-drawn img, .ky-loose img, .hr-photo img, .ng img, img.oc-pic, .oc-big img, .re-ads img, .note--art img, .bh-sketch, .bl-face, .w95-laptop img, .w95-item img";
 let startPixels = null; // set while a loading page covers the project: the first pictures wait for it to lift
 function initPixelTiles(root) {
   if (reduceMotion || !("IntersectionObserver" in window)) return;
@@ -772,7 +678,7 @@ function initPixelTiles(root) {
     if (!isIntersecting) return;
     near.unobserve(t);
     if (t.complete && t.naturalWidth) hang(t); else t.addEventListener("load", () => hang(t), { once: true });
-  }), { root: stage, rootMargin: "50% 0px" });
+  }), { root: flowing() ? null : stage, rootMargin: "50% 0px" }); // on phones the stage is as tall as the page, so the screen is measured instead
   targets.forEach((t) => t.classList.add("is-unresolved")); // hidden until its turn, so it never shows sharp first
   const start = () => { startPixels = null; targets.forEach((t) => { if (!t.closest(".note")) io.observe(t); }); }; // Post-it's notes lie on top of each other, so each starts as its note is turned to (postit.js)
   targets.forEach((t) => { if (t.dataset.opening) near.observe(t); });
@@ -828,7 +734,7 @@ const CONTACT = [
 ];
 /* a name as words (and a break after the first dot); the closing "&" lives inside the last piece so it can never wrap onto its own line */
 function nameHtml(name, tail) {
-  const words = name.split(" ").map((w) => w.split(/(?<=^[^.]+\.)(?=\w)/));
+  const words = name.split(" ").map((w) => w.match(/^([^.]+\.)(\w.*)$/)?.slice(1) || [w]); // no lookbehind: iPhones before iOS 16.4 can't read it, and the whole script stops
   return words.map((parts, wi) => {
     const html = parts.map((s, pi) => {
       const last = wi === words.length - 1 && pi === parts.length - 1;
@@ -843,13 +749,10 @@ function renderSentence() {
   const n = order.length;
   const scatter = () => `--dx:${rnd(-110, 110)}px;--dy:${rnd(-80, 80)}px;--r:${rnd(-9, 9)}deg`;
   const ampSpan = (cls) => `<span class="amp ${cls}" aria-hidden="true">&amp;</span>`;
-  // size follows the position in the list: 1 at the top, down to 0.34 at the bottom
   const parts = order.map((p, i) => {
-    const SAME_SIZE = true; // set false to step the names down the list again
-          const scale = SAME_SIZE ? 1 : 1 - (i * 0.66) / Math.max(1, n - 1);
     const first = i === 0, last = i === n - 1;
     const name = p.short || p.client; // short name on the home sentence, full name on the project page
-    return `<li data-first="${esc(name[0])}" data-last="${esc(name.slice(-1))}" style="--i:${i};--scale:${scale.toFixed(3)};--chars:${name.length};--tone:${tones[p.id]};${scatter()}">${first ? "" : ampSpan("amp--lead")}<a class="word" href="#${p.id}" data-id="${p.id}" aria-label="${esc(p.client)} — ${esc(p.title)}">${nameHtml(name, last ? "" : ampSpan("amp--trail"))}</a><wbr></li>`;
+    return `<li data-first="${esc(name[0])}" data-last="${esc(name.slice(-1))}" style="--i:${i};--scale:1;--tone:${tones[p.id]};${scatter()}">${first ? "" : ampSpan("amp--lead")}<a class="word" href="#${p.id}" data-id="${p.id}" aria-label="${esc(p.client)} — ${esc(p.title)}">${nameHtml(name, last ? "" : ampSpan("amp--trail"))}</a><wbr></li>`;
   });
   ol.innerHTML = parts.join("");
   // the contact block sits on its own, pinned bottom left, smaller than the names
@@ -870,7 +773,7 @@ function fitAmps() {
     const m = ctx.measureText(ch);
     return { l: -m.actualBoundingBoxLeft / 200, r: (m.width - m.actualBoundingBoxRight) / 200 };
   };
-  const lis = [...ol.querySelectorAll("li:not(.sentence-break):not(.sentence-contact)")];
+  const lis = [...ol.querySelectorAll("li")];
   lis.forEach((li, i) => {
     const word = li.querySelector(".word"), amp = li.querySelector(".amp--trail");
     if (!word || !amp) return;
@@ -885,12 +788,12 @@ function fitAmps() {
   });
 }
 
-/* make the sentence fill the page: find the biggest base size that still fits the space between the top bar and the bottom band */
 /* keep a short last word on the same line as the word before it, so a headline never ends on a lone word */
 function noWidow(t) {
   return esc(t).replace(/ (\S{1,6})$/, "&nbsp;$1");
 }
 
+/* make the sentence fill the page: find the biggest base size that still fits the space between the top bar and the bottom band */
 function fitSentence(returning = false) {
   const ol = document.querySelector("[data-sentence]");
   const homeEl = document.querySelector("[data-home]");
@@ -910,7 +813,7 @@ function fitSentence(returning = false) {
   const fits = () => {
     const box = ol.getBoundingClientRect();
     // measure the text itself (block elements report a full-width box)
-    const parts = [...ol.querySelectorAll(".w, .mail .word, .sent-in, .word--plain")].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); });
+    const parts = [...ol.querySelectorAll(".w")].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); });
     if (box.height > target) return false;
     if (parts.some((r) => r.right > box.right + 1)) return false;
     return !obstacles.some((o) => parts.some((r) => r.right > o.left - 8 && r.left < o.right + 8 && r.bottom > o.top - 2 && r.top < o.bottom + 2));
@@ -936,7 +839,7 @@ function fitLeading() {
   const ol = document.querySelector("[data-sentence]");
   if (!ol) return;
   const gap = Math.max(7, Math.min(22, ol.clientWidth * 0.0115)); // roomy enough that the ampersands never touch the line below
-  ol.querySelectorAll("li:not(.sentence-break):not(.sentence-contact)").forEach((li) => {
+  ol.querySelectorAll("li").forEach((li) => {
     const fs = parseFloat(getComputedStyle(li).fontSize);
     li.style.lineHeight = (0.66 + gap / fs).toFixed(3);
   });
@@ -957,32 +860,10 @@ function caseMarkup(p) {
   const i = projects.indexOf(p);
   const pos = order.indexOf(p);
   const next = order[(pos + 1) % order.length];
-  const vars = `--bg:${s.bg};--fg:${s.fg};--accent:${s.accent};--t-wght:${s.wght};--t-wdth:${s.wdth}%;--t-case:${s.tcase};${s.tfont ? `--t-font:'${s.tfont}',cursive;` : ""}${s.tls ? `--t-ls:${s.tls};` : ""}--name-size:${s.nameSize};--tone:${tones[p.id]}`;
+  const vars = `--bg:${s.bg};--fg:${s.fg};--accent:${s.accent};--tone:${tones[p.id]}`;
   if (s.layout === "chase") return hardRatedMarkup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next }); // the helicopter chase: hardrated.js
-  const own = { profile: bullaMarkup, stamps: blackHeartMarkup, ocean: wwfMarkup, dishes: noUglyMarkup, sixth: realestateMarkup, dial: abcMarkup }[s.layout]; // campaigns.js
-  if (own) return own(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next });
-  if (s.layout === "win95") return win95Markup(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next });
-  return `
-    <section class="case panel stage-panel" data-project="${p.id}" data-layout="${s.layout}" style="${vars}">
-      <div class="case-head">
-        ${caseBar(`(${pad2(i + 1)} / ${TOTAL})`)}
-        <h2 class="case-name${s.tcase === "none" ? " case-name--mixed" : ""}" data-reveal>${p.titleLines ? p.titleLines.map(esc).join(" <br>") : noWidow(p.title)}</h2>
-        <p class="case-sub" data-reveal data-delay="1">${esc(p.client)}</p>
-        <div class="case-info">
-          <p class="case-line" data-reveal>${esc(p.line)}</p>
-          <dl class="case-specs" data-reveal data-delay="1">
-            <div class="case-spec"><dt>Discipline</dt><dd>${esc(p.role)}</dd></div>
-            <div class="case-spec"><dt>Result</dt><dd>${esc(p.result)}</dd></div>
-          </dl>
-        </div>
-        ${p.awards?.length ? `<div class="case-awards" data-reveal data-delay="2">${p.awards.map((a) => `<span class="tag">${esc(a)}</span>`).join("")}</div>` : ""}
-      </div>
-      <div class="case-media">${renderMedia(p, s)}</div>
-      <div class="case-next">
-        <button type="button" data-close aria-label="Back to the home page">Back<span class="next-amp">&amp;</span>Home</button>
-        <a href="#${next.id}" data-go="${next.id}" aria-label="Next: ${esc(next.client)}">${esc(next.short || next.client)} →</a>
-      </div>
-    </section>`;
+  const own = { profile: bullaMarkup, stamps: blackHeartMarkup, ocean: wwfMarkup, dishes: noUglyMarkup, sixth: realestateMarkup, dial: abcMarkup, win95: win95Markup }[s.layout]; // campaigns.js, win95.js
+  return own(p, { vars, count: `(${pad2(i + 1)} / ${TOTAL})`, next });
 }
 
 function awardsMarkup() {
@@ -1005,7 +886,6 @@ const stage = document.querySelector("[data-stage]");
 const stageBack = document.createElement("div");
 stageBack.className = "stage-back";
 stage?.before(stageBack);
-const hudLabel = document.querySelector("[data-hud-label]");
 let openId = null;
 let openToken = 0;
 let homeReturning = false;
@@ -1054,8 +934,6 @@ const pictureReady = (el) => (el.offsetHeight, Promise.race([Promise.all([docume
 const firstPictures = () => Promise.race([Promise.all([...stage.querySelectorAll("img")].filter((i) => { const b = i.getBoundingClientRect(); return b.width && b.top < innerHeight && b.bottom > 0; }).map((i) => i.decode().catch(() => {}))), pauseFor(4000)]);
 function dropLoading() { loading.classList.add("is-clear"); loading.classList.remove("is-up", "is-instant"); }
 
-const setHud = (text) => { if (hudLabel) hudLabel.textContent = text; };
-
 function openProject(id) {
   const extra = { awards: "Shiny Nonsense" };
   const p = extra[id] ? { id, client: extra[id] } : projects.find((x) => x.id === id);
@@ -1064,6 +942,7 @@ function openProject(id) {
   if (!wasOpen && !homeTrigger) homeTrigger = document.activeElement;
   openId = id;
   homeReturning = false;
+  if (openId) stage.querySelectorAll("audio, video").forEach((m) => m.pause()); // nothing plays on under the loading page
   const token = ++openToken;
   const current = () => token === openToken && openId === id;
   let above, below;
@@ -1095,13 +974,12 @@ function openProject(id) {
     stage.setAttribute("aria-hidden", "false");
     document.body.classList.add("stage-open");
     // same for the page behind it, once the fade has finished (the home page needs it black until then)
-    setTimeout(() => { if (token === openToken && openId === id) { stageCleanup.push(holdEdges(above, below)); document.documentElement.classList.remove("straight-in"); } }, 600);
+    setTimeout(() => { if (token === openToken && openId === id) { holdEdges(above, below); document.documentElement.classList.remove("straight-in"); } }, 600);
     // no page scrolls sideways, so a sideways swipe never drags the page off its background
-    const level = (e) => { if (!e.target.closest?.("[data-sideways]") && !e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); };
+    const level = (e) => { if (!zoomedIn() && !e.target.closest?.("[data-sideways]") && !e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); };
     stage.addEventListener("wheel", level, { passive: false });
-    stageCleanup = [() => stage.removeEventListener("wheel", level), initVideos(stage), initReveal(stage), initPixelTiles(stage), initWin95(stage), initHardRated(stage), initCampaigns(stage)];
+    stageCleanup = [() => stage.removeEventListener("wheel", level), initVideos(stage), initPixelTiles(stage), initWin95(stage), initHardRated(stage), initCampaigns(stage)];
     initAudio(stage);
-    setHud(p.client);
     stage.focus({ preventScroll: true });
     setHomeInert(true);
   };
@@ -1144,7 +1022,6 @@ function holdEdges(above, below) {
   document.body.style.backgroundColor = above;
   stageBack.style.setProperty("--below", below);
   if (barColour) barColour.content = above;
-  return () => { if (barColour) barColour.content = homeBar; };
 }
 function closeProject() {
   if (!openId) return;
@@ -1162,6 +1039,7 @@ function closeProject() {
   setTimeout(() => { if (token === openToken) document.body.classList.remove("stage-closing"); }, reduceMotion ? 0 : 420);
   document.body.classList.remove("stage-open", "is-awards");
   document.body.style.removeProperty("background-color");
+  if (barColour) barColour.content = homeBar;
   setHomeInert(false);
   if (stage.contains(document.activeElement)) {
     const trigger = homeTrigger?.isConnected && homeTrigger !== document.body ? homeTrigger : document.querySelector(".corner-pill");
@@ -1174,7 +1052,6 @@ function closeProject() {
   fitSentence(true); // right size before the names show, in case the window or font changed while a project was open
   home?.classList.remove("is-opening");
   home?.querySelectorAll(".word.is-chosen").forEach((w) => w.classList.remove("is-chosen"));
-  setHud("Selected work");
   setTimeout(() => { if (token === openToken && !openId) stage.innerHTML = ""; }, 560);
   // The fitter reads transformed text bounds. Keep the previous size until the
   // 700ms scatter transition has finished, even if Safari emits resize events.
@@ -1192,7 +1069,6 @@ function closeProject() {
    Everything that reads or moves the stage's scroll carries on as before; it is passed to the page here */
 const touchy = matchMedia("(hover: none) and (pointer: coarse)"), rootEl = document.documentElement;
 const flowing = () => rootEl.classList.contains("flows");
-if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 if (stage) {
   const own = (k) => Object.getOwnPropertyDescriptor(Element.prototype, k), pass = (k, get, set) => Object.defineProperty(stage, k, { configurable: true, get() { return flowing() ? get() : own(k).get.call(stage); }, set(v) { if (flowing()) set?.(v); else own(k).set?.call(stage, v); } });
   pass("scrollTop", () => window.scrollY, (v) => window.scrollTo({ top: v, behavior: "instant" }));
@@ -1218,12 +1094,13 @@ function sync() {
   else closeProject();
 }
 function go(hash) {
-  history.pushState(null, "", hash || location.pathname + location.search);
+  if (hash !== location.hash) history.pushState(null, "", hash || location.pathname + location.search); // a double click adds one step, not two
   sync();
 }
 
 function initOpenClose() {
   document.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // "open in a new tab" is left to the browser
     const t = e.target.closest("a.word[data-id], [data-go]");
     if (t) { e.preventDefault(); if (!openId) homeTrigger = t; go("#" + (t.dataset.id || t.dataset.go)); return; }
     if (e.target.closest("[data-close]")) { e.preventDefault(); go(""); }
@@ -1238,7 +1115,7 @@ function initToTop() {
     if (openId) { go(""); return; }
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   };
-  document.querySelectorAll("[data-to-top], .hud-mark").forEach((el) => el.addEventListener("click", toTop));
+  document.querySelectorAll(".hud-mark").forEach((el) => el.addEventListener("click", toTop));
 }
 
 /* ---------- Lola & Neal: synthesized barks (Web Audio, no sound file) ---------- */
@@ -1291,7 +1168,8 @@ function barkPulse(ctx, start, p, phrase = {}) {
   output.connect(ctx.destination);
   oscA.start(start); oscA.stop(end + 0.03); oscB.start(start); oscB.stop(end + 0.03); noise.start(start); noise.stop(end + 0.03);
 }
-function playDogBark(kind) {
+function playDogBark(kind, tapped = false) {
+  if (!tapped && navigator.userActivation && !navigator.userActivation.hasBeenActive) return; // no sound is allowed before a click, and a bark must not wait and go off with it
   const now = performance.now();
   if (now - (dogBarkCooldowns.get(kind) || 0) < 850) return;
   dogBarkCooldowns.set(kind, now);
@@ -1312,33 +1190,34 @@ function wireDogBarks() {
     .map(([sel, kind]) => { const dog = document.querySelector(sel); return dog ? { dog, kind } : null; })
     .filter(Boolean);
   if (!dogs.length) return;
-  // Browsers keep the AudioContext suspended until a real user gesture — hovering/moving doesn't count,
-  // so the bark stays silent until the page is clicked. Unlock it on the first interaction anywhere.
+  // browsers allow sound only after a click, a tap or a key, so the first one anywhere unlocks it
   const unlockAudio = () => { const ctx = getDogAudioContext(); if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {}); };
-  ["pointerdown", "touchstart", "keydown"].forEach((ev) => window.addEventListener(ev, unlockAudio, { passive: true }));
-  // when the index overlay is open it covers the hero — but the dogs still occupy
-  // their layout spot underneath, so a pointermove would otherwise bark "through" it.
-  const navOpen = () => document.body.classList.contains("stage-open");
-  const setHover = (dog, kind, hovered) => {
-    if (navOpen()) hovered = false;
+  ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach((ev) => window.addEventListener(ev, unlockAudio, { passive: true }));
+  // an open project covers the dogs, but they are still there underneath
+  const covered = () => document.body.classList.contains("stage-open");
+  const setHover = (dog, kind, hovered, tapped) => {
+    if (covered()) hovered = false;
     const was = dog.classList.contains("is-dog-hovered");
     dog.classList.toggle("is-dog-hovered", hovered);
-    if (hovered && !was) playDogBark(kind);
+    if (hovered && !was) playDogBark(kind, tapped);
   };
   const checkDogs = (e) => {
     dogs.forEach(({ dog, kind }) => {
       const r = dog.getBoundingClientRect();
       const pad = 18;
       const hovered = e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad;
-      setHover(dog, kind, hovered);
+      setHover(dog, kind, hovered, e.type === "pointerup");
     });
   };
-  document.addEventListener("pointermove", checkDogs, { passive: true });
-  document.addEventListener("pointerdown", checkDogs, { passive: true });
+  const mouse = (e) => { if (e.pointerType !== "touch") checkDogs(e); };
+  document.addEventListener("pointermove", mouse, { passive: true });
+  document.addEventListener("pointerdown", mouse, { passive: true });
+  // a finger: one tap, one bark, then the mouth closes again
+  document.addEventListener("pointerup", (e) => { if (e.pointerType !== "touch") return; checkDogs(e); setTimeout(() => dogs.forEach(({ dog, kind }) => setHover(dog, kind, false)), 600); }, { passive: true });
   dogs.forEach(({ dog, kind }) => {
     dog.addEventListener("focusin", () => setHover(dog, kind, true));
     dog.addEventListener("focusout", () => setHover(dog, kind, false));
-    dog.addEventListener("click", () => { if (!navOpen()) playDogBark(kind); });
+    dog.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playDogBark(kind, true); } });
   });
 }
 
@@ -1378,7 +1257,6 @@ if (!document.fonts || ![...document.fonts].some((f) => f.family.replace(/["']/g
   brandFontReady().then(() => { fitSentence(); document.documentElement.classList.remove("fonts-pending"); });
 } else document.documentElement.classList.remove("fonts-pending");
 
-initReveal();
 initOpenClose();
 initToTop();
 initFaviconCycle();

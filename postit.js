@@ -15,7 +15,7 @@ function postitPage(p) {
   const line = (t) => t ? `<svg viewBox="0 0 ${t.w} ${t.h}" aria-hidden="true"><text x="${t.x}" y="${t.y + t.size * 0.35}" font-size="${t.size}">A little space to think</text></svg>` : "";
   const notes = [
     ...(reduceMotion ? [note("yellow", "line", `<h2>A little space to think</h2>`)] : []), // otherwise it is the loading page (loadingArt in script.js), which fades to the write-up
-    note("teal", "story", `<p class="note-big">${esc(p.line)}</p>
+    note("teal", "story", `${reduceMotion ? "" : `<h2 class="sr-only">${esc(p.title)}</h2>`}<p class="note-big">${esc(p.line)}</p>
       <dl><div><dt>Client</dt><dd>${esc(p.client)}</dd></div><div><dt>Discipline</dt><dd>${esc(p.role)}</dd></div><div><dt>Results</dt>${p.results.map((a) => `<dd>${esc(a)}</dd>`).join("")}</div>
         <div><dt>Awards</dt>${p.awards.map((a) => `<dd>${esc(a)}</dd>`).join("")}</div></dl>`),
     note("orange", "film", `<div class="note-film">${mediaVideoFile(film)}</div>`),
@@ -67,10 +67,13 @@ function startPad(page, stage) {
       notes.forEach((n, j) => {
         n.style.clipPath = j < i ? "polygon(0 0)" : "none"; // already peeled, or still waiting underneath
         n.classList.toggle("is-under", j > i + 1);
-        if (j !== i) n.querySelector("video")?.pause();
+        if (j === i) return;
+        n.querySelector("video")?.pause();
+        if (n.contains(document.activeElement)) stage.focus({ preventScroll: true }); // keys turn the notes again, instead of playing a film that is out of sight
       });
       flap.style.background = `color-mix(in srgb, ${notes[i].dataset.colour} 72%, #fff)`;
       flap.style.zIndex = notes[i].style.zIndex;
+      if (i === last && document.activeElement === corner) stage.focus({ preventScroll: true }); // it is about to go
       corner.hidden = i === last;
     }
     const sheet = notes[Math.min(last, f > 0.8 ? i + 1 : i)].dataset.colour;
@@ -117,7 +120,7 @@ function startPad(page, stage) {
   // The next note needs a short stop, or a fresh push: the scroll dies down, then clearly builds again
   let done = 1, seen = 0, sum = 0, spent = 0, peak = 0, low = 0, rise = 0; // done: how far a turn has got. spent: the way of a scroll that has had its turn
   const onWheel = (e) => {
-    if (still.matches || e.ctrlKey) return;
+    if (still.matches || e.ctrlKey || zoomedIn()) return;
     e.preventDefault();
     const d = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : 0) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? step : 1);
     if (!d) return;
@@ -141,7 +144,7 @@ function startPad(page, stage) {
   // touch: the fold follows the finger, and a flick or a fair pull turns the note
   let finger = null;
   const onDown = (e) => {
-    if (still.matches || e.touches.length > 1) { if (finger?.on) glide(finger.home); finger = null; return; }
+    if (still.matches || e.touches.length > 1 || zoomedIn()) { if (finger?.on) glide(finger.home); finger = null; return; }
     const p = e.touches[0];
     finger = { x: p.clientX, y: p.clientY, home: moving ? target : Math.round(place()), on: false, trail: [[e.timeStamp, p.clientY]] };
   };
@@ -172,7 +175,7 @@ function startPad(page, stage) {
     draw();
     if (still.matches || moving || finger) return;
     clearTimeout(timer);
-    timer = setTimeout(() => { if (page.isConnected && !moving && !finger && Math.abs(place() - Math.round(place())) > 0.002) glide(Math.round(place())); }, 250);
+    timer = setTimeout(() => { if (page.isConnected && !zoomedIn() && !moving && !finger && Math.abs(place() - Math.round(place())) > 0.002) glide(Math.round(place())); }, 250);
   };
   const onKey = (e) => {
     if (loading.matches(".is-up") || still.matches || e.altKey || e.ctrlKey || e.metaKey || /^(VIDEO|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
@@ -190,6 +193,10 @@ function startPad(page, stage) {
   corner.addEventListener("click", () => turn(1));
   corner.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") lift(1.35); });
   corner.addEventListener("pointerleave", () => lift(1));
+
+  // pinched in, a finger moves around the picture and the notes hold still. Zoomed back out, they turn again
+  const onZoom = () => { pad.classList.toggle("is-zoomed", zoomedIn()); if (!zoomedIn()) onScroll(); };
+  window.visualViewport?.addEventListener("resize", onZoom);
 
   const measure = () => {
     if (!page.isConnected || !pad.offsetWidth || stage.matches(".is-pinned")) return; // pinned: closing, so it holds still
@@ -210,7 +217,7 @@ function startPad(page, stage) {
   window.addEventListener("resize", measure);
   still.addEventListener?.("change", measure);
   return () => {
-    watch.disconnect(); window.removeEventListener("resize", measure); still.removeEventListener?.("change", measure); clearTimeout(timer);
+    watch.disconnect(); window.removeEventListener("resize", measure); window.visualViewport?.removeEventListener("resize", onZoom); still.removeEventListener?.("change", measure); clearTimeout(timer);
     [raf, growing].forEach(cancelAnimationFrame);
     live.forEach(([n, f]) => stage.removeEventListener(n, f));
     stage.style.backgroundImage = "";

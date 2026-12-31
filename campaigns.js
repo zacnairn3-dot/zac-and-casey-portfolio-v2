@@ -1,5 +1,5 @@
 /* =============================================================
-   Four project pages, one idea each (styles in campaigns.css):
+   Six project pages, one idea each (styles in campaigns.css):
    bullaMarkup       Margaret's work profile
    blackHeartMarkup  four audio players stamped on parchment
    wwfMarkup         the pictures rise out of a torn paper ocean
@@ -20,7 +20,7 @@ function bullaMarkup(p, { vars, count, next }) {
   const posts = p.media.filter((m) => m.autoplay);
   // everything here is from the campaign: the words on screen in each film, then the award board's results
   const says = ["Hi Australia!", "POV: You leave retirement to start your dream job", "Everything I eat in a day\u2026"];
-  // three more from her TikTok, in her own captions. The still is ours to load; TikTok's player only arrives when someone presses play
+  // three more from her TikTok, in her own captions. Their players load by themselves, silent, as they come near
   const more = [["7371640491462429960", "desk", "It doesn\u2019t feel like a job when you love it this much"], ["7369480077936954632", "walk", "Cottage Cheese is my go to post workout snack"], ["7374311251909840136", "tubs", "Say it with me now: High protein, low fat!"]];
   const seen = ["Gruen", "ABC News", "7 News", "The Cheap Seats"];
   // word for word from under her TikToks
@@ -94,8 +94,8 @@ function blackHeartMarkup(p, { vars, count, next }) {
           <img class="bh-sketch" src="assets/blackheart/rough-${m.pic}.webp" alt="" width="1000" height="1000" />
           <h3><img src="assets/blackheart/pen-${m.pic}.webp" alt="${esc(m.title)}" width="1200" height="264" /></h3>
           <div class="bh-player">
-            <button type="button" class="track-play" aria-label="Play">▶</button>
-            <div class="bh-bar" data-track-bar>${line(thin)}<i>${line(full)}</i></div>
+            <button type="button" class="track-play" aria-label="Play ${esc(m.title)}">▶</button>
+            <div class="bh-bar" data-track-bar role="slider" tabindex="0" aria-label="Place in ${esc(m.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">${line(thin)}<i>${line(full)}</i></div>
             <span class="track-time">${m.duration}</span>
           </div>
           <audio preload="metadata" src="${m.src}"></audio>
@@ -302,7 +302,7 @@ function abcMarkup(p, { vars, count, next }) {
       <h2 class="ky-name">${esc(p.title)}</h2>
       <picture><source media="(max-width: 700px)" srcset="assets/abc/pints-tall-16-1290.webp 1290w, assets/abc/pints-tall-16.webp 2100w" sizes="100vw" width="1290" height="871" /><img class="ky-bleed" src="${pints.src}" alt="${esc(pints.title)}" width="1920" height="1080" /></picture>
       <div class="ky-line"><p>${noWidow(p.line)}</p></div>
-      ${p.film ? `<div class="ky-wide">${mediaEmbed(p.film)}</div>` : ""}
+      ${p.film ? `<div class="ky-wide">${(p.film.type === "video" ? mediaVideoFile : mediaEmbed)(p.film)}</div>` : ""}
       <div class="ky-dial">
         <div class="ky-band" data-sideways tabindex="0" role="group" aria-label="All the locals, in order of frequency. Use the left and right arrow keys">
           ${LOCALS.map(([n, f, t]) => `<button class="ky-local" type="button" tabindex="-1" data-f="${f}" data-t="${t}" aria-label="${f}, ${t}"><img data-src="assets/abc/dial-${n.padStart(2, "0")}-6.webp" alt="" draggable="false" decoding="async" /></button>`).join("")}
@@ -323,7 +323,7 @@ function initDial(root) {
   const band = root.querySelector(".ky-band");
   if (!band) return null;
   const all = [...band.children], now = root.querySelector(".ky-now"), ticks = root.querySelector(".ky-ticks"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let cell = 1, centre = 0, on = -1, queued = 0, from = null, moved = 0;
+  let cell = 1, centre = 0, on = -1, aim = null, queued = 0, from = null, moved = 0;
   const draw = () => {
     queued = 0;
     const at = band.scrollLeft / cell, near = Math.max(0, Math.min(all.length - 1, Math.round(at)));
@@ -344,18 +344,22 @@ function initDial(root) {
   const fetchOne = (img) => { img.src = img.dataset.src; return img.decode().catch(() => {}); };
   const show = (img) => img.classList.add("is-in");
   const first = order.slice(0, 13), rest = order.slice(13);
-  let gone = false;
+  let gone = false, near = null;
   const ready = Promise.all(first.map(fetchOne)).then(() => first.forEach(show));
-  Promise.race([ready, new Promise((ok) => setTimeout(ok, 2500))]).then(() => { if (!gone) { first.forEach((i) => i.complete && show(i)); rest.forEach((i) => fetchOne(i).then(() => show(i))); } });
+  Promise.race([ready, new Promise((ok) => setTimeout(ok, 2500))]).then(() => { if (!gone) { first.forEach((i) => i.complete && show(i)); more(); } });
+  // the ones further along wait until the dial itself comes up the page
+  const more = () => { near = new IntersectionObserver((seen) => { if (seen.some((s) => s.isIntersecting)) { near.disconnect(); rest.forEach((i) => fetchOne(i).then(() => show(i))); } }, { root: flowing() ? null : root, rootMargin: "35% 0px" }); near.observe(band); };
   band.addEventListener("scroll", ask, { passive: true });
-  band.addEventListener("keydown", (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s) { e.preventDefault(); e.stopPropagation(); go(on + s); } });
+  // quick presses add up: each one steps on from where the last was heading
+  band.addEventListener("keydown", (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!s || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); e.stopPropagation(); aim = Math.max(0, Math.min(all.length - 1, (aim ?? on) + s)); go(aim); });
+  ["pointerdown", "wheel", "touchstart"].forEach((n) => band.addEventListener(n, () => { aim = null; }, { passive: true }));
   // a mouse can drag it. Fingers and trackpads already slide it
   band.addEventListener("pointerdown", (e) => { moved = 0; if (e.pointerType === "mouse" && e.button === 0) from = { x: e.clientX, s: band.scrollLeft }; });
   const pull = (e) => { if (!from) return; const k = band.getBoundingClientRect().width / band.offsetWidth || 1, dx = (e.clientX - from.x) / k; moved = Math.max(moved, Math.abs(dx)); if (moved > 4) { band.classList.add("is-held"); band.scrollLeft = from.s - dx; } };
   const drop = () => { if (!from) return; from = null; if (band.classList.contains("is-held")) { const i = Math.round(band.scrollLeft / cell); go(i); setTimeout(() => band.classList.remove("is-held"), 420); } };
   addEventListener("pointermove", pull); addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
   all.forEach((b, i) => b.addEventListener("click", () => { if (moved <= 4) go(i); }));
-  return () => { gone = true; watch.disconnect(); cancelAnimationFrame(queued); removeEventListener("pointermove", pull); removeEventListener("pointerup", drop); removeEventListener("pointercancel", drop); };
+  return () => { gone = true; near?.disconnect(); watch.disconnect(); cancelAnimationFrame(queued); removeEventListener("pointermove", pull); removeEventListener("pointerup", drop); removeEventListener("pointercancel", drop); };
 }
 
 /* ---------- moving parts ---------- */
@@ -379,7 +383,7 @@ function initCampaigns(root) {
   if (!rise) return () => {};
   const page = rise.parentElement, waves = [...page.querySelectorAll("[data-drift]")], pics = [...page.querySelectorAll(".oc-pic, .oc-big img, .oc-heap")], get = (k) => rise.querySelector(k), crew = [...page.querySelectorAll(".oc-one")], mob = page.querySelector(".oc-crowd");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  page.querySelectorAll("img").forEach((i) => i.decode?.().catch(() => {})); // get the pictures ready before they're needed
+  page.querySelectorAll("img:not(.ml-gif)").forEach((i) => i.decode?.().catch(() => {})); // get the pictures ready before they're needed
   const scene = get(".oc-scene"), sheet = get(".oc-sheet"), sky = get(".oc-sky"), words = get(".oc-head"), afloat = [["boat", 2.4, 0, 2.5], ["tuna", 1.8, 1.9, 1.5], ["tentacle", 2, 3.4, 0]].map(([k, ...how]) => [get(`.oc-${k}`), ...how]);
   const line = !still && window.ScrollTimeline ? new ScrollTimeline({ source: document.documentElement.classList.contains("flows") ? document.scrollingElement : root, axis: "block" }) : null, runs = [];
   let full = 1, far = 0, start = 0, hold = 1, tiles = [], queued = 0, last = 0, glide = root.scrollTop, sway = glide;
@@ -450,5 +454,5 @@ function initCampaigns(root) {
   document.fonts?.ready.then(fit); // once the real lettering is in, the gap can change
   const grown = line && new ResizeObserver(() => { cancelAnimationFrame(queued); queued = requestAnimationFrame(measure); });
   grown?.observe(page);
-  return () => { grown?.disconnect(); runs.forEach((a) => a.cancel()); root.removeEventListener("scroll", queue); removeEventListener("resize", fit); cancelAnimationFrame(queued); };
+  return () => { grown?.disconnect(); runs.forEach((a) => { try { a.commitStyles(); } catch {} a.cancel(); }); /* holds its pose while the page fades */ root.removeEventListener("scroll", queue); removeEventListener("resize", fit); cancelAnimationFrame(queued); };
 }
