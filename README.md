@@ -32,7 +32,7 @@ New pictures get a new file name, never an old one, for the same reason.
 | `styles.css` | The home page, the parts every project shares, and the awards page |
 | `bars.css` | The top bar and footer in each project's own lettering |
 | `loading.css` | The loading page between projects |
-| `video-play.css` | The play button on films |
+| `video-play.css` | The play button on films. It says "Play case study" when the film has `caseStudy: true` in `script.js`, and "Play video" when it doesn't |
 | `CNAME` | The web address. Don't delete it |
 
 The project pages:
@@ -67,11 +67,12 @@ Shiny&Nonsense (`#awards`) is made in `script.js`.
 - `assets/crisp/` holds AVIF copies, about half the weight and just as sharp. Only browsers from about 2024 on get them.
 - `assets/lite/` holds WebP copies for everyone else.
 - `PICTURES` lists the sizes each picture comes in. The browser takes the one that suits the screen.
-- `ZOOM` lists the sharper copies. They are fetched only when someone pinches in.
+- `ZOOM` lists the sharper copies. They are fetched only when someone pinches in, one picture at a time, and go back when they zoom out.
+- While someone is pinched in, the page carries the class `is-close`. It turns off the extra moving layers, because a phone redraws each one at the zoomed size and can run out of memory.
 
 To change a picture, save it under a new name, make the same sizes in both folders, then update its name in `script.js` and `pictures.js`.
 
-ABC's moving glasses are `assets/crisp/abc-flick-7-*.avif` and `assets/abc/flick-*-7.webp`. Only the glass moves between photos, half a millimetre either way at most, with its reflection and shadow. The wood and the wall stay still.
+ABC's moving glasses are `assets/crisp/abc-flick-8-*.avif` and `assets/abc/flick-*-8.webp`. Only the glass moves between photos, half a millimetre either way at most, with its reflection and shadow. The wood and the wall stay still.
 
 ## Good to know
 

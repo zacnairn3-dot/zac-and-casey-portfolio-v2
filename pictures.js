@@ -1,7 +1,7 @@
 /* Every big picture comes in a few sizes, and each screen fetches the one that suits it: small on a phone, full on a big sharp screen.
    name: [share of the screen's width on a phone, on a laptop, [[width, file], ...]] */
 const PICTURES = {
-  "abc/flick-2880-7.webp": [0.91, 0.915, [[1200,"abc/flick-1200-7.webp"],[1920,"abc/flick-1920-7.webp"],[2880,"abc/flick-2880-7.webp"]]],
+  "abc/flick-2880-8.webp": [0.91, 0.915, [[1200,"abc/flick-1200-8.webp"],[1920,"abc/flick-1920-8.webp"],[2880,"abc/flick-2880-8.webp"]]],
   "abc-kyl-board-badges.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-board-badges-940.webp"],[1460,"lite/abc-kyl-board-badges-1460.webp"],[1920,"lite/abc-kyl-board-badges-1920.webp"]]],
   "abc-kyl-plate-684am-v4.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-plate-684am-v4-940.webp"],[1460,"lite/abc-kyl-plate-684am-v4-1460.webp"],[2400,"lite/abc-kyl-plate-684am-v4-2400.webp"]]],
   "lite/abc-kyl-board-lockup-16-3840.webp": [1, 1, [[940,"lite/abc-kyl-board-lockup-16-940.webp"],[1460,"lite/abc-kyl-board-lockup-16-1460.webp"],[1920,"lite/abc-kyl-board-lockup-16-1920.webp"],[2880,"lite/abc-kyl-board-lockup-16-2880.webp"],[3840,"lite/abc-kyl-board-lockup-16-3840.webp"]]],
@@ -124,7 +124,7 @@ const CRISP = {
   "vimeo-1059403358.jpg": ["vimeo-1059403358", 300, 580, 740],
   "vimeo-1059403329.jpg": ["vimeo-1059403329", 300, 580, 740],
   "bulla/margaret.webp": ["bulla-margaret", 200, 400, 500],
-  "abc/flick-2880-7.webp": ["abc-flick-7", 1200, 1920, 2880]
+  "abc/flick-2880-8.webp": ["abc-flick-8", 1200, 1920, 2880]
 };
 const CRISP_ONE = {
   "abc/print-batemansbay-6.webp": "abc-print-batemansbay-6-820.avif",
@@ -190,32 +190,42 @@ function lighten(html) {
   return out.replace(/assets\/([\w\/.-]+\.webp)/g, (all, name) => { const dial = name.match(/^abc\/dial-(\d\d)-6\./); return dial ? `assets/crisp/abc-dial-6-${dial[1]}-${badge}.avif` : CRISP_ONE[name] ? `assets/crisp/${CRISP_ONE[name]}` : all; });
 }
 
-/* Pinch in on a picture and it fetches a sharper copy for that zoom, and only then. ZOOM: originals bigger than anything the page needs unzoomed */
+/* Pinch in on a picture and it fetches a sharper copy for that zoom, and only then. One picture at a time: it goes back to its usual size when you
+   move to another or zoom out, so a phone never has a pile of big ones to hold. The moving glasses stay as they are, being twenty pictures in one.
+   ZOOM: originals bigger than anything the page needs unzoomed */
 const ZOOM = { "abc-kyl-plate-973fm-v4": 1600, "abc-kyl-plate-1067fm-v4": 1600, "abc-kyl-plate-828am-v4": 1600, "wwf-gold-02": 1884, "wwf-gold-06": 2058, "nougly-close-spores-2": 1600, "nougly-close-network-2": 1600, "nougly-close-crystals-4": 1600, "blackheart-rough-rain": 1624, "blackheart-rough-full-song": 1582, "blackheart-rough-work": 1624, "blackheart-rough-broke": 1624 };
 (() => {
   const view = window.visualViewport;
   if (!view) return;
-  let wait;
+  let wait, big = null; // big: the picture that has its sharper copy in, and how to put it back
+  const back = () => { if (!big) return; const { img, undo } = big; big = null; img._sharp = null; if (img.isConnected) undo(); };
+  // browsers hold on to the biggest one they've fetched, so the bigger choices are left off the list until the window changes width
+  const trimmed = new Set(); let across = innerWidth;
+  addEventListener("resize", () => { if (innerWidth === across) return; across = innerWidth; trimmed.forEach((e) => { e.srcset = e._was; }); trimmed.clear(); });
+  const seen = (r) => Math.max(0, Math.min(r.right, view.offsetLeft + view.width) - Math.max(r.left, view.offsetLeft)) * Math.max(0, Math.min(r.bottom, view.offsetTop + view.height) - Math.max(r.top, view.offsetTop));
   const sharpen = () => {
-    if (view.scale < 1.2) return;
-    const [l, t, r, b] = [view.offsetLeft, view.offsetTop, view.offsetLeft + view.width, view.offsetTop + view.height];
-    document.querySelectorAll(".stage img").forEach((img) => {
-      const box = img.getBoundingClientRect(), now = img.currentSrc;
-      if (!now || !img.complete || !img.naturalWidth || box.width < 40 || box.right < l || box.left > r || box.bottom < t || box.top > b || img.classList.contains("is-unresolved") || /xlong-seq-04/.test(now)) return;
-      if (/abc-dial-6-\d\d-640/.test(now)) return swap(img, now.replace("-640.", "-760."), (url) => { img.src = url; });
-      const from = [...(img.closest("picture")?.querySelectorAll("source") || []), img].find((e) => e.srcset && e.srcset.split(",").some((s) => now.endsWith(s.trim().split(" ")[0])));
-      if (!from) return;
-      const files = from.srcset.split(",").map((s) => s.trim().split(" ")).filter((s) => /w$/.test(s[1])).map(([f, w]) => [f, parseInt(w)]), have = files.find(([f]) => now.endsWith(f))?.[1];
-      if (!have) return;
-      const more = from._all || (from._all = [...files, ...Object.entries(ZOOM).filter(([slug]) => files[0][0].startsWith(`assets/crisp/${slug}-`)).map(([slug, w]) => [`assets/crisp/${slug}-${w}.avif`, w])].sort((a, c) => a[1] - c[1]));
-      const wide = getComputedStyle(img).objectFit === "cover" ? Math.max(box.width, box.height * img.naturalWidth / img.naturalHeight) : box.width;
-      const need = wide * Math.min(view.scale, 2.5) * devicePixelRatio, most = /abc-flick/.test(now) ? 1920 : Infinity; // the moving glasses stop at 1920, so a phone never holds twenty huge frames
-      const fits = more.filter(([, w]) => w <= most), [file, w] = fits.find(([, w]) => w >= need) || fits[fits.length - 1];
-      if (w > have * 1.1) swap(img, file, () => { from.srcset = `${file} ${w}w`; });
-    });
+    if (view.scale < 1.2) return back();
+    // the picture filling most of the screen right now
+    const [img, area] = [...document.querySelectorAll(".stage img")].map((i) => [i, i.getBoundingClientRect()]).filter(([i, r]) => i.currentSrc && i.complete && i.naturalWidth && r.width >= 40 && !i.classList.contains("is-unresolved") && !/abc-flick|xlong-seq-04/.test(i.currentSrc)).map(([i, r]) => [i, seen(r)]).reduce((a, b) => (b[1] > a[1] ? b : a), [null, 0]);
+    if (!area) return;
+    const box = img.getBoundingClientRect(), now = img.currentSrc;
+    if (/abc-dial-6-\d\d-640/.test(now)) { const was = img.src; return swap(img, now.replace("-640.", "-760."), (url) => { img.src = url; }, () => { img.src = was; }); }
+    const from = [...(img.closest("picture")?.querySelectorAll("source") || []), img].find((e) => e.srcset && e.srcset.split(",").some((s) => now.endsWith(s.trim().split(" ")[0])));
+    if (!from) return;
+    const files = from.srcset.split(",").map((s) => s.trim().split(" ")).filter((s) => /w$/.test(s[1])).map(([f, w]) => [f, parseInt(w)]), have = files.find(([f]) => now.endsWith(f))?.[1];
+    if (!have) return;
+    const more = from._all || (from._all = [...files, ...Object.entries(ZOOM).filter(([slug]) => files[0][0].startsWith(`assets/crisp/${slug}-`)).map(([slug, w]) => [`assets/crisp/${slug}-${w}.avif`, w])].sort((a, c) => a[1] - c[1]));
+    const wide = getComputedStyle(img).objectFit === "cover" ? Math.max(box.width, box.height * img.naturalWidth / img.naturalHeight) : box.width;
+    const need = wide * Math.min(view.scale, 2.5) * devicePixelRatio, [file, w] = more.find(([, w]) => w >= need) || more[more.length - 1];
+    if (w > have * 1.1) { const was = from._was || (from._was = from.srcset); swap(img, file, () => { from.srcset = `${file} ${w}w`; }, () => { from.srcset = files.filter(([, w]) => w <= have).map(([f, w]) => `${f} ${w}w`).join(", "); trimmed.add(from); }); }
   };
   // fetched and ready before it goes in, so nothing blinks
-  const swap = (img, url, put) => { if (img._sharp === url) return; img._sharp = url; const i = new Image(); i.src = url; i.decode().then(() => { if (img._sharp === url && img.isConnected) put(url); }).catch(() => { img._sharp = null; }); };
-  const soon = () => { if (view.scale < 1.2) return; clearTimeout(wait); wait = setTimeout(sharpen, 160); };
+  const swap = (img, url, put, undo) => {
+    if (img._sharp === url) return;
+    img._sharp = url;
+    const i = new Image(); i.src = url;
+    i.decode().then(() => { if (img._sharp !== url) return; if (!img.isConnected || view.scale < 1.2) { img._sharp = null; return; } if (big && big.img !== img) back(); put(url); big = { img, undo: big?.img === img ? big.undo : undo }; }).catch(() => { img._sharp = null; });
+  };
+  const soon = () => { if (view.scale < 1.2 && !big) return; clearTimeout(wait); wait = setTimeout(sharpen, view.scale < 1.2 ? 500 : 200); };
   view.addEventListener("resize", soon); view.addEventListener("scroll", soon); document.addEventListener("scroll", soon, { capture: true, passive: true });
 })();

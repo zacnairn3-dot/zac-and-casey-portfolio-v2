@@ -149,7 +149,7 @@
 .oc-tentacle { --tw: calc(var(--fw) * 1.05); left: calc(50% - var(--fw) * 1.52 - var(--tw) / 2); top: calc(var(--full) * 0.86 + var(--tide) * 0.0345 - var(--tw) * 1.1); width: var(--tw); }
 .oc-boat { --bw: calc(var(--fw) * 0.64); left: calc(50% + var(--fw) * 1.8 - var(--bw) / 2); top: calc(var(--full) * 0.837 - var(--bw) * 1.1268); width: var(--bw); }
 .oc-tuna { left: calc(var(--fw) * -0.09); top: max(48px, calc(var(--full) * 0.065)); width: min(calc(var(--fw) * 0.9), 18vw); }
-.oc-wave { position: absolute; left: 0; top: calc(var(--full) * var(--crest) - var(--tide) * 0.155); height: var(--tide); width: calc(100% + var(--tide) * 3.1579); background: 0 0 / auto 100% repeat-x; pointer-events: none; }
+.oc-wave { position: absolute; left: 0; top: calc(var(--full) * var(--crest) - var(--tide) * 0.155); height: var(--tide); width: calc(100% + var(--tide) * 3.1579); background: 0 0 / auto 100% repeat-x; pointer-events: none; will-change: transform; }
 .oc-wave--1 { --crest: 0.81; background-image: url("assets/wwf/sea-1.webp"); }
 .oc-wave--2 { --crest: 0.853; background-image: url("assets/wwf/sea-2.webp"); }
 .oc-wave--3 { --crest: 0.922; background-image: url("assets/wwf/sea-3.webp"); }

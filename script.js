@@ -43,7 +43,7 @@ const projects = [
     awards: [], // when the case study is ready, add  film: { type: "embed", src: "https://player.vimeo.com/video/...", title: "..." }  here. It goes in under the first line
     media: [
       { type: "image", title: "Pint glasses lined up on a bar, each with its own local radio badge", src: "assets/lite/abc-kyl-board-lockup-16-3840.webp" },
-      { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-2880-7.webp" },
+      { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-2880-8.webp" },
       { type: "imageGrid", third: true, items: [
         { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v4.jpg" },
         { title: "97.3 FM Wollongong", src: "assets/abc-kyl-plate-973fm-v4.jpg" },
@@ -64,7 +64,7 @@ const projects = [
     watch: "https://vimeo.com/1132862636",
     awards: ["Effie ’26 Silver", "Bestads Best Interactive", "AXIS ’26 7× Finalist", "AWARD ’26 Finalist", "Mumbrella ’26 Shortlist"],
     media: [
-      { type: "video", title: "Sugar Liquidation — case study", src: "assets/xlong-final.mp4", poster: "assets/xlong-final-poster.jpg" },
+      { type: "video", title: "Sugar Liquidation — case study", src: "assets/xlong-final.mp4", caseStudy: true, poster: "assets/xlong-final-poster.jpg" },
       { type: "embed", title: "Gary’s Sugar Liquidation Sale — the film", src: "https://player.vimeo.com/video/1132862636", autoplay: true },
       { type: "image", title: "The craziest sale", src: "assets/xlong-seq-01.jpg" },
       { type: "imageGrid", items: [
@@ -88,7 +88,7 @@ const projects = [
     awards: ["Spikes Asia ’26 Silver", "Mumbrella ’26 Winner", "Effie ’26 2× Bronze", "AXIS ’26 2× Bronze", "AXIS ’26 3× Finalist", "AWARD ’26 Finalist", "Cairns Crocodiles ’26 2× Finalist", "Bestads Best Print"],
     media: [
       { type: "image", title: "Helicopter banner", src: "assets/hard-rated-helicopter-hero.jpg" },
-      { type: "video", title: "The Homecoming — case study", src: "assets/hard-rated-film.mp4", poster: "assets/hard-rated-film-poster.jpg" },
+      { type: "video", title: "The Homecoming — case study", src: "assets/hard-rated-film.mp4", caseStudy: true, poster: "assets/hard-rated-film-poster.jpg" },
       { type: "image", title: "Newspaper takeover", src: "assets/hard-rated-newspaper-photo-v25.jpg" },
       { type: "embed", title: "Operation Helicopter", src: "https://player.vimeo.com/video/1195854179", poster: "assets/hard-rated-helicopter-hero.jpg", autoplay: true },
       { type: "image", title: "Homecoming street posters", src: "assets/hard-rated-homecoming-support-6.jpg" },
@@ -103,7 +103,7 @@ const projects = [
     watch: "https://vimeo.com/1110653590",
     awards: ["AXIS ’25 3× Bronze", "AXIS ’25 Finalist", "AWARD ’25 Bronze", "AWARD ’25 Finalist", "Webby ’25 Honoree", "Cairns Crocodiles ’25 Bronze"],
     media: [
-      { type: "embed", title: "WWF — The Finger", src: "https://player.vimeo.com/video/1110653590", poster: "assets/wwf-video-poster.jpg" },
+      { type: "embed", title: "WWF — The Finger", src: "https://player.vimeo.com/video/1110653590", caseStudy: true, poster: "assets/wwf-video-poster.jpg" },
       { type: "image", title: "Campaign hero", src: "assets/wwf-seq-01.jpg" },
       { type: "image", title: "The platform", src: "assets/wwf-seq-02.png" },
       { type: "image", title: "The platform", src: "assets/wwf-seq-03.png" },
@@ -122,7 +122,7 @@ const projects = [
     watch: "https://vimeo.com/1110651390",
     awards: ["AXIS ’25 2× Silver", "AXIS ’25 2× Bronze", "Little Black Book Work of the Week"],
     media: [
-      { type: "embed", title: "No Ugly Gut", src: "https://player.vimeo.com/video/1110651390", poster: "assets/nougly-video-poster.jpg" },
+      { type: "embed", title: "No Ugly Gut", src: "https://player.vimeo.com/video/1110651390", caseStudy: true, poster: "assets/nougly-video-poster.jpg" },
       { type: "image", title: "Campaign cover", src: "assets/nougly-seq-01.jpg" },
       { type: "image", title: "OOH", src: "assets/nougly-seq-02.jpg" },
       { type: "image", title: "Press", src: "assets/nougly-seq-04.jpg", portrait: true },
@@ -138,7 +138,7 @@ const projects = [
     watch: "https://vimeo.com/1258237216",
     awards: ["AWARD ’22 Bronze", "AWARD ’22 2× Finalist", "Immortal ANZ Finalist", "MAD STARS Finalist", "Bestads Interactive"],
     media: [
-      { type: "video", title: "Post-it — case study", src: "assets/postit-film-v12.mp4", poster: "assets/vimeo-1258237216.jpg" },
+      { type: "video", title: "Post-it — case study", src: "assets/postit-film-v12.mp4", caseStudy: true, poster: "assets/vimeo-1258237216.jpg" },
       { type: "screens", items: [
         { slot: "wide", title: "Pink takeover ad around a news page", src: "assets/postit-display-v11.webp", words: { w: 1800, h: 1012, x: 900, y: 346, size: 25 } },
         { slot: "left", title: "Blank orange ads on Instagram and Facebook", src: "assets/postit-social-v11.webp" },
@@ -257,7 +257,7 @@ function mediaEmbed(item) {
     </div>`;
   }
   const src = `${item.src}?title=0&byline=0&portrait=0&dnt=1`;
-  return `<div class="video ${portrait ? "video--portrait" : ""}" data-video="${src}" role="button" tabindex="0" aria-label="Play ${esc(item.title || "video")}">
+  return `<div class="video ${portrait ? "video--portrait" : ""} ${item.caseStudy ? "is-case-study" : ""}" data-video="${src}" role="button" tabindex="0" aria-label="Play ${esc(item.title || "video")}">
       <img class="video-poster" src="${poster}" alt="" decoding="async" />
       <span class="video-play"><span>▶</span></span>
     </div>`;
@@ -265,7 +265,7 @@ function mediaEmbed(item) {
 function mediaVideoFile(item) {
   // self-hosted clip — identical poster + ▶ treatment to a non-autoplay embed; click swaps in a <video>
   const portrait = item.orientation === "portrait";
-  return `<div class="video ${portrait ? "video--portrait" : ""}" data-video-file="${item.src}" role="button" tabindex="0" aria-label="Play ${esc(item.title || "video")}">
+  return `<div class="video ${portrait ? "video--portrait" : ""} ${item.caseStudy ? "is-case-study" : ""}" data-video-file="${item.src}" role="button" tabindex="0" aria-label="Play ${esc(item.title || "video")}">
       <img class="video-poster" src="${item.poster}" alt="" decoding="async" />
       <span class="video-play"><span>▶</span></span>
     </div>`;
@@ -295,6 +295,14 @@ function awardMetals() {
    ============================================================= */
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const zoomedIn = () => (window.visualViewport?.scale || 1) > 1.01; // pinched in for a closer look
+/* While someone is pinched in, a phone redraws every separate moving layer at the zoomed size, and a page full of them runs it out of memory.
+   So the page is marked is-close for as long as it lasts: the extra layers go (styles.css), and WWF's sea is slid by hand (campaigns.js) */
+window.visualViewport?.addEventListener("resize", () => {
+  const on = zoomedIn();
+  if (on === document.documentElement.classList.contains("is-close")) return;
+  document.documentElement.classList.toggle("is-close", on);
+  dispatchEvent(new Event("closeup"));
+});
 
 
 function initFaviconCycle() {
@@ -1071,7 +1079,7 @@ const touchy = matchMedia("(hover: none) and (pointer: coarse)"), rootEl = docum
 const flowing = () => rootEl.classList.contains("flows");
 if (stage) {
   const own = (k) => Object.getOwnPropertyDescriptor(Element.prototype, k), pass = (k, get, set) => Object.defineProperty(stage, k, { configurable: true, get() { return flowing() ? get() : own(k).get.call(stage); }, set(v) { if (flowing()) set?.(v); else own(k).set?.call(stage, v); } });
-  pass("scrollTop", () => window.scrollY, (v) => window.scrollTo({ top: v, behavior: "instant" }));
+  pass("scrollTop", () => -rootEl.getBoundingClientRect().top, /* not scrollY: when pinched in, some phones count that from the corner of the zoomed view */ (v) => window.scrollTo({ top: v, behavior: "instant" }));
   pass("scrollHeight", () => rootEl.scrollHeight);
   pass("clientHeight", () => rootEl.clientHeight);
   stage.scrollTo = (...a) => flowing() ? window.scrollTo(...a) : Element.prototype.scrollTo.apply(stage, a);

@@ -382,37 +382,37 @@ function initCampaigns(root) {
   const rise = root.querySelector(".oc-rise");
   if (!rise) return () => {};
   const page = rise.parentElement, waves = [...page.querySelectorAll("[data-drift]")], pics = [...page.querySelectorAll(".oc-pic, .oc-big img, .oc-heap")], get = (k) => rise.querySelector(k), crew = [...page.querySelectorAll(".oc-one")], mob = page.querySelector(".oc-crowd");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, close = () => document.documentElement.classList.contains("is-close");
   page.querySelectorAll("img:not(.ml-gif)").forEach((i) => i.decode?.().catch(() => {})); // get the pictures ready before they're needed
   const scene = get(".oc-scene"), sheet = get(".oc-sheet"), sky = get(".oc-sky"), words = get(".oc-head"), afloat = [["boat", 2.4, 0, 2.5], ["tuna", 1.8, 1.9, 1.5], ["tentacle", 2, 3.4, 0]].map(([k, ...how]) => [get(`.oc-${k}`), ...how]);
-  const line = !still && window.ScrollTimeline ? new ScrollTimeline({ source: document.documentElement.classList.contains("flows") ? document.scrollingElement : root, axis: "block" }) : null, runs = [];
+  const line = !still && window.ScrollTimeline ? new ScrollTimeline({ source: document.documentElement.classList.contains("flows") ? document.scrollingElement : root, axis: "block" }) : null, runs = [], poses = [];
   let full = 1, far = 0, start = 0, hold = 1, tiles = [], queued = 0, last = 0, glide = root.scrollTop, sway = glide;
   // the words, the finger, the fish and the tentacle are one sheet, held on a sea that stays put. Everything is measured once, so scrolling only slides it
   const sunk = (e, t) => { const p = Math.max(0, Math.min(1, (t - e.dataset.late * 0.35) / 0.65)); return ((1 - p) ** 2 * 72).toFixed(2); }; // each finger comes up in its own time
   const measure = () => {
-    runs.splice(0).forEach((a) => a.cancel());
+    runs.splice(0).forEach((a) => a.cancel()); poses.splice(0).forEach(([e]) => ["transform", "translate", "rotate"].forEach((k) => e.style.removeProperty(k)));
     const box = words.getBoundingClientRect(), end = (get(".oc-awards").getBoundingClientRect().bottom - box.top) / Math.max(1, box.height) * words.offsetHeight; // where the awards finish
     full = Math.max(1, scene.offsetHeight);
     far = Math.max(0, Math.min(end + full * 0.07, full * 0.775) - get(".oc-finger").offsetTop); // how far the finger has to come
     start = rise.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop;
     hold = Math.max(1, get(".oc-hold").getBoundingClientRect().height);
     tiles = waves.map((w) => w.offsetHeight * 2400 / 760); // one length of the printed sea, which joins itself end to end
-    words.style.transform = `translate3d(0,${(-far / Math.max(1, words.offsetHeight) * 100).toFixed(3)}%,0)`; // the words sit just above the finger
+    words.style.transform = `translate(0,${(-far / Math.max(1, words.offsetHeight) * 100).toFixed(3)}%)`; // the words sit just above the finger
     if (line) tie();
   };
   // newer browsers: hand every movement to the browser as a track along the scroll, so it can never lag behind or stutter
   const tie = () => {
     const h = root.clientHeight, end = Math.max(1, root.scrollHeight - h), top = root.getBoundingClientRect().top - root.scrollTop;
-    const track = (e, stops, pose) => runs.push(e.animate([...new Set([0, ...stops, end].map((y) => Math.max(0, Math.min(end, y))))].sort((a, b) => a - b).map((y) => ({ offset: y / end, ...pose(y) })), { timeline: line, fill: "both" }));
+    const track = (e, stops, pose) => { poses.push([e, pose]); if (!close()) runs.push(e.animate([...new Set([0, ...stops, end].map((y) => Math.max(0, Math.min(end, y))))].sort((a, b) => a - b).map((y) => ({ offset: y / end, ...pose(y) })), { timeline: line, fill: "both" })); };
     const at = (y) => Math.max(0, Math.min(1, (y - start) / hold)), swell = (y, late) => Math.sin(y / full * 3.4 - late);
     const beats = Array.from({ length: 24 }, (_, n) => n * full * 0.095); // enough points to draw the swell, for as long as the scene is in view
-    track(sheet, [start, start + hold], (y) => ({ transform: `translate3d(0,${(far * (1 - at(y)) / full * 100).toFixed(3)}%,0)` }));
-    track(sky, [start, start + hold], (y) => ({ transform: `translate3d(0,${(-far * at(y) / full * SKY).toFixed(3)}%,0)` }));
+    track(sheet, [start, start + hold], (y) => ({ transform: `translate(0,${(far * (1 - at(y)) / full * 100).toFixed(3)}%)` }));
+    track(sky, [start, start + hold], (y) => ({ transform: `translate(0,${(-far * at(y) / full * SKY).toFixed(3)}%)` }));
     waves.forEach((w, n) => {
       const slide = Math.max(-1, Math.min(1, end * w.dataset.drift / tiles[n])) * tiles[n], from = slide > 0 ? -slide : 0, heaves = scene.contains(w);
-      track(w, heaves ? beats : [], (y) => ({ transform: `translate3d(${(from + slide * y / end).toFixed(2)}px,${heaves ? (swell(y, n * 1.1) * full * 0.003).toFixed(2) : 0}px,0)` }));
+      track(w, heaves ? beats : [], (y) => ({ transform: `translate(${(from + slide * y / end).toFixed(2)}px,${heaves ? (swell(y, n * 1.1) * full * 0.003).toFixed(2) : 0}px)` }));
     });
-    afloat.forEach(([e, turn, late, bob]) => track(e, beats, (y) => ({ transform: `translate3d(0,${(swell(y, late) * bob).toFixed(2)}%,0) rotate(${(swell(y, late + 1.2) * turn).toFixed(2)}deg)` })));
+    afloat.forEach(([e, turn, late, bob]) => track(e, beats, (y) => ({ transform: `translate(0,${(swell(y, late) * bob).toFixed(2)}%) rotate(${(swell(y, late + 1.2) * turn).toFixed(2)}deg)` })));
     const sea = mob.getBoundingClientRect(), from = sea.top - top - h * 0.86, run = Math.max(1, Math.min(end, sea.bottom - top - h * 0.96) - from); // the crowd is all the way up just before the page ends
     crew.forEach((e) => track(e, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => from + run * k / 8), (y) => ({ translate: `0 ${sunk(e, (y - from) / run)}%` })));
     pics.map((p) => [p, p.getBoundingClientRect()]).forEach(([p, r]) => {
@@ -429,14 +429,14 @@ function initCampaigns(root) {
     sway += (y - sway) * (1 - Math.exp(-dt / 360)); // the water takes a moment longer to settle
     if (Math.abs(y - glide) < 0.2) glide = y;
     const on = Math.max(0, Math.min(1, (glide - start) / hold)), swell = (late) => still ? 0 : Math.sin(sway / full * 3.4 - late); // on: 0 when the sea takes hold, 1 when it lets go
-    sheet.style.transform = `translate3d(0,${(far * (1 - on) / full * 100).toFixed(3)}%,0)`; // shares of their own height, which every browser agrees on when the page is enlarged
-    sky.style.transform = `translate3d(0,${(-far * on / full * SKY).toFixed(3)}%,0)`;
+    sheet.style.transform = `translate(0,${(far * (1 - on) / full * 100).toFixed(3)}%)`; // shares of their own height, which every browser agrees on when the page is enlarged
+    sky.style.transform = `translate(0,${(-far * on / full * SKY).toFixed(3)}%)`;
     waves.forEach((w, n) => {
       const bob = scene.contains(w) ? swell(n * 1.1) * full * 0.003 : 0; // the sea heaves a little, each row after the last
-      w.style.transform = `translate3d(${((glide * w.dataset.drift) % tiles[n] + tiles[n]) % tiles[n] - tiles[n]}px,${bob}px,0)`;
+      w.style.transform = `translate(${((glide * w.dataset.drift) % tiles[n] + tiles[n]) % tiles[n] - tiles[n]}px,${bob}px)`;
     });
     // the boat rides its own wave, and the fish and tentacle sway, each on its own beat
-    afloat.forEach(([e, turn, late, bob]) => { e.style.transform = `translate3d(0,${(swell(late) * bob).toFixed(2)}%,0) rotate(${(swell(late + 1.2) * turn).toFixed(2)}deg)`; });
+    afloat.forEach(([e, turn, late, bob]) => { e.style.transform = `translate(0,${(swell(late) * bob).toFixed(2)}%) rotate(${(swell(late + 1.2) * turn).toFixed(2)}deg)`; });
     if (glide !== y || Math.abs(y - sway) > 0.4) queue();
     if (still) return;
     const sea = mob.getBoundingClientRect(), up = (h * 0.86 - sea.top) / Math.max(1, sea.height - h * 0.1);
@@ -446,13 +446,17 @@ function initCampaigns(root) {
       p.style.setProperty("--more", ((1 - on) * (1 - on)).toFixed(3));
     });
   };
-  const queue = () => { if (line) return; queued ||= requestAnimationFrame(move); };
+  // pinched in: the same poses, set by hand, so the phone isn't holding a big layer for each wave and fish
+  const pose = () => { queued = 0; const y = root.scrollTop; poses.forEach(([e, at]) => Object.assign(e.style, at(y))); };
+  const onClose = () => { if (!line) return; cancelAnimationFrame(queued); queued = 0; measure(); if (close()) pose(); };
+  addEventListener("closeup", onClose);
+  const queue = () => { if (line) { if (close()) queued ||= requestAnimationFrame(pose); return; } queued ||= requestAnimationFrame(move); };
   root.addEventListener("scroll", queue, { passive: true });
   const fit = () => { measure(); queue(); };
   addEventListener("resize", fit);
   measure(); if (!line) move(performance.now());
   document.fonts?.ready.then(fit); // once the real lettering is in, the gap can change
-  const grown = line && new ResizeObserver(() => { cancelAnimationFrame(queued); queued = requestAnimationFrame(measure); });
+  const grown = line && new ResizeObserver(() => { cancelAnimationFrame(queued); queued = requestAnimationFrame(() => { queued = 0; measure(); if (close()) pose(); }); });
   grown?.observe(page);
-  return () => { grown?.disconnect(); runs.forEach((a) => { try { a.commitStyles(); } catch {} a.cancel(); }); /* holds its pose while the page fades */ root.removeEventListener("scroll", queue); removeEventListener("resize", fit); cancelAnimationFrame(queued); };
+  return () => { grown?.disconnect(); runs.forEach((a) => { try { a.commitStyles(); } catch {} a.cancel(); }); /* holds its pose while the page fades */ root.removeEventListener("scroll", queue); removeEventListener("resize", fit); removeEventListener("closeup", onClose); cancelAnimationFrame(queued); };
 }

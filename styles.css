@@ -536,3 +536,9 @@ body.stage-open .corner-pill { opacity: 0; pointer-events: none; }
   .aw h3 b { font-size: clamp(130px, 43vw, 300px); }
   .aw--gold { padding-top: 46px; }
 }
+
+/* ---- pinched in on a phone: nothing keeps a layer of its own, so the page stays light enough to zoom (see is-close in script.js) ---- */
+html.is-close { animation-play-state: paused; }
+html.is-close .grain { display: none; }
+html.is-close body.stage-open .home { visibility: hidden; }
+html.is-close .stage * { will-change: auto !important; }
