@@ -2,12 +2,12 @@
    name: [share of the screen's width on a phone, on a laptop, [[width, file], ...]] */
 const PICTURES = {
   "abc-kyl-board-badges.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-board-badges-940.webp"],[1460,"lite/abc-kyl-board-badges-1460.webp"],[1920,"lite/abc-kyl-board-badges-1920.webp"]]],
-  "abc-kyl-plate-684am-v3.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-plate-684am-v3-940.webp"],[1460,"lite/abc-kyl-plate-684am-v3-1460.webp"],[2400,"lite/abc-kyl-plate-684am-v3-2400.webp"]]],
+  "abc-kyl-plate-684am-v4.jpg": [0.91, 0.915, [[940,"lite/abc-kyl-plate-684am-v4-940.webp"],[1460,"lite/abc-kyl-plate-684am-v4-1460.webp"],[2400,"lite/abc-kyl-plate-684am-v4-2400.webp"]]],
   "lite/abc-kyl-board-lockup-16-3840.webp": [1, 1, [[940,"lite/abc-kyl-board-lockup-16-940.webp"],[1460,"lite/abc-kyl-board-lockup-16-1460.webp"],[1920,"lite/abc-kyl-board-lockup-16-1920.webp"],[2880,"lite/abc-kyl-board-lockup-16-2880.webp"],[3840,"lite/abc-kyl-board-lockup-16-3840.webp"]]],
   "abc-kyl-board-lockup.jpg": [1, 1, [[940,"lite/abc-kyl-board-lockup-940.webp"],[1460,"lite/abc-kyl-board-lockup-1460.webp"],[1920,"lite/abc-kyl-board-lockup-1920.webp"]]],
-  "abc-kyl-plate-1067fm-v3.jpg": [0.91, 0.3, [[480,"lite/abc-kyl-plate-1067fm-v3-480.webp"],[940,"lite/abc-kyl-plate-1067fm-v3-940.webp"],[1160,"lite/abc-kyl-plate-1067fm-v3-1160.webp"]]],
-  "abc-kyl-plate-973fm-v3.jpg": [0.91, 0.3, [[480,"lite/abc-kyl-plate-973fm-v3-480.webp"],[940,"lite/abc-kyl-plate-973fm-v3-940.webp"],[1160,"lite/abc-kyl-plate-973fm-v3-1160.webp"]]],
-  "abc-kyl-plate-828am-v3.jpg": [0.91, 0.3, [[480,"lite/abc-kyl-plate-828am-v3-480.webp"],[940,"lite/abc-kyl-plate-828am-v3-940.webp"],[1160,"lite/abc-kyl-plate-828am-v3-1160.webp"]]],
+  "abc-kyl-plate-1067fm-v4.jpg": [0.91, 0.3, [[480,"lite/abc-kyl-plate-1067fm-v4-480.webp"],[940,"lite/abc-kyl-plate-1067fm-v4-940.webp"],[1160,"lite/abc-kyl-plate-1067fm-v4-1160.webp"]]],
+  "abc-kyl-plate-973fm-v4.jpg": [0.91, 0.3, [[480,"lite/abc-kyl-plate-973fm-v4-480.webp"],[940,"lite/abc-kyl-plate-973fm-v4-940.webp"],[1160,"lite/abc-kyl-plate-973fm-v4-1160.webp"]]],
+  "abc-kyl-plate-828am-v4.jpg": [0.91, 0.3, [[480,"lite/abc-kyl-plate-828am-v4-480.webp"],[940,"lite/abc-kyl-plate-828am-v4-940.webp"],[1160,"lite/abc-kyl-plate-828am-v4-1160.webp"]]],
   "silverton-badge.png": [0.91, 0.45, [[720,"lite/silverton-badge-720.webp"],[1000,"lite/silverton-badge-1000.webp"]]],
   "xlong-final-poster.jpg": [0.89, 0.91, [[920,"lite/xlong-final-poster-920.webp"],[1460,"lite/xlong-final-poster-1460.webp"],[1920,"lite/xlong-final-poster-1920.webp"]]],
   "xlong-seq-01.jpg": [0.82, 0.65, [[1040,"lite/xlong-seq-01-1040.webp"],[1960,"lite/xlong-seq-01-1960.webp"],[2500,"lite/xlong-seq-01-2500.webp"]]],
