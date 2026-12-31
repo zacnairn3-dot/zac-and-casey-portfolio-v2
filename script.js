@@ -45,11 +45,11 @@ const projects = [
       { type: "image", title: "Pint glasses lined up on a bar, each with its own local radio badge", src: "assets/lite/abc-kyl-board-lockup-16-3840.webp" },
       { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-1920-4.webp" },
       { type: "imageGrid", third: true, items: [
-        { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v3.jpg" },
-        { title: "97.3 FM Wollongong", src: "assets/abc-kyl-plate-973fm-v3.jpg" },
-        { title: "828 AM Geraldton", src: "assets/abc-kyl-plate-828am-v3.jpg" }
+        { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v4.jpg" },
+        { title: "97.3 FM Wollongong", src: "assets/abc-kyl-plate-973fm-v4.jpg" },
+        { title: "828 AM Geraldton", src: "assets/abc-kyl-plate-828am-v4.jpg" }
       ] },
-      { type: "image", title: "684 AM Taylors Arm", src: "assets/abc-kyl-plate-684am-v3.jpg" },
+      { type: "image", title: "684 AM Taylors Arm", src: "assets/abc-kyl-plate-684am-v4.jpg" },
       { type: "imageGrid", items: [
         { title: "The Silverton car being drawn, from loose pencil to finished ink", src: "assets/abc/silverton-drawn-4.webp" },
         { title: "Silverton 999 AM badge with the finished car illustration", src: "assets/silverton-badge.png?v=2" }
