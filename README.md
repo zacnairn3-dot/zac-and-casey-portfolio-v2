@@ -33,6 +33,7 @@ New pictures get a new file name, never an old one, for the same reason.
 | `bars.css` | The top bar and footer in each project's own lettering |
 | `loading.css` | The loading page between projects |
 | `video-play.css` | The play button on films. It says "Play case study" when the film has `caseStudy: true` in `script.js`, and "Play video" when it doesn't |
+| `favicon-2.svg`, `favicon.ico`, `favicon-96.png`, `apple-touch-icon.png` | The browser tab icon and the iPhone home screen icon. The & is drawn as a shape: Safari put the old one, which was live text, off centre |
 | `CNAME` | The web address. Don't delete it |
 
 The project pages:
@@ -66,17 +67,22 @@ Shiny&Nonsense (`#awards`) is made in `script.js`.
 
 - `assets/crisp/` holds AVIF copies, about half the weight and just as sharp. Only browsers from about 2024 on get them.
 - `assets/lite/` holds WebP copies for everyone else.
+- Safari and every iPhone browser also get the WebP of the moving pictures (`SLOW_AVIF`). They open each AVIF frame too slowly, so the glasses stuttered.
 - `PICTURES` lists the sizes each picture comes in. The browser takes the one that suits the screen.
 - `ZOOM` lists the sharper copies. They are fetched only when someone pinches in, one picture at a time, and go back when they zoom out.
 - While someone is pinched in, the page carries the class `is-close`. It turns off the extra moving layers, because a phone redraws each one at the zoomed size and can run out of memory.
 
 To change a picture, save it under a new name, make the same sizes in both folders, then update its name in `script.js` and `pictures.js`.
 
-ABC's moving glasses are `assets/crisp/abc-flick-8-*.avif` and `assets/abc/flick-*-8.webp`. Only the glass moves between photos, half a millimetre either way at most, with its reflection and shadow. The wood and the wall stay still.
+ABC's moving glasses are `assets/crisp/abc-flick-9-*.avif` and `assets/abc/flick-*-9.webp`. Each glass has its own real condensation, lying over the badge and the glass alike. Only the glass moves between photos, half a millimetre either way at most, with its reflection and shadow. The wood and the wall stay still.
 
 ## Good to know
 
 - Phones and tablets scroll the page itself (`.flows`). Laptops scroll the project inside it (`.stage`). This is what stopped the bars jittering on phones, so keep both in mind when changing anything to do with scrolling.
+- Behind an open project sits a plain colour sheet (`.stage-back`). Its end colours show only near the top and bottom. In between it is the page's own colour, so a fast scroll in Safari never flashes black.
+- The home page rests while a project is open, and big moving parts rest when they are far off screen. That keeps scrolling smooth.
+- Everything on the home page fades in together while `<html>` has the class `arriving`. It goes after about two seconds.
+- Pictures resolve from pixels. The few that can't (small stickers and lettering) fade in softly: see `SOFT` in `script.js`.
 - Very wide screens scale the whole page up together (`fitWide`, at the top of `script.js`).
 - Films wait behind their stills, so they start as soon as someone presses play. Silent loops play only while they are on screen.
 - People who ask their device for less motion get still pages without the loading screens.

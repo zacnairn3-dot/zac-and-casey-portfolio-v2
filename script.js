@@ -43,7 +43,7 @@ const projects = [
     awards: [], // when the case study is ready, add  film: { type: "embed", src: "https://player.vimeo.com/video/...", title: "..." }  here. It goes in under the first line
     media: [
       { type: "image", title: "Pint glasses lined up on a bar, each with its own local radio badge", src: "assets/lite/abc-kyl-board-lockup-16-3840.webp" },
-      { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-2880-8.webp" },
+      { type: "image", title: "One pint glass, with the badge changing from local to local", src: "assets/abc/flick-2880-9.webp" },
       { type: "imageGrid", third: true, items: [
         { title: "106.7 FM Innisfail", src: "assets/abc-kyl-plate-1067fm-v4.jpg" },
         { title: "97.3 FM Wollongong", src: "assets/abc-kyl-plate-973fm-v4.jpg" },
@@ -251,7 +251,7 @@ function mediaEmbed(item) {
     const tok = item.src.includes("tiktok.com");
     const asrc = item.src + (tok ? "?autoplay=1&muted=1&loop=1&rel=0&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&description=0&music_info=0" : "?background=1&autoplay=1&muted=1&loop=1&dnt=1");
     return `<div class="video ${portrait ? "video--portrait" : ""} ${tok ? "video--tok" : ""} is-loaded">
-      <iframe src="${asrc}" title="${esc(item.title || "video")}" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <iframe data-src="${asrc}" title="${esc(item.title || "video")}" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe>
       ${poster ? `<img class="video-cover" src="${poster}" alt="" decoding="async" />` : ""}
       ${soundButton()}
     </div>`;
@@ -541,9 +541,34 @@ function initVideos(root = document) {
     // register every player: ambient autoplay loops + the click-to-play films waiting behind their stills
     boxes.forEach((box) => {
       const iframe = box.querySelector("iframe");
-      if (iframe) register(box, iframe, !!box.dataset.video);
+      if (iframe?.getAttribute("src")) register(box, iframe, !!box.dataset.video);
     });
   };
+
+  // silent loops: starting a player freezes the page for a moment, so each waits for the scroll to rest, and they start one at a time, nearest the middle of the screen first
+  const queue = new Set();
+  let still = 0, turn = 0;
+  const moved = () => { still = performance.now() + 220; };
+  const nextLoop = () => {
+    turn = 0;
+    if (!active || !queue.size) return;
+    const wait = still - performance.now();
+    if (wait > 0) { turn = setTimeout(nextLoop, wait + 10); return; }
+    const off = (b) => { const r = b.getBoundingClientRect(); return Math.abs((r.top + r.bottom - innerHeight) / 2); };
+    const box = [...queue].sort((a, b) => off(a) - off(b))[0], iframe = box.querySelector("iframe");
+    queue.delete(box);
+    iframe.src = iframe.dataset.src;
+    iframe.removeAttribute("data-src");
+    register(box, iframe, false); // does nothing until Vimeo's helper is here: startSdk picks it up then
+    turn = setTimeout(nextLoop, 260);
+  };
+  const nearby = new IntersectionObserver((seen) => {
+    seen.forEach((o) => { if (o.isIntersecting && o.target.querySelector("iframe[data-src]")) queue.add(o.target); else queue.delete(o.target); });
+    if (queue.size && !turn) turn = setTimeout(nextLoop, 0);
+  }, { root: flowing() || !stage.contains(root) ? null : stage, rootMargin: "60% 0px" });
+  boxes.forEach((box) => { if (box.querySelector("iframe[data-src]")) nearby.observe(box); });
+  addEventListener("scroll", moved, { passive: true, capture: true });
+
   if (window.Vimeo?.Player) startSdk();
   else {
     sdk = document.querySelector("script[data-vimeo-sdk]");
@@ -560,6 +585,9 @@ function initVideos(root = document) {
   return () => {
     active = false;
     sdk?.removeEventListener("load", startSdk);
+    clearTimeout(turn);
+    removeEventListener("scroll", moved, { capture: true });
+    nearby.disconnect();
     io?.disconnect();
     fileVidIO?.disconnect();
     entries.forEach(({ player }) => player.destroy().catch(() => {}));
@@ -635,7 +663,7 @@ const rnd = (a, b) => (Math.random() * (b - a) + a).toFixed(1);
 
 /* ---------- pixel resolve (leslie.work-style) ---------- */
 const PIXEL_STEPS = [5, 10, 20, 40, 80, 0]; // 0 = full resolution
-function drawPixelated(ctx, img, cw, ch, blocks, opening) {
+function drawShown(ctx, img, cw, ch, opening) {
   const iw = img.naturalWidth, ih = img.naturalHeight;
   if (!iw || !ih) return;
   // lay the whole picture over the canvas exactly as the page shows it (cover or contain, same position).
@@ -645,23 +673,35 @@ function drawPixelated(ctx, img, cw, ch, blocks, opening) {
   let dw = iw * r, dh = ih * r, dx = (cw - dw) * px, dy = (ch - dh) * py;
   if (opening) { const [l, t, rt, b] = opening; dw = cw / (rt - l); dh = ch / (b - t); dx = -l * dw; dy = -t * dh; } // a framed picture: only what is inside the frame
   ctx.clearRect(0, 0, cw, ch);
-  if (!blocks) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(img, dx, dy, dw, dh); return; }
-  const bw = Math.max(2, Math.round(blocks)), bh = Math.max(2, Math.round(blocks * ch / cw)), kx = bw / cw, ky = bh / ch;
-  const tmp = drawPixelated.tmp || (drawPixelated.tmp = document.createElement("canvas"));
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, dx, dy, dw, dh);
+}
+/* one copy of the picture at the size it is shown. Every step is made from this: going back to the full file each time froze Safari for a moment */
+function shownCopy(canvas, img, opening) {
+  if (canvas._copy) return canvas._copy;
+  const copy = canvas._copy = document.createElement("canvas");
+  copy.width = canvas.width; copy.height = canvas.height;
+  drawShown(copy.getContext("2d"), img, copy.width, copy.height, opening);
+  return copy;
+}
+function pixelStep(canvas, img, blocks, opening) {
+  const copy = shownCopy(canvas, img, opening), ctx = canvas.getContext("2d"), cw = canvas.width, ch = canvas.height;
+  ctx.clearRect(0, 0, cw, ch);
+  if (!blocks) { ctx.drawImage(copy, 0, 0); return; }
+  const bw = Math.max(2, Math.round(blocks)), bh = Math.max(2, Math.round(blocks * ch / cw)), tmp = pixelStep.tmp || (pixelStep.tmp = document.createElement("canvas"));
   tmp.width = bw; tmp.height = bh;
   const t = tmp.getContext("2d");
   t.imageSmoothingEnabled = true; t.imageSmoothingQuality = "high";
-  t.drawImage(img, dx * kx, dy * ky, dw * kx, dh * ky);
+  t.drawImage(copy, 0, 0, bw, bh);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(tmp, 0, 0, bw, bh, 0, 0, cw, ch);
 }
 function resolveCanvas(canvas, img, delay, onDone, opening) {
-  const ctx = canvas.getContext("2d");
   const token = (canvas._token = Symbol());
   let i = 0;
   const tick = () => {
     if (canvas._token !== token) return;
-    drawPixelated(ctx, img, canvas.width, canvas.height, PIXEL_STEPS[i], opening);
+    pixelStep(canvas, img, PIXEL_STEPS[i], opening);
     i += 1;
     if (i < PIXEL_STEPS.length) setTimeout(tick, delay);
     else if (onDone) onDone();
@@ -671,6 +711,8 @@ function resolveCanvas(canvas, img, delay, onDone, opening) {
 /* every photo, mockup, artwork and film cover in a project resolves from pixels as it scrolls into view, the same way on every page.
    Left out on purpose: things with their own entrance or movement (the sea, the radio dial, stickers, lettering) */
 const PIXELATED = ".media-unit img, .video-poster, .video-cover, img.ky-bleed, img.ky-wide, .ky-plates img, .ky-drawn img, .ky-loose img, .hr-photo img, .ng img, img.oc-pic, .oc-big img, .re-ads img, .note--art img, .bh-sketch, .bl-face, .w95-laptop img, .w95-item img";
+/* the loose drawings and lettering are cut-outs, with no square to fill with pixels: they fade in softly instead, once they are loaded and on screen */
+const SOFT = ".w95-pulse, .w95-trio, .w95-sheet img, .bh-song h3 img";
 let startPixels = null; // set while a loading page covers the project: the first pictures wait for it to lift
 function initPixelTiles(root) {
   if (reduceMotion || !("IntersectionObserver" in window)) return;
@@ -682,17 +724,24 @@ function initPixelTiles(root) {
       pixelIn(e.target);
     });
   }, { threshold: 0.12 });
+  const soft = [...root.querySelectorAll(SOFT)], fade = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target: t }) => {
+    if (!isIntersecting) return;
+    fade.unobserve(t);
+    const pics = t.matches("img") ? [t] : [...t.querySelectorAll("img")], show = () => t.classList.remove("is-coming");
+    Promise.all(pics.map((p) => p.complete || new Promise((ok) => { p.addEventListener("load", ok, { once: true }); p.addEventListener("error", ok, { once: true }); }))).then(show);
+  }), { threshold: 0.12 });
+  soft.forEach((t) => t.classList.add("is-soft", "is-coming"));
   const near = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target: t }) => { // framed pictures get ready just before they scroll in
     if (!isIntersecting) return;
     near.unobserve(t);
     if (t.complete && t.naturalWidth) hang(t); else t.addEventListener("load", () => hang(t), { once: true });
   }), { root: flowing() ? null : stage, rootMargin: "50% 0px" }); // on phones the stage is as tall as the page, so the screen is measured instead
   targets.forEach((t) => t.classList.add("is-unresolved")); // hidden until its turn, so it never shows sharp first
-  const start = () => { startPixels = null; targets.forEach((t) => { if (!t.closest(".note")) io.observe(t); }); }; // Post-it's notes lie on top of each other, so each starts as its note is turned to (postit.js)
+  const start = () => { startPixels = null; soft.forEach((t) => fade.observe(t)); targets.forEach((t) => { if (!t.closest(".note")) io.observe(t); }); }; // Post-it's notes lie on top of each other, so each starts as its note is turned to (postit.js)
   targets.forEach((t) => { if (t.dataset.opening) near.observe(t); });
   if (loading.classList.contains("is-up") && !loading.classList.contains("is-clear")) startPixels = start;
   else start();
-  return () => { io.disconnect(); near.disconnect(); if (startPixels === start) startPixels = null; };
+  return () => { io.disconnect(); near.disconnect(); fade.disconnect(); if (startPixels === start) startPixels = null; };
 }
 function pixelIn(img) {
   const box = img.parentElement, reveal = () => img.classList.remove("is-unresolved", "is-hung");
@@ -707,8 +756,9 @@ function pixelIn(img) {
       setTimeout(() => veil.remove(), 450);
     }, opened(img));
   };
-  if (img.complete && img.naturalWidth) go();
-  else { img.addEventListener("load", go, { once: true }); img.addEventListener("error", reveal, { once: true }); }
+  const open = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(go); // the file is opened in the background first, so the scroll never waits for it
+  if (img.complete && img.naturalWidth) open();
+  else { img.addEventListener("load", open, { once: true }); img.addEventListener("error", reveal, { once: true }); }
 }
 const opened = (img) => img.dataset.opening?.split(" ").map((v) => v / 100); // a gold frame's opening: only the picture inside it resolves
 /* a canvas lying exactly on the picture (or on the opening of its frame) */
@@ -731,7 +781,7 @@ function veilOver(img) {
 function hang(img) {
   if (img._veil || !img.classList.contains("is-unresolved") || !img.offsetWidth) return;
   img._veil = veilOver(img);
-  drawPixelated(img._veil.getContext("2d"), img, img._veil.width, img._veil.height, PIXEL_STEPS[0], opened(img));
+  pixelStep(img._veil, img, PIXEL_STEPS[0], opened(img));
   img.classList.add("is-hung");
 }
 
@@ -806,6 +856,10 @@ function fitSentence(returning = false) {
   const ol = document.querySelector("[data-sentence]");
   const homeEl = document.querySelector("[data-home]");
   if (!ol || !homeEl || openId || (homeReturning && !returning) || document.body.classList.contains("stage-open")) return;
+  // same page, same letters: the size it has is still right. Trying them all again takes a moment, and the names would jump instead of fading in
+  const sizes = [homeEl, ...homeEl.querySelectorAll(".hero-plate, .hero-dog, .home-contact")].map((e) => `${e.offsetWidth}x${e.offsetHeight}`).join() + devicePixelRatio + getComputedStyle(homeEl).zoom + [...(document.fonts || [])].filter((f) => /Bricolage/.test(f.family) && f.status === "loaded").length;
+  if (sizes === fitSentence.sizes) return;
+  fitSentence.sizes = sizes;
   // Measure the layout, not animated positions; preserve running animations.
   homeEl.classList.add("is-still", "is-measuring");
   try {
@@ -986,7 +1040,16 @@ function openProject(id) {
     // no page scrolls sideways, so a sideways swipe never drags the page off its background
     const level = (e) => { if (!zoomedIn() && !e.target.closest?.("[data-sideways]") && !e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); };
     stage.addEventListener("wheel", level, { passive: false });
-    stageCleanup = [() => stage.removeEventListener("wheel", level), initVideos(stage), initPixelTiles(stage), initWin95(stage), initHardRated(stage), initCampaigns(stage)];
+    // the end colours are only for pulling past the top and bottom. In between, the sheet is the page's own colour, so a patch Safari hasn't painted yet never flashes black
+    const page = stage.querySelector(".stage-panel"), middle = page.style.getPropertyValue("--bg") || getComputedStyle(page).backgroundColor;
+    const blend = () => {
+      if (openId !== id || token !== openToken || flowing()) return;
+      const near = stage.clientHeight * 0.6, top = stage.scrollTop < near, end = stage.scrollHeight - stage.clientHeight - stage.scrollTop < near;
+      stageBack.style.setProperty("--above", top ? above : middle);
+      stageBack.style.setProperty("--below", end ? below : middle);
+    };
+    if (above !== below && id !== "post-it") stage.addEventListener("scroll", blend, { passive: true });
+    stageCleanup = [() => { stage.removeEventListener("wheel", level); stage.removeEventListener("scroll", blend); }, initVideos(stage), initPixelTiles(stage), initWin95(stage), initHardRated(stage), initCampaigns(stage)];
     initAudio(stage);
     stage.focus({ preventScroll: true });
     setHomeInert(true);
@@ -1280,5 +1343,7 @@ const fetchFonts = () => brandFontReady().then(() => document.fonts?.forEach((f)
 });
 if (document.readyState === "complete") fetchFonts(); else window.addEventListener("load", fetchFonts, { once: true });
 
+// the names and everything around them fade in once, when the lettering is ready. After that the page is left alone, so nothing plays again on the way back from a project
+brandFontReady().then(() => setTimeout(() => rootEl.classList.remove("arriving"), 2000));
 // entrance on load
 requestAnimationFrame(() => home?.classList.add("is-in"));

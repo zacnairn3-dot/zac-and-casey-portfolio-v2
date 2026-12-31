@@ -118,6 +118,7 @@
 .w95-floor { --c: calc((min(100vw / var(--wide, 1) - 2 * var(--pad), var(--maxw))) / 100); grid-column: 1 / -1; display: flow-root; position: relative; }
 .w95-loose { position: relative; width: calc(var(--wd) * 1%); margin: calc(var(--rise) * 1%) 0 0 calc(var(--l) * 1%); }
 .w95-loose.is-front { z-index: 2; }
+.w95-loose.is-stuck { z-index: 190; pointer-events: none; } /* the flashing stickers stay on top, even when the window under them is clicked and comes forward */
 .w95-loose .w95-stickers { padding: 0; } .w95-loose .w95-stickers .w95-art { --h: 999px; }
 .w95-laptop { rotate: -2.5deg; }
 .w95-laptop img { display: block; width: 100%; height: auto; -webkit-mask: url("assets/win95/sale/laptop-mask.webp") 0 0 / 100% 100%; mask: url("assets/win95/sale/laptop-mask.webp") 0 0 / 100% 100%; }
